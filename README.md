@@ -24,6 +24,24 @@ Chaque formation comporte aussi une version condensée pensée comme un parcours
 
 La formation **Froid & climatisation** met l'accent sur l'installation et le dépannage de climatisation : pose et mise en service d'un split et d'un multi-split, épreuve azote, tirage au vide, charge, réglages SH/SC, diagnostic des pannes de clim et des PAC, avec checklists et aide-mémoire dédiés.
 
+## Version audio (TTS)
+
+La version condensée de **Plomberie & sanitaire** dispose d'une version audio générée automatiquement (voix neuronale française Edge TTS) : 8 pistes, environ 23 minutes, lecteur intégré sur la page condensée, sur la page d'accueil du cours et dans chaque module (chapitres 1 à 8). Le portail signale les formations disposant d'une version audio et propose un lien direct « Écouter le condensé ».
+
+- `plomberie/audio/condense-01.mp3` à `condense-08.mp3` : pistes MP3 mono.
+- `plomberie/audio/scripts/` : transcriptions lisibles des scripts parlés.
+- `plomberie/audio/tracks.json` : métadonnées lues par le build (titres, durées, chemins).
+- `make_audio.py` : extrait les scripts parlés de `condense.md`, nettoie les termes techniques et génère les MP3 ; le build injecte automatiquement les lecteurs dès que `tracks.json` existe.
+
+```bash
+pip install edge-tts mutagen          # dépendances de génération audio
+python3 make_audio.py plomberie       # génère les MP3 de la plomberie
+python3 make_audio.py plomberie --force   # régénère les MP3 existants
+python3 make_audio.py --voice fr-FR-YvesNeural   # voix masculine
+```
+
+Pour généraliser aux autres formations, lancer `python3 make_audio.py electricite frigoriste` puis reconstruire le site : les lecteurs, les liens et le badge audio du portail sont ajoutés automatiquement. Les fichiers audio sont exclus de l'impression (`@media print`).
+
 ## Parcours de certification
 
 Chaque avant-propos contient une section `Certification et parcours` qui rappelle les voies de certification et les limites du support :
@@ -52,13 +70,15 @@ Les normes, versions et réglementations évoluent : vérifiez les sources offic
 - `index.html` : portail de la plateforme (généré).
 - `catalog.json` : export JSON du catalogue (généré).
 - `build.py` : socle partagé (styles, scripts, portail) et génération de `index.html` et `catalog.json`.
-- `build_course.py` : génère les formations déclarées dans `catalog.py` (`electricite`, `frigoriste`, `plomberie`) : page d'accueil, version condensée, pages par chapitre et version complète.
+- `build_course.py` : génère les formations déclarées dans `catalog.py` (`electricite`, `frigoriste`, `plomberie`) : page d'accueil, version condensée, pages par chapitre et version complète ; injecte les lecteurs audio si `<formation>/audio/tracks.json` existe.
+- `make_audio.py` : génère les scripts parlés et les MP3 TTS des versions condensées (`edge-tts` requis).
 - `<formation>/src/*.md` : sources Markdown, un H1 par fichier (avant-propos, module, examen ou annexe).
 - `<formation>/condense.md` : source Markdown de la version condensée ; les liens pointent vers les ancres de `cours-complet.html`.
 - `<formation>/condense.html` : version condensée générée.
 - `<formation>/modules/*.html` : pages générées par chapitre.
 - `<formation>/cours-complet.html` et `.md` : version complète générée.
-- `verify.py` : vérifications automatiques (sources, ancres, liens, IDs, scripts, catalogue).
+- `<formation>/audio/` : pistes MP3, scripts parlés et `tracks.json` pour les formations disposant d'une version audio.
+- `verify.py` : vérifications automatiques (sources, ancres, liens, médias audio, IDs, scripts, catalogue).
 - `README.md` : ce fichier.
 
 ## Construire localement
@@ -80,15 +100,16 @@ python3 verify.py                       # vérifie sources, pages, ancres, liens
 - Chaque source comporte un seul H1, des fences équilibrées et aucun caractère CJK parasite.
 - Chaque version condensée existe et ses liens pointent vers des ancres valides du cours complet.
 - `catalog.json` et le portail sont synchronisés avec `catalog.py`, sans placeholders `__...__`.
+- Les lecteurs `<audio>` pointent vers des fichiers existants et `tracks.json` référence des pistes présentes.
 
 ## Sorties attendues
 
 Résultat de la dernière reconstruction :
 
 ```text
-electricite: 15 chapitres + index, 22571 mots, 219 Ko (complet)
-frigoriste: 15 chapitres + index, 30982 mots, 285 Ko (complet)
-plomberie: 15 chapitres + index, 35658 mots, 309 Ko (complet)
+electricite: 15 chapitres + index, 22571 mots, 221 Ko (complet)
+frigoriste: 15 chapitres + index, 30982 mots, 287 Ko (complet)
+plomberie: 15 chapitres + index, 35658 mots, 312 Ko (complet)
 PLATEFORME: index.html (3 cours, 24 modules, 18 TP, 3 examens)
 OK : 3 formations, 55 pages HTML vérifiées, sources et ancres valides.
 ```

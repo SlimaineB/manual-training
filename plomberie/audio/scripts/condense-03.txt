@@ -1,0 +1,23 @@
+Chapitre 3. Alimentation en eau froide.
+
+La chaîne et ses organes.
+
+Branchement PEHD vers compteur vers vanne d'arrêt vers clapet anti-retour vers filtre vers réducteur (2,5 à 3 bar) vers disconnecteur si risque vers nourrice vers robinets d'arrêt par appareil. Chaque organe doit rester accessible. Pression faible: lire au manomètre après le compteur, après le filtre puis après le réducteur pour localiser la cause.
+
+Débits indicatifs et dimensionnement.
+
+Lavabo 10 à 12 litres par minute; lave-mains 8 à 10; douche 12 à 15; baignoire 20 à 24; évier 12; lave-linge et lave-vaisselle 10 à 12; WC 8 à 10; jardin 15 à 18.
+
+Retenir les appareils qui fonctionnent ensemble, appliquer un coefficient de simultanéité de 0,5 à 0,8, choisir le diamètre dont le débit max conseillé couvre le débit probable.
+
+Colonne diamètre 22 (di 20): 30 à 37 litres par minute; au-delà, diamètre 28 ou réduction du débit probable. Pertes: environ 0,08 à 0,10 bar par 10 mètres à 1 mètre par seconde, 0,18 à 0,22 à 1,5 mètres par seconde, 0,32 à 0,38 à 2 mètres par seconde.
+
+Gel: profondeur hors gel, calorifugeage, vidange ou traceur chauffant; jamais de tube d'eau dans un mur extérieur non isolé.
+
+Repérage: EF bleu, EC rouge, étiquette par départ, plan et photos avant fermeture.
+
+Éprouver avant de refermer.
+
+Épreuve à l'eau avant rebouchage: ordre de grandeur 1,5 fois la pression maximale de service, sans dépasser la pression admissible des composants, au moins 30 minutes, relevé de pression et de température, inspection de tous les raccords. Essai à l'air comprimé réservé à un opérateur formé, pression limitée, zone balisée. Fuite égale dépressuriser, réparer ou remplacer le raccord, recommencer. Puis rincer, purger, contrôler débit et absence de fuite, consigner.
+
+À retenir: vanne, filtre et réducteur accessibles; diamètres choisis sur le débit probable; épreuve d'étanchéité écrite avant fermeture; réseau sous gaine, hors gel, repéré. En cas de doute sur la qualité de l'eau, désinfecter et faire contrôler.

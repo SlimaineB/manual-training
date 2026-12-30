@@ -305,6 +305,29 @@ body.drawer-open{overflow:hidden}
 .course-note{font-size:9pt;color:var(--muted);margin-top:4px}
 @media screen and (max-width:760px){.course-grid{grid-template-columns:1fr}}
 @media screen and (max-width:900px){.course-card h3{font-size:20px}.course-card p{font-size:15.5px}.course-tag{font-size:12px}.course-actions a{font-size:14px;padding:9px 13px}.course-note{font-size:14px}}
+/* Audio TTS */
+.audio-box,.audio-panel{border:1px solid #cfe0e4;background:linear-gradient(135deg,#f2fafa,#fbfdff);border-radius:11px;padding:14px 16px;margin:16px 0 22px}
+.audio-kicker{display:block;font-size:8.2pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);margin-bottom:3px}
+.audio-box strong{display:block;font-size:11pt;color:var(--navy);margin-bottom:9px}
+.audio-box audio,.audio-panel audio{width:100%;display:block;margin:8px 0 6px}
+.audio-note{font-size:8.8pt;color:var(--muted);margin:0;line-height:1.45}
+.audio-note a{color:var(--teal-d);font-weight:600}
+.audio-panel{padding:18px 20px;margin:20px 0 26px}
+.audio-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.audio-panel h2{margin:0;font-size:15pt;color:var(--navy);line-height:1.2}
+.audio-total{font-size:8.8pt;font-weight:700;color:var(--teal-d);background:#fff;border:1px solid #cfe0e4;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.audio-tracks{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.audio-track{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid #d7e4e8;border-radius:8px;background:#fff;padding:8px 10px;cursor:pointer;font:inherit;font-size:9pt;color:var(--ink);line-height:1.3}
+.audio-track:hover{border-color:var(--teal);background:var(--teal-l)}
+.audio-track.active{border-color:var(--teal);background:#e3f3f4;color:var(--navy);font-weight:700}
+.audio-track:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.audio-num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--teal-l);color:var(--teal-d);font-size:8.4pt;font-weight:800}
+.audio-track.active .audio-num{background:var(--teal);color:#fff}
+.audio-track-title{flex:1;min-width:0}
+.audio-dur{flex:0 0 auto;font-size:8.2pt;color:var(--muted);font-variant-numeric:tabular-nums}
+@media screen and (max-width:760px){.audio-tracks{grid-template-columns:1fr}}
+@media screen and (max-width:900px){.audio-kicker{font-size:11px}.audio-box strong{font-size:16px}.audio-panel h2{font-size:20px}.audio-note{font-size:13px}.audio-total{font-size:12px}.audio-track{font-size:14px;padding:10px 12px}.audio-num{width:26px;height:26px;font-size:12px}.audio-dur{font-size:12px}}
+@media print{.audio-box,.audio-panel{display:none!important}}
 </style>
 </head>
 <body id="top" class="multi">
@@ -320,6 +343,87 @@ body.drawer-open{overflow:hidden}
 <div class="page">
   <main class="content chapter-page">
 <h1 id="version-condensee-plomberie-sanitaire-en-pratique">Version condensée — Plomberie &amp; sanitaire en pratique</h1>
+<section class="audio-panel no-print" id="audio-condense" data-audio-key="plomberie" aria-labelledby="audio-condense-title"><div class="audio-panel-head"><div><span class="audio-kicker">Audio &middot; version condensée</span><h2 id="audio-condense-title">Écouter le condensé</h2></div><span class="audio-total">8 pistes &middot; 22:44</span></div><p class="audio-note">Lecture à voix haute générée automatiquement (TTS). Le texte reste la référence ; les MP3 et les transcriptions sont téléchargeables.</p><audio id="audioCondensePlayer" controls preload="metadata" src="audio/condense-01.mp3"></audio><ol class="audio-tracks"><li><button type="button" class="audio-track" data-src="audio/condense-01.mp3" data-title="1. Bases pratiques de l&#x27;eau : pression, débit et sécurité sanitaire"><span class="audio-num">1</span><span class="audio-track-title">Bases pratiques de l&#x27;eau : pression, débit et sécurité sanitaire</span><span class="audio-dur">3:48</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-02.mp3" data-title="2. Matériaux, raccords et techniques d&#x27;assemblage"><span class="audio-num">2</span><span class="audio-track-title">Matériaux, raccords et techniques d&#x27;assemblage</span><span class="audio-dur">2:46</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-03.mp3" data-title="3. Alimentation en eau froide"><span class="audio-num">3</span><span class="audio-track-title">Alimentation en eau froide</span><span class="audio-dur">2:22</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-04.mp3" data-title="4. Production d&#x27;eau chaude sanitaire"><span class="audio-num">4</span><span class="audio-track-title">Production d&#x27;eau chaude sanitaire</span><span class="audio-dur">2:55</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-05.mp3" data-title="5. Évacuations et ventilation"><span class="audio-num">5</span><span class="audio-track-title">Évacuations et ventilation</span><span class="audio-dur">2:23</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-06.mp3" data-title="6. Appareils sanitaires et robinetterie"><span class="audio-num">6</span><span class="audio-track-title">Appareils sanitaires et robinetterie</span><span class="audio-dur">3:08</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-07.mp3" data-title="7. Chauffage et réseaux hydrauliques"><span class="audio-num">7</span><span class="audio-track-title">Chauffage et réseaux hydrauliques</span><span class="audio-dur">2:50</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-08.mp3" data-title="8. Dépannage, entretien et mise en service"><span class="audio-num">8</span><span class="audio-track-title">Dépannage, entretien et mise en service</span><span class="audio-dur">2:32</span></button></li></ol><script>
+(function () {
+  var panel = document.getElementById('audio-condense');
+  if (!panel) return;
+  var audio = document.getElementById('audioCondensePlayer');
+  var buttons = Array.prototype.slice.call(panel.querySelectorAll('.audio-track'));
+  if (!audio || !buttons.length) return;
+  var key = panel.getAttribute('data-audio-key') || 'cours';
+  var storeKey = 'audioCondense:' + key;
+  var current = 0;
+
+  function updateButtons() {
+    buttons.forEach(function (btn, i) {
+      btn.classList.toggle('active', i === current);
+      if (i === current) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+  }
+  function save() {
+    try {
+      localStorage.setItem(storeKey, JSON.stringify({i: current, t: audio.currentTime || 0}));
+    } catch (e) {}
+  }
+  function playCurrent() {
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function setTrack(i, autoplay) {
+    current = i;
+    var btn = buttons[i];
+    audio.src = btn.getAttribute('data-src');
+    audio.setAttribute('aria-label', 'Lecture : ' + btn.getAttribute('data-title'));
+    updateButtons();
+    save();
+    if (autoplay) playCurrent();
+  }
+  function restore() {
+    try {
+      var raw = localStorage.getItem(storeKey);
+      if (!raw) return false;
+      var state = JSON.parse(raw);
+      if (!state || typeof state.i !== 'number' || !buttons[state.i]) return false;
+      current = state.i;
+      var btn = buttons[current];
+      audio.src = btn.getAttribute('data-src');
+      audio.setAttribute('aria-label', 'Lecture : ' + btn.getAttribute('data-title'));
+      updateButtons();
+      var pos = Number(state.t) || 0;
+      if (pos > 0) {
+        audio.addEventListener('loadedmetadata', function () {
+          if (isFinite(audio.duration) && pos < audio.duration - 2) audio.currentTime = pos;
+        }, {once: true});
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  buttons.forEach(function (btn, i) {
+    btn.addEventListener('click', function () {
+      if (i === current && audio.src) {
+        if (audio.paused) playCurrent();
+        else audio.pause();
+      } else {
+        setTrack(i, true);
+      }
+    });
+  });
+  audio.addEventListener('ended', function () {
+    if (current < buttons.length - 1) setTrack(current + 1, true);
+    else save();
+  });
+  audio.addEventListener('pause', save);
+  window.addEventListener('beforeunload', save);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) save();
+  });
+  if (!restore()) setTrack(0, false);
+})();
+</script></section>
 <p><strong>Parcours essentiel de 2 à 4 heures.</strong> Lire les huit chapitres dans l'ordre, retenir les tableaux de repères, puis s'arrêter sur les encadrés. Chaque chapitre renvoie aux sections correspondantes du cours complet, où se trouvent les procédures pas à pas, les TP et les exercices guidés. Ce condensé est un aide-mémoire de terrain : il ne remplace ni les notices des fabricants, ni les DTU et normes en vigueur, ni la formation pratique encadrée.</p>
 <h2 id="1-bases-pratiques-de-leau-pression-debit-et-securite-sanitaire">1. Bases pratiques de l'eau : pression, débit et sécurité sanitaire</h2>
 <h3 id="pression-debit-diametre-les-reperes">Pression, débit, diamètre : les repères</h3>

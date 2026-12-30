@@ -313,6 +313,29 @@ MULTI_CSS = r"""
 .course-note{font-size:9pt;color:var(--muted);margin-top:4px}
 @media screen and (max-width:760px){.course-grid{grid-template-columns:1fr}}
 @media screen and (max-width:900px){.course-card h3{font-size:20px}.course-card p{font-size:15.5px}.course-tag{font-size:12px}.course-actions a{font-size:14px;padding:9px 13px}.course-note{font-size:14px}}
+/* Audio TTS */
+.audio-box,.audio-panel{border:1px solid #cfe0e4;background:linear-gradient(135deg,#f2fafa,#fbfdff);border-radius:11px;padding:14px 16px;margin:16px 0 22px}
+.audio-kicker{display:block;font-size:8.2pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);margin-bottom:3px}
+.audio-box strong{display:block;font-size:11pt;color:var(--navy);margin-bottom:9px}
+.audio-box audio,.audio-panel audio{width:100%;display:block;margin:8px 0 6px}
+.audio-note{font-size:8.8pt;color:var(--muted);margin:0;line-height:1.45}
+.audio-note a{color:var(--teal-d);font-weight:600}
+.audio-panel{padding:18px 20px;margin:20px 0 26px}
+.audio-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.audio-panel h2{margin:0;font-size:15pt;color:var(--navy);line-height:1.2}
+.audio-total{font-size:8.8pt;font-weight:700;color:var(--teal-d);background:#fff;border:1px solid #cfe0e4;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.audio-tracks{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.audio-track{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid #d7e4e8;border-radius:8px;background:#fff;padding:8px 10px;cursor:pointer;font:inherit;font-size:9pt;color:var(--ink);line-height:1.3}
+.audio-track:hover{border-color:var(--teal);background:var(--teal-l)}
+.audio-track.active{border-color:var(--teal);background:#e3f3f4;color:var(--navy);font-weight:700}
+.audio-track:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.audio-num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--teal-l);color:var(--teal-d);font-size:8.4pt;font-weight:800}
+.audio-track.active .audio-num{background:var(--teal);color:#fff}
+.audio-track-title{flex:1;min-width:0}
+.audio-dur{flex:0 0 auto;font-size:8.2pt;color:var(--muted);font-variant-numeric:tabular-nums}
+@media screen and (max-width:760px){.audio-tracks{grid-template-columns:1fr}}
+@media screen and (max-width:900px){.audio-kicker{font-size:11px}.audio-box strong{font-size:16px}.audio-panel h2{font-size:20px}.audio-note{font-size:13px}.audio-total{font-size:12px}.audio-track{font-size:14px;padding:10px 12px}.audio-num{width:26px;height:26px;font-size:12px}.audio-dur{font-size:12px}}
+@media print{.audio-box,.audio-panel{display:none!important}}
 """
 
 CATALOG_CSS = r"""
@@ -591,11 +614,18 @@ def render_category_chips():
 def render_catalog_cards():
     out = []
     for course in CATALOG:
-        search = escape_attr(search_text(course))
+        has_audio = (ROOT / course["key"] / "audio" / "tracks.json").exists()
+        search_text_value = search_text(course) + (" audio tts écouter" if has_audio else "")
+        search = escape_attr(search_text_value)
         category = escape_attr(course["category"])
         kind = escape(course["kind"])
         label = escape(category_label(course["category"]))
         stats = "".join(f'<span class="course-tag">{escape(s)}</span>' for s in course["stats"])
+        if has_audio:
+            stats += '<span class="course-tag">Audio TTS</span>'
+            audio_btn = f'<a href="{escape_attr(course["condensed_href"])}#audio-condense">Écouter le condensé</a>'
+        else:
+            audio_btn = ""
         out.append(
             f'<article class="course-card" data-category="{category}" data-search="{search}">'
             f'<span class="tag">{kind} &middot; {label}</span>'
@@ -604,6 +634,7 @@ def render_catalog_cards():
             f'<div class="course-tags">{stats}</div>'
             f'<div class="course-actions">'
             f'<a class="primary" href="{escape_attr(course["condensed_href"])}">Version condensée (2-4 h)</a>'
+            f'{audio_btn}'
             f'<a href="{escape_attr(course["href"])}">Ouvrir le sommaire</a>'
             f'<a href="{escape_attr(course["full_href"])}">Cours complet (une page)</a>'
             f'</div></article>'

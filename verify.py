@@ -23,6 +23,7 @@ class PageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids: list[str] = []
         self.hrefs: list[str] = []
+        self.srcs: list[str] = []
         self.scripts: list[str] = []
         self._in_script = False
         self._script_buf: list[str] = []
@@ -35,6 +36,8 @@ class PageParser(HTMLParser):
             self.ids.append(attrs["id"])
         if "href" in attrs:
             self.hrefs.append(attrs["href"])
+        if "src" in attrs and tag in ("audio", "source"):
+            self.srcs.append(attrs["src"])
         if tag == "script":
             self._in_script = True
             self._script_buf = []
@@ -193,6 +196,20 @@ def main() -> int:
                 if result.returncode != 0:
                     errors.append(f"script invalide dans {page.relative_to(ROOT)} : {result.stderr.strip()[:200]}")
 
+        # Pistes audio déclarées et effectivement présentes
+        audio_meta = out_dir / "audio" / "tracks.json"
+        if audio_meta.exists():
+            try:
+                meta = json.loads(audio_meta.read_text(encoding="utf-8"))
+            except ValueError:
+                errors.append(f"{audio_meta.relative_to(ROOT)} : JSON invalide")
+                meta = {}
+            for track in meta.get("tracks", []):
+                for field in ("src", "script"):
+                    rel = track.get(field)
+                    if rel and not (out_dir / rel).exists():
+                        errors.append(f"{audio_meta.relative_to(ROOT)} : {field} manquant : {rel}")
+
         # Liens locaux et ancres de toutes les pages du cours
         course_pages = [out_dir / "index.html", out_dir / "condense.html", out_dir / "cours-complet.html"] + html_pages
         full_ids = set(get_page(out_dir / "cours-complet.html").ids) if (out_dir / "cours-complet.html").exists() else set()
@@ -212,6 +229,12 @@ def main() -> int:
                 if anchor and target.suffix == ".html":
                     if anchor not in set(get_page(target).ids):
                         errors.append(f"ancre manquante dans {page.relative_to(ROOT)} : {href}")
+            for src in get_page(page).srcs:
+                if not src or src.startswith(("http://", "https://", "data:")):
+                    continue
+                target = (page.parent / src).resolve()
+                if not target.exists():
+                    errors.append(f"média manquant dans {page.relative_to(ROOT)} : {src}")
             if page.name == "condense.html":
                 for href in get_page(page).hrefs:
                     if href.startswith("cours-complet.html#"):

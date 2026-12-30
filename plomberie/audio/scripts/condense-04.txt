@@ -1,0 +1,27 @@
+Chapitre 4. Production d'eau chaude sanitaire.
+
+Chauffe-eau électrique: pannes et entretien.
+
+Pas d'eau chaude : Cause probable : Disjoncteur, thermostat en sécurité, résistance coupée ; Action : Réarmer, tester, remplacer thermostat ou résistance.
+
+Eau tiède : Cause probable : Thermostat bas, entartrage, résistance partiellement coupée ; Action : Régler à 55, 60 degrés Celsius, détartrer, remplacer.
+
+Eau bouillante : Cause probable : Thermostat bloqué ; Action : Couper, remplacer le thermostat, vérifier le groupe.
+
+Disjoncteur qui saute : Cause probable : Résistance fuyarde, humidité ; Action : Sécher, remplacer résistance ou joint.
+
+Groupe qui goutte en permanence : Cause probable : Vase dégonflé ou percé ; Action : Contrôler le vase, remplacer le groupe si besoin.
+
+Fuite sous le ballon : Cause probable : Joint, raccord ou cuve percée ; Action : Joint ou raccord; si cuve: remplacer le ballon.
+
+Ordre des organes: arrivée eau froide vers groupe de sécurité vers ballon vers départ eau chaude vers mitigeur thermostatique. Le groupe doit pouvoir goutter; ne jamais boucher sa vidange.
+
+Entretien: contrôle annuel du groupe et du vase, test du thermostat, détartrage selon la dureté de l'eau, contrôle de l'anode magnésium tous les 2 à 3 ans.
+
+Températures: stockage 55 à 60 degrés Celsius (60 degrés Celsius conseillé), retour de bouclage au moins 50 degrés Celsius, sortie mitigeur 38 degrés Celsius maxi. La légionelle prolifère entre 25 et 45 degrés Celsius: pas de ballon réglé à 45 degrés Celsius, pas de bras morts.
+
+Capacité: 75 à 100 litres pour 1 personne, 100 à 150 litres pour 2, 150 à 200 litres pour 3, 200 à 250 litres pour 4. Volume d'eau chaude: V_chaude égale V_mélange fois (T_mélange − T_froide) sur (T_chaude − T_froide). Exemple: bain de 150 litres à 38 degrés Celsius, eau froide 12 degrés Celsius, ballon 60 degrés Celsius vers 81 litres. Chauffe de 150 litres de 15 à 55 degrés Celsius à 2 400 watts: environ 3 h.
+
+Gaz, chaudière, ballon thermodynamique, solaire et PAC: raccordements gaz, combustion, entretien et partie frigorifique réservés aux professionnels qualifiés.
+
+À retenir: remplir et purger avant toute mise sous tension; thermostat à 55, 60 degrés Celsius; groupe de sécurité libre et vidange visible; anode et détartrage suivis. Avant d'ouvrir: couper l'électricité et l'eau, dépressuriser, vidanger, attention aux brûlures.

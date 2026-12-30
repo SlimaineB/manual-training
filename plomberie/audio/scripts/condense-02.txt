@@ -1,0 +1,31 @@
+Chapitre 2. Matériaux, raccords et techniques d'assemblage.
+
+Choisir le tube et le raccord.
+
+Cuivre (N F E N 1057) : Usage principal : EF, EC, chauffage ; Assemblage : Brasage tendre, visser, sertir ; Limite à connaître : Prix; corrosion si eau agressive; écroui peu cintrable.
+
+PER (N F E N ISO 15875) : Usage principal : EF, EC, plancher chauffant, encastré ; Assemblage : Sertissage, à glisser ; Limite à connaître : Craint UV et gel; forte dilatation; sous gaine obligatoire.
+
+Multicouche (N F E N ISO 21003) : Usage principal : EF, EC, chauffage ; Assemblage : Sertissage, à glisser ; Limite à connaître : Sensible aux chocs et au gel; calibrage impératif.
+
+PVC-U (N F E N 1329 sur 1452) : Usage principal : Évacuation, eau froide ; Assemblage : Emboîtement à joint, collage ; Limite à connaître : Jamais d'eau chaude; casse au choc; colle inflammable.
+
+PEHD (N F E N 12201) : Usage principal : Branchement enterré, arrosage ; Assemblage : Soudure, compression ; Limite à connaître : Pas d'eau chaude; craint l'UV.
+
+Fonte sur inox : Usage principal : Évacuation sur eaux difficiles ; Assemblage : Emboîtement sur brasage, sertissage ; Limite à connaître : Poids et prix sur coût.
+
+Les gestes qui font l'étanchéité.
+
+Couper droit, ébavurer, calibrer (PER, multicouche), nettoyer, marquer la profondeur d'insertion.
+
+Cuivre: décaper, chauffer le raccord, approcher la baguette sans la chauffer en direct, laisser refroidir sans bouger, essuyer.
+
+Sertissage: mâchoire et raccord du même système et du même profil; emboîter jusqu'au repère; contrôler au gabarit go ou no-go; un sertissage raté se coupe, il ne se repince pas.
+
+Collage PVC: dégraisser, encoller manchon puis tube, emboîter quart de tour, maintenir 30 s, attendre environ 24 h avant l'eau.
+
+Filetage métal: filasse et pâte dans le sens du filetage; PTFE en dépannage; jamais de filasse ni de PTFE sur un raccord à joint plat.
+
+Cuivre sur acier galvanisé: manchon isolant obligatoire. Dilatation sur 10 mètres et 50 K: cuivre environ 8 millimètres, multicouche environ 12,5 millimètres, PER environ 70 millimètres.
+
+À retenir: le bon tube est celui adapté à l'usage, à la température et au mode de pose. La propreté de la coupe et le respect du système de raccord priment sur la vitesse. Un joint neuf à chaque démontage.

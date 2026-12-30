@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Construit un cours autonome : page complète, chapitres éclatés et page de garde."""
+import json
 import re
 import sys
 from html import escape, unescape
@@ -12,7 +13,7 @@ from build import (
     make_markdown, wrap_tables, render_page_toc,
     render_global_toc, render_toc_html, render_toc_md,
 )
-from catalog import COURSES
+from catalog import COURSES, escape_attr
 
 ROOT = Path(__file__).resolve().parent
 
@@ -154,6 +155,173 @@ def pager(chunks, index, landing="../index.html"):
     return f'<nav class="pager no-print" aria-label="Navigation entre chapitres">{prev_link}{next_link}</nav>'
 
 
+def format_duration(seconds):
+    try:
+        total = max(0, int(round(float(seconds))))
+    except (TypeError, ValueError):
+        total = 0
+    return f"{total // 60}:{total % 60:02d}"
+
+
+def load_audio(course_key):
+    meta_path = ROOT / course_key / "audio" / "tracks.json"
+    if not meta_path.exists():
+        return None
+    try:
+        data = json.loads(meta_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    tracks = []
+    for track in data.get("tracks", []):
+        src = track.get("src")
+        if src and (ROOT / course_key / src).exists():
+            tracks.append(track)
+    if not tracks:
+        return None
+    data["tracks"] = tracks
+    data["total_duration"] = sum(float(t.get("duration", 0)) for t in tracks)
+    return data
+
+
+def module_audio_html(course_key, audio, num):
+    track = next((t for t in audio["tracks"] if int(t.get("num", 0)) == int(num)), None)
+    if not track:
+        return ""
+    title = escape(track.get("title", "Chapitre"))
+    src = "../" + escape_attr(track["src"])
+    duration = format_duration(track.get("duration"))
+    links = [f'Durée {duration}']
+    links.append(f'<a href="{src}" download>Télécharger le MP3</a>')
+    script_rel = track.get("script")
+    if script_rel and (ROOT / course_key / script_rel).exists():
+        links.append(f'<a href="../{escape_attr(script_rel)}">Transcription</a>')
+    links.append('<a href="../condense.html#audio-condense">Toutes les pistes audio</a>')
+    return (
+        '<section class="audio-box no-print" aria-label="Version audio du chapitre">'
+        '<span class="audio-kicker">Audio &middot; version condensée</span>'
+        f'<strong>Écouter ce chapitre — {title}</strong>'
+        f'<audio controls preload="none" src="{src}"></audio>'
+        f'<p class="audio-note">{" &middot; ".join(links)}</p>'
+        '</section>'
+    )
+
+
+CONDENSE_AUDIO_SCRIPT = """<script>
+(function () {
+  var panel = document.getElementById('audio-condense');
+  if (!panel) return;
+  var audio = document.getElementById('audioCondensePlayer');
+  var buttons = Array.prototype.slice.call(panel.querySelectorAll('.audio-track'));
+  if (!audio || !buttons.length) return;
+  var key = panel.getAttribute('data-audio-key') || 'cours';
+  var storeKey = 'audioCondense:' + key;
+  var current = 0;
+
+  function updateButtons() {
+    buttons.forEach(function (btn, i) {
+      btn.classList.toggle('active', i === current);
+      if (i === current) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+  }
+  function save() {
+    try {
+      localStorage.setItem(storeKey, JSON.stringify({i: current, t: audio.currentTime || 0}));
+    } catch (e) {}
+  }
+  function playCurrent() {
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function setTrack(i, autoplay) {
+    current = i;
+    var btn = buttons[i];
+    audio.src = btn.getAttribute('data-src');
+    audio.setAttribute('aria-label', 'Lecture : ' + btn.getAttribute('data-title'));
+    updateButtons();
+    save();
+    if (autoplay) playCurrent();
+  }
+  function restore() {
+    try {
+      var raw = localStorage.getItem(storeKey);
+      if (!raw) return false;
+      var state = JSON.parse(raw);
+      if (!state || typeof state.i !== 'number' || !buttons[state.i]) return false;
+      current = state.i;
+      var btn = buttons[current];
+      audio.src = btn.getAttribute('data-src');
+      audio.setAttribute('aria-label', 'Lecture : ' + btn.getAttribute('data-title'));
+      updateButtons();
+      var pos = Number(state.t) || 0;
+      if (pos > 0) {
+        audio.addEventListener('loadedmetadata', function () {
+          if (isFinite(audio.duration) && pos < audio.duration - 2) audio.currentTime = pos;
+        }, {once: true});
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  buttons.forEach(function (btn, i) {
+    btn.addEventListener('click', function () {
+      if (i === current && audio.src) {
+        if (audio.paused) playCurrent();
+        else audio.pause();
+      } else {
+        setTrack(i, true);
+      }
+    });
+  });
+  audio.addEventListener('ended', function () {
+    if (current < buttons.length - 1) setTrack(current + 1, true);
+    else save();
+  });
+  audio.addEventListener('pause', save);
+  window.addEventListener('beforeunload', save);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) save();
+  });
+  if (!restore()) setTrack(0, false);
+})();
+</script>"""
+
+
+def condense_audio_html(course_key, audio):
+    tracks = audio["tracks"]
+    first_src = escape_attr(tracks[0]["src"])
+    items = []
+    for idx, track in enumerate(tracks):
+        num = track.get("num", idx + 1)
+        title = re.sub(r"^\d+\.\s*", "", str(track.get("title", f"Chapitre {num}")))
+        src = escape_attr(track["src"])
+        title_attr = escape_attr(track.get("title", title))
+        duration = format_duration(track.get("duration"))
+        items.append(
+            f'<li><button type="button" class="audio-track" data-src="{src}" '
+            f'data-title="{title_attr}"><span class="audio-num">{int(num)}</span>'
+            f'<span class="audio-track-title">{escape(title)}</span>'
+            f'<span class="audio-dur">{duration}</span></button></li>'
+        )
+    total = format_duration(audio.get("total_duration", 0))
+    return (
+        f'<section class="audio-panel no-print" id="audio-condense" data-audio-key="{escape_attr(course_key)}" '
+        'aria-labelledby="audio-condense-title">'
+        '<div class="audio-panel-head"><div>'
+        '<span class="audio-kicker">Audio &middot; version condensée</span>'
+        '<h2 id="audio-condense-title">Écouter le condensé</h2></div>'
+        f'<span class="audio-total">{len(tracks)} pistes &middot; {total}</span></div>'
+        '<p class="audio-note">Lecture à voix haute générée automatiquement (TTS). '
+        'Le texte reste la référence ; les MP3 et les transcriptions sont téléchargeables.</p>'
+        f'<audio id="audioCondensePlayer" controls preload="metadata" src="{first_src}"></audio>'
+        f'<ol class="audio-tracks">{"".join(items)}</ol>'
+        f'{CONDENSE_AUDIO_SCRIPT}'
+        '</section>'
+    )
+
+
 MULTI_TEMPLATE = """<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -172,6 +340,7 @@ MULTI_TEMPLATE = """<!DOCTYPE html>
     <button type="button" class="menu-btn" id="menuBtn" aria-controls="tocDrawer" aria-expanded="false">☰ Sommaire</button>
     <a class="btn" href="../../index.html">Tous les cours</a>
     <a class="btn" href="../condense.html">Version condensée</a>
+    __AUDIO_BTN__
     <a class="btn" href="../cours-complet.html">Version complète</a>
     <a class="btn" href="#" onclick="window.print();return false;">Imprimer</a>
   </div>
@@ -215,6 +384,7 @@ LANDING_TEMPLATE = """<!DOCTYPE html>
     <button type="button" class="menu-btn" id="menuBtn" aria-controls="tocDrawer" aria-expanded="false">☰ Sommaire</button>
     <a class="btn" href="../index.html">Tous les cours</a>
     <a class="btn" href="condense.html">Version condensée (2-4 h)</a>
+    __AUDIO_BTN__
     <a class="btn" href="cours-complet.html">Cours complet (une page)</a>
   </div>
 </nav>
@@ -237,7 +407,7 @@ LANDING_TEMPLATE = """<!DOCTYPE html>
     <div class="cover-bottom">
       <div><strong>Public</strong>__AUDIENCE__</div>
       <div><strong>Format</strong>__FORMAT__</div>
-      <div><strong>Versions</strong><a href="condense.html" style="color:#8fe4ec">Condensée (2-4 h)</a> &middot; <a href="cours-complet.html" style="color:#8fe4ec">Complète (une page)</a></div>
+      <div><strong>Versions</strong><a href="condense.html" style="color:#8fe4ec">Condensée (2-4 h)</a> &middot; __AUDIO_LINK__<a href="cours-complet.html" style="color:#8fe4ec">Complète (une page)</a></div>
     </div>
   </header>
   <section>
@@ -271,6 +441,7 @@ FULL_TEMPLATE = """<!DOCTYPE html>
     <button type="button" class="menu-btn" id="menuBtn" aria-controls="tocDrawer" aria-expanded="false">☰ Sommaire</button>
     <a class="btn" href="../index.html">Tous les cours</a>
     <a class="btn" href="condense.html">Version condensée</a>
+    __AUDIO_BTN__
     <a class="btn" href="index.html">Par chapitre</a>
     <a class="btn" href="#" onclick="window.print();return false;">Imprimer</a>
   </div>
@@ -366,6 +537,10 @@ def build_course(cfg):
         raise SystemExit(f"Aucun contenu dans {src_dir}")
 
     course_title_plain = unescape(cfg["course_title"])
+    audio = load_audio(cfg["key"])
+    audio_btn_module = '<a class="btn" href="../condense.html#audio-condense">Audio</a>' if audio else ""
+    audio_btn_course = '<a class="btn" href="condense.html#audio-condense">Audio</a>' if audio else ""
+    audio_link_landing = '<a href="condense.html#audio-condense" style="color:#8fe4ec">Audio</a> &middot; ' if audio else ""
     common = {
         "__BRAND__": cfg["brand"],
         "__COURSE_TITLE__": cfg["course_title"],
@@ -381,6 +556,17 @@ def build_course(cfg):
     for index, ch in enumerate(chunks):
         toc = render_page_toc(ch["children"])
         body = ch["body"]
+        module_num = None
+        m_mod = re.match(r"module-(\d+)$", ch["slug"])
+        if m_mod:
+            module_num = int(m_mod.group(1))
+        audio_html = module_audio_html(cfg["key"], audio, module_num) if (audio and module_num) else ""
+        if audio_html:
+            m = re.search(r"</h1>", body)
+            if m:
+                body = body[:m.end()] + "\n" + audio_html + body[m.end():]
+            else:
+                body = audio_html + "\n" + body
         if toc:
             m = re.search(r"</h1>", body)
             if m:
@@ -398,6 +584,7 @@ def build_course(cfg):
                 .replace("__DRAWER_TOC__", drawer_toc(chunks, "", ch["slug"]))
                 .replace("__BODY__", breadcrumb + "\n" + body)
                 .replace("__PAGER__", pager(chunks, index))
+                .replace("__AUDIO_BTN__", audio_btn_module)
                 .replace("__SCRIPT__", SCRIPT))
         for k, v in common.items():
             html = html.replace(k, v)
@@ -408,6 +595,8 @@ def build_course(cfg):
                .replace("__TITLE__", escape(f'{course_title_plain} — Sommaire par chapitre'))
                .replace("__DRAWER_TOC__", drawer_toc(chunks, "modules/"))
                .replace("__CARDS__", cards_html(chunks, "modules/"))
+               .replace("__AUDIO_BTN__", audio_btn_course)
+               .replace("__AUDIO_LINK__", audio_link_landing)
                .replace("__SCRIPT__", SCRIPT))
     for k, v in common.items():
         landing = landing.replace(k, v)
@@ -424,6 +613,7 @@ def build_course(cfg):
             .replace("__TOC__", toc_html)
             .replace("__BODY__", body)
             .replace("__PREREQS__", cfg.get("prereqs", cfg["audience"]))
+            .replace("__AUDIO_BTN__", audio_btn_course)
             .replace("__SCRIPT__", SCRIPT))
     for k, v in common.items():
         full = full.replace(k, v)
@@ -432,6 +622,13 @@ def build_course(cfg):
     if condense_path.exists():
         md_condensed = make_markdown()
         condensed_body = wrap_tables(md_condensed.convert(condense_path.read_text(encoding="utf-8").strip()))
+        if audio:
+            panel = condense_audio_html(cfg["key"], audio)
+            m_h1 = re.search(r"</h1>", condensed_body)
+            if m_h1:
+                condensed_body = condensed_body[:m_h1.end()] + "\n" + panel + condensed_body[m_h1.end():]
+            else:
+                condensed_body = panel + "\n" + condensed_body
         condensed = (CONDENSED_TEMPLATE
                      .replace("__CSS__", CSS + MULTI_CSS)
                      .replace("__DESCRIPTION__", escape(f"Version condensée de {course_title_plain}, édition décembre 2026."))

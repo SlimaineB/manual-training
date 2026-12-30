@@ -1,0 +1,27 @@
+Chapitre 5. Évacuations et ventilation.
+
+Diamètres et pentes usuels (ordres de grandeur).
+
+diamètre 32 : Appareils : Lavabo, bidet ; Pente usuelle : 2 centimètres par mètre ; Mini : 1 centimètre par mètre.
+
+diamètre 40 : Appareils : Lave-mains, douche ; Pente usuelle : 1 à 2 centimètres par mètre ; Mini : 1 centimètre par mètre.
+
+diamètre 50 : Appareils : Baignoire, évier, lave-linge, lave-vaisselle ; Pente usuelle : 1 à 2 centimètres par mètre ; Mini : 1 centimètre par mètre.
+
+diamètre 80 : Appareils : WC selon configuration, collecteur secondaire ; Pente usuelle : 1 centimètre par mètre ; Mini : 1 centimètre par mètre.
+
+diamètre 100 : Appareils : WC, chute principale, collecteur ; Pente usuelle : 1 centimètre par mètre ; Mini : 0,5 à 1 centimètre par mètre.
+
+diamètre 125 à 160 : Appareils : Collecteurs, petits immeubles, enterré ; Pente usuelle : 0,5 à 1 centimètre par mètre ; Mini : 0,5 centimètres par mètre.
+
+Chute égale longueur fois pente: 6 mètres à 1,5 centimètres par mètre égale 9 centimètres. Vérifier la hauteur disponible avant de tracer.
+
+Raccorder sur la chute par culotte ou courbe à 45 degrés, jamais par un té à 90 degrés horizontal; regard aux changements de direction; supports tous les 0,5 à 1 mètre.
+
+Siphon individuel avec 50 millimètres de garde d'eau; ventilation primaire égale chute prolongée en toiture, même diamètre, sans réduction ni raccord à la VMC; ventilation secondaire pour les départs éloignés.
+
+Odeur sans glouglou: siphon inexistant, sec ou joint de WC; glouglou puis odeur: siphon désamorcé ou ventilation bouchée; eau qui remonte: bouchon en aval.
+
+Pompes de relevage: clapet anti-retour, alarme, cuve accessible, entretien régulier; solution par défaut quand la gravité est impossible.
+
+À retenir: une évacuation fiable tient à trois choix, bon diamètre, pente régulière dans la plage, ventilation libre. Hygiène: gants, lunettes, bâches, désinfection; jamais de lingettes, graisses ou produits mélangés.

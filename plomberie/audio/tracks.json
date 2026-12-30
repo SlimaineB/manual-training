@@ -1,0 +1,71 @@
+{
+  "voice": "fr-FR-YvetteNeural",
+  "rate": "+0%",
+  "generator": "edge-tts",
+  "tracks": [
+    {
+      "num": 1,
+      "title": "1. Bases pratiques de l'eau : pression, débit et sécurité sanitaire",
+      "src": "audio/condense-01.mp3",
+      "script": "audio/scripts/condense-01.txt",
+      "duration": 228.0,
+      "words": 540
+    },
+    {
+      "num": 2,
+      "title": "2. Matériaux, raccords et techniques d'assemblage",
+      "src": "audio/condense-02.mp3",
+      "script": "audio/scripts/condense-02.txt",
+      "duration": 166.4,
+      "words": 381
+    },
+    {
+      "num": 3,
+      "title": "3. Alimentation en eau froide",
+      "src": "audio/condense-03.mp3",
+      "script": "audio/scripts/condense-03.txt",
+      "duration": 142.4,
+      "words": 321
+    },
+    {
+      "num": 4,
+      "title": "4. Production d'eau chaude sanitaire",
+      "src": "audio/condense-04.mp3",
+      "script": "audio/scripts/condense-04.txt",
+      "duration": 174.9,
+      "words": 376
+    },
+    {
+      "num": 5,
+      "title": "5. Évacuations et ventilation",
+      "src": "audio/condense-05.mp3",
+      "script": "audio/scripts/condense-05.txt",
+      "duration": 143.1,
+      "words": 318
+    },
+    {
+      "num": 6,
+      "title": "6. Appareils sanitaires et robinetterie",
+      "src": "audio/condense-06.mp3",
+      "script": "audio/scripts/condense-06.txt",
+      "duration": 187.5,
+      "words": 437
+    },
+    {
+      "num": 7,
+      "title": "7. Chauffage et réseaux hydrauliques",
+      "src": "audio/condense-07.mp3",
+      "script": "audio/scripts/condense-07.txt",
+      "duration": 169.8,
+      "words": 385
+    },
+    {
+      "num": 8,
+      "title": "8. Dépannage, entretien et mise en service",
+      "src": "audio/condense-08.mp3",
+      "script": "audio/scripts/condense-08.txt",
+      "duration": 152.3,
+      "words": 339
+    }
+  ]
+}

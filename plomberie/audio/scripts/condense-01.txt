@@ -1,0 +1,33 @@
+Chapitre 1. Bases pratiques de l'eau: pression, débit et sécurité sanitaire.
+
+Pression, débit, diamètre: les repères.
+
+1 bar égale 100 kilopascals environ 10,2 mètres de colonne d'eau; 1 mètre de colonne d'eau environ 0,098 bar. Chaque mètre de hauteur coûte environ 0,1 bar.
+
+Réseau 2 à 4 bar; après réducteur 2,5 à 3 bar; minimum 1 à 1,5 bar à une douche; vitesse visée 0,5 à 2 mètres par seconde en distribution.
+
+Q égale v fois S, avec S égale π fois D au carré sur 4 et D le diamètre intérieur. Les pertes varient comme v au carré: 12 litres par minute passe à 1,77 mètres par seconde en diamètre 14 (di 12) mais à 1,30 mètres par seconde en diamètre 16 (di 14).
+
+10 millimètres (cuivre diamètre 12) : Débit à 1,5 mètres par seconde : 7,1 litre par minute ; Débit max (2 mètres par seconde) : 9,4 litres par minute ; Usage typique : Lave-mains, chasse.
+
+12 millimètres (cuivre diamètre 14, PER diamètre 16) : Débit à 1,5 mètres par seconde : 10,2 litres par minute ; Débit max (2 mètres par seconde) : 13,6 litres par minute ; Usage typique : Lavabo, lave-linge, WC.
+
+14 millimètres (cuivre diamètre 16) : Débit à 1,5 mètres par seconde : 13,9 litres par minute ; Débit max (2 mètres par seconde) : 18,5 litres par minute ; Usage typique : Douche, évier.
+
+16 millimètres (PER diamètre 20) : Débit à 1,5 mètres par seconde : 18,1 litre par minute ; Débit max (2 mètres par seconde) : 24,1 litre par minute ; Usage typique : Groupe douche.
+
+20 millimètres (cuivre diamètre 22, PER diamètre 25) : Débit à 1,5 mètres par seconde : 28,3 litres par minute ; Débit max (2 mètres par seconde) : 37,7 litres par minute ; Usage typique : Colonne, nourrice.
+
+Sécurité sanitaire et sécurité du chantier.
+
+Eau potable: matériaux sanitaires, aucun tuyau plongé dans un liquide, aucun raccord permanent avec un circuit de chauffage, d'arrosage ou une machine. Catégories N F E N 1717: 1 aucun risque, 2 altération du goût ou de la température, 3 danger pour la santé, 4 danger mortel, 5 risque microbien ou viral grave. Clapet AA ou AB pour les risques faibles; disconnecteur BA ou CA pour les catégories 3, 4; coupure physique (surverse, écoulement libre, entrée d'air) pour la catégorie 5.
+
+Électricité: couper, vérifier l'absence de tension, consigner; outillage sur différentiel 30 milliampères, hors des flaques; ne jamais toucher à la liaison équipotentielle.
+
+Gaz: toute intervention est réservée à un professionnel qualifié. Odeur de gaz: pas d'interrupteur, ouvrir les fenêtres, couper si possible, évacuer, appeler le distributeur ou le 112.
+
+EPI: lunettes et gants pour la coupe et les produits, gants cuir et extincteur pour le brasage, visière et gants étanches pour le débouchage. Jamais de mélange soude et acide ou Javel et acide.
+
+Coup de bélier: purge de l'air, fixation des tubes, fermeture progressive, anti-bélier; contrôler réducteur et clapet si le bruit persiste.
+
+À retenir: la pression se lit à l'arrêt puis en débit; le diamètre se choisit sur le débit probable et la vitesse; l'eau potable ne se relie jamais à un fluide tiers sans protection conforme. En cas de doute: arrêter, isoler, mesurer, appeler.

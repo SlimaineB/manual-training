@@ -1,0 +1,29 @@
+Chapitre 7. Chauffage et réseaux hydrauliques.
+
+Repères de circuit et de sécurité.
+
+Régimes: 60 à 75 degrés Celsius en chauffage classique, 35 à 55 degrés Celsius en condensation ou PAC, 25 à 40 degrés Celsius en plancher chauffant; ΔT de 10 à 20 K (5 à 15 K en basse température).
+
+Vase d'expansion: volume d'expansion environ 3,5 pour cent du volume d'eau (300 litres vers 10,5 litres, vase de 12 à 18 litres); gonflage à vide environ 0,5 bar sous la pression de remplissage à froid; soupape souvent tarée à 3 bar, jamais bouchée, évacuation visible.
+
+Purger par le haut, compléter la pression, équilibrer par les robinets de retour. Débit d'un émetteur: q (mètres cubes par heure) égale P (kilowatts) sur (1,163 fois ΔT); 1 500 watts à ΔT 15 K environ 86 litres ou h.
+
+Besoins indicatifs: 10 à 20 watts ou mètres cubes (très bien isolé), 20 à 35 watts ou mètres cubes (RT 2012), 35 à 50 watts ou mètres cubes (moyen), 50 à 80 watts ou mètres cubes (peu isolé). En basse température, la puissance d'un radiateur chute: à 45 ou 40 degrés Celsius, environ 35 à 40 pour cent de sa puissance nominale (ΔT 50 K).
+
+Gaz, combustion, entretien annuel et ramonage: professionnels qualifiés gaz uniquement. PAC: partie frigorifique réservée aux titulaires de l'attestation fluides frigorigènes. ECS et chauffage restent séparés par échangeur ou clapets, remplissage par disconnecteur.
+
+Pannes typiques.
+
+Radiateur froid en haut : Cause probable : Air ; Action : Purger, compléter la pression.
+
+Radiateur froid en bas : Cause probable : Boues, dépôts ; Action : Vidanger, rincer, désembouer, inhibiteur.
+
+Un radiateur froid, les autres chauds : Cause probable : Tête bloquée, robinet fermé, air, déséquilibre ; Action : Ouvrir, purger, débloquer, équilibrer.
+
+Pression qui monte en chauffe : Cause probable : Vase dégonflé ou percé ; Action : Regonfler ou remplacer le vase.
+
+Sifflement : Cause probable : Débit trop élevé, clapet, réducteur ; Action : Réduire la pompe, équilibrer, remplacer le clapet.
+
+Claquement à la chauffe : Cause probable : Dilatation des tubes ; Action : Ajouter un support, laisser du jeu.
+
+À retenir: purger, vérifier vase et soupape, équilibrer, contrôler la pression à froid et en chauffe. Toute intervention gaz est interdite sans qualification; en cas d'odeur ou de suie, couper, aérer, évacuer, appeler.
