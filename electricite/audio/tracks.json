@@ -1,0 +1,72 @@
+{
+  "voice": "fr-FR-YvesNeural",
+  "rate": "-8%",
+  "pitch": "-4Hz",
+  "generator": "edge-tts",
+  "tracks": [
+    {
+      "num": 1,
+      "title": "1. Sécurité électrique et grandeurs de base",
+      "src": "audio/condense-01.mp3",
+      "script": "audio/scripts/condense-01.txt",
+      "duration": 148.7,
+      "words": 321
+    },
+    {
+      "num": 2,
+      "title": "2. Schémas, symboles et lecture d'un plan",
+      "src": "audio/condense-02.mp3",
+      "script": "audio/scripts/condense-02.txt",
+      "duration": 121.8,
+      "words": 247
+    },
+    {
+      "num": 3,
+      "title": "3. Câbles, calibres et chute de tension",
+      "src": "audio/condense-03.mp3",
+      "script": "audio/scripts/condense-03.txt",
+      "duration": 207.0,
+      "words": 450
+    },
+    {
+      "num": 4,
+      "title": "4. Protections et mise à la terre",
+      "src": "audio/condense-04.mp3",
+      "script": "audio/scripts/condense-04.txt",
+      "duration": 159.4,
+      "words": 331
+    },
+    {
+      "num": 5,
+      "title": "5. Installation domestique et tableau électrique",
+      "src": "audio/condense-05.mp3",
+      "script": "audio/scripts/condense-05.txt",
+      "duration": 172.0,
+      "words": 361
+    },
+    {
+      "num": 6,
+      "title": "6. Éclairage, prises et appareillage",
+      "src": "audio/condense-06.mp3",
+      "script": "audio/scripts/condense-06.txt",
+      "duration": 143.9,
+      "words": 302
+    },
+    {
+      "num": 7,
+      "title": "7. Moteurs et circuits de commande : câblage et dépannage",
+      "src": "audio/condense-07.mp3",
+      "script": "audio/scripts/condense-07.txt",
+      "duration": 162.2,
+      "words": 328
+    },
+    {
+      "num": 8,
+      "title": "8. Mesure, dépannage et mise en service",
+      "src": "audio/condense-08.mp3",
+      "script": "audio/scripts/condense-08.txt",
+      "duration": 225.6,
+      "words": 490
+    }
+  ]
+}

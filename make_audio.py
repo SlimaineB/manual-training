@@ -6,7 +6,9 @@ Usage :
     python3 make_audio.py                 # toutes les formations
     python3 make_audio.py frigoriste      # une seule formation
     python3 make_audio.py --force         # régénère les MP3 existants
-    python3 make_audio.py --voice fr-FR-YvesNeural
+    python3 make_audio.py --voice fr-FR-YvetteNeural --rate +0% --pitch +0Hz
+
+Voix par défaut : fr-FR-YvesNeural, débit -8 %, hauteur -4 Hz (voix posée).
 
 Les scripts parlés sont écrits dans <cours>/audio/condense-NN.txt, les MP3 dans
 <cours>/audio/condense-NN.mp3 et les métadonnées dans <cours>/audio/tracks.json.
@@ -25,8 +27,9 @@ from pathlib import Path
 from catalog import COURSES
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_VOICE = "fr-FR-YvetteNeural"
-DEFAULT_RATE = "+0%"
+DEFAULT_VOICE = "fr-FR-YvesNeural"
+DEFAULT_RATE = "-8%"
+DEFAULT_PITCH = "-4Hz"
 
 
 # --- Nettoyage du Markdown pour une lecture à voix haute -------------------
@@ -304,12 +307,12 @@ def audio_duration(path: Path) -> float:
         return round(path.stat().st_size * 8 / 48000, 1)
 
 
-async def synth_one(text: str, out_path: Path, voice: str, rate: str, retries: int = 4) -> None:
+async def synth_one(text: str, out_path: Path, voice: str, rate: str, pitch: str, retries: int = 4) -> None:
     import edge_tts  # type: ignore
     last = None
     for attempt in range(1, retries + 1):
         try:
-            comm = edge_tts.Communicate(text, voice=voice, rate=rate)
+            comm = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch)
             await comm.save(str(out_path))
             if out_path.exists() and out_path.stat().st_size > 1000:
                 return
@@ -321,7 +324,7 @@ async def synth_one(text: str, out_path: Path, voice: str, rate: str, retries: i
     raise RuntimeError(f"échec de synthèse pour {out_path.name} : {last}")
 
 
-async def process_course(cfg: dict, voice: str, rate: str, force: bool) -> None:
+async def process_course(cfg: dict, voice: str, rate: str, pitch: str, force: bool) -> None:
     key = cfg["key"]
     course_dir = ROOT / key
     condense = course_dir / "condense.md"
@@ -345,7 +348,7 @@ async def process_course(cfg: dict, voice: str, rate: str, force: bool) -> None:
         script_path.write_text(spoken, encoding="utf-8")
         if force or not mp3_path.exists():
             print(f"{key}: synthèse {stem} ({len(spoken.split())} mots)…", flush=True)
-            await synth_one(spoken, mp3_path, voice, rate)
+            await synth_one(spoken, mp3_path, voice, rate, pitch)
             await asyncio.sleep(0.6)
         duration = audio_duration(mp3_path)
         tracks.append({
@@ -359,6 +362,7 @@ async def process_course(cfg: dict, voice: str, rate: str, force: bool) -> None:
     meta = {
         "voice": voice,
         "rate": rate,
+        "pitch": pitch,
         "generator": "edge-tts",
         "tracks": tracks,
     }
@@ -373,6 +377,7 @@ def main() -> None:
     parser.add_argument("courses", nargs="*", help="clés des formations (défaut : toutes)")
     parser.add_argument("--voice", default=DEFAULT_VOICE, help=f"voix edge-tts (défaut : {DEFAULT_VOICE})")
     parser.add_argument("--rate", default=DEFAULT_RATE, help=f"débit (défaut : {DEFAULT_RATE})")
+    parser.add_argument("--pitch", default=DEFAULT_PITCH, help=f"hauteur (défaut : {DEFAULT_PITCH})")
     parser.add_argument("--force", action="store_true", help="régénérer les MP3 existants")
     args = parser.parse_args()
     names = args.courses or list(COURSES)
@@ -381,7 +386,7 @@ def main() -> None:
             raise SystemExit(f"Cours inconnu : {name}")
     async def run() -> None:
         for name in names:
-            await process_course(COURSES[name], args.voice, args.rate, args.force)
+            await process_course(COURSES[name], args.voice, args.rate, args.pitch, args.force)
     asyncio.run(run())
 
 

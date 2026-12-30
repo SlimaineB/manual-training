@@ -1,0 +1,39 @@
+Chapitre 8. Mesure, dépannage et mise en service.
+
+Mesurer et diagnostiquer.
+
+Instruments: multimètre CAT III (tensions, continuité), pince ampèremétrique (courant sans coupure, un seul conducteur), mégohmmètre 500 volts (isolement, hors tension), testeur de terre (barrette ouverte), VAT (source connue avant et après), contrôleur de DDR.
+
+Méthode: questionner vers sécuriser vers observer vers hypothèses vers tester par élimination (une mesure par hypothèse) vers réparer vers vérifier vers tracer.
+
+Seuils pratiques: continuité PE < 1 ohms; isolement 500 volts supérieur ou égal à 0,5 M ohms (viser supérieur ou égal à 1 M ohms; se référer à la version en vigueur); terre Ra inférieur ou égal à 50 sur IΔn et viser < 100 ohms; DDR 30 milliampères < 300 ms; réseau 230 volts ± 10 pour cent.
+
+Isolement: débrancher les récepteurs sensibles, mesurer L-PE, N-PE et L-N, décharger après l'essai; si la valeur est basse, diviser le circuit en tronçons.
+
+Habilitation et mise en service.
+
+Habilitation N F C 18 510: délivrée par l'employeur après formation théorique et pratique, évaluation et avis favorable; limitée à un domaine et à un type d'opérations, avec recyclage périodique.
+
+B0 : Ce que le titulaire peut faire : Opérations d'ordre non électrique à proximité d'installations; aucune opération électrique.
+
+BS : Ce que le titulaire peut faire : Remplacements à l'identique (fusibles, lampes, socles, interrupteurs), raccordements sur circuit en attente, réarmement; circuits terminaux inférieur ou égal à 400 volts et inférieur ou égal à 32 ampères.
+
+BE et attribut : Ce que le titulaire peut faire : Opérations spécifiques: Essai, Vérification, Mesurage ou Manœuvre, selon l'attribut.
+
+BR : Ce que le titulaire peut faire : Intervention BT générale: dépannage, mesures, remplacement, raccordement; consignation pour son propre compte.
+
+B1 volts : Ce que le titulaire peut faire : Exécutant de travaux BT au voisinage renforcé, sous la direction d'un chargé de travaux.
+
+B2 volts : Ce que le titulaire peut faire : Chargé de travaux BT au voisinage renforcé: dirige les travaux, reçoit l'attestation de consignation.
+
+BC : Ce que le titulaire peut faire : Chargé de consignation BT: consigne et déconsigne pour des tiers, uniquement.
+
+Non habilité: pas d'ouverture de tableau, pas de remplacement de disjoncteur ou de câble, pas de travail sous tension ni au voisinage de pièces nues.
+
+Mise en service: contrôle visuel, continuité PE et terre (barrette rebranchée), isolement, test du DDR, calibres et repérage, essais fonctionnels, contrôle d'absence d'échauffement, rapport écrit.
+
+Pièges: réarmer sans hypothèse; mesurer l'isolement avec l'électronique raccordée; oublier de rebrancher la barrette de terre; confondre BS (remplacement à l'identique) et BR (dépannage); croire qu'un bouton Test de DDR prouve la terre.
+
+À retenir: une panne se diagnostique par élimination, avec des mesures notées et comparées. Toute intervention sur le tableau ou l'installation fixe relève d'une habilitation adaptée; dans le doute, on arrête, on sécurise et on appelle un professionnel.
+
+Approfondir: méthode de diagnostic et pannes fréquentes, Approfondir: isolement, continuité, terre et DDR, Approfondir: habilitation, mise en service et rapport.

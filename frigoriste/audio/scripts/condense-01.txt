@@ -1,0 +1,19 @@
+Chapitre 1. Bases pratiques du froid: chaleur, pression et température.
+
+Le froid est une extraction de chaleur: le compresseur fournit le travail qui la déplace du froid vers le chaud. Le manifold lit des bars relatifs; tables et diagrammes se lisent en bars absolus.
+
+Conversions et gestes de mesure.
+
+Un schéma ou un bloc de code figure ici dans le texte.
+
+Sonde sur le tube nu, serrée, isolée, 1 à 2 min de stabilisation; jamais dans l'air ni sur un tube givré.
+
+Vide au vacuomètre: objectif courant sous 500 microns, maintien 15 à 30 min, remontée faible après isolement.
+
+SH égale T_asp − T_sat(BP); SC égale T_sat(HP) − T_liq; plage usuelle 4 à 8 K pour les deux.
+
+Bilan d'une enceinte: parois et produits et air neuf et portes et charges internes, puis marge de 10 à 20 pour cent.
+
+Avant de suspecter un manque de charge: porte, joints, givre, ventilateurs, condenseur, dégivrage.
+
+À retenir: une pression ne veut rien dire sans sa température de saturation; un COP se compare aux conditions réelles de mesure; le vide se juge au vacuomètre.

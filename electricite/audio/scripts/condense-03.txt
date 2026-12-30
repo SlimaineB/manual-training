@@ -1,0 +1,27 @@
+Chapitre 3. Câbles, calibres et chute de tension.
+
+Sections et calibres.
+
+Repères (cuivre, logement): éclairage 1,5 millimètres carrés sur 10, 16 ampères (8 points max); prises 1,5 millimètres carrés sur 16 ampères (8 socles) ou 2,5 millimètres carrés sur 20 ampères (12 socles); circuits spécialisés 2,5 millimètres carrés sur 20 ampères; cuisson mono 6 millimètres carrés sur 32 ampères; IRVE 10 millimètres carrés sur 40 ampères.
+
+Câbles: H07 volts-K souple ou fil rigide sous conduit; U1000 R2 volts 3G avec PE; 3G1,5 en ICTA 16 ou 20; 3G2,5 en ICTA 20.
+
+Iz corrigé égale Iz fois k_température fois k_groupement; vérifier Ib inférieur ou égal à In inférieur ou égal à Iz corrigé. Le disjoncteur est calibré sur la section du câble, jamais sur l'appareil.
+
+Exemple: 2,5 millimètres carrés (24 ampères), 40 degrés Celsius (0,87), 3 circuits groupés (0,70) vers 24 fois 0,87 fois 0,70 égale 14,6 ampères vers disjoncteur 16 ampères refusé; passer à 4 millimètres carrés (32 fois 0,87 fois 0,70 égale 19,5 ampères).
+
+Chute de tension.
+
+u égale 2 fois 0,023 fois L fois I fois cos φ sur S en monophasé; u égale 1,732 fois 0,023 fois L fois I fois cos φ sur S en triphasé; ΔU pour cent égale 100 fois u sur U (U égale 230 volts ou 400 volts).
+
+Limites usuelles (réseau public BT): 3 pour cent éclairage (6,9 volts à 230 volts), 5 pour cent autres usages (11,5 volts à 230 volts). Vérifier la version en vigueur et le type de raccordement.
+
+Longueurs maximales indicatives (cos φ égale 1): 1,5 millimètres carrés sur 10 ampères environ 22 mètres à 3 pour cent; 2,5 millimètres carrés sur 16 ampères environ 39 mètres à 5 pour cent; 6 millimètres carrés sur 32 ampères environ 46 mètres à 5 pour cent.
+
+Exemples: 2,5 millimètres carrés, 25 mètres, 16 ampères vers 7,36 volts égale 3,20 pour cent (OK prises); 1,5 millimètres carrés, 30 mètres, 10 ampères vers 9,20 volts égale 4,00 pour cent (NOK éclairage) vers 2,5 millimètres carrés: 5,52 volts égale 2,40 pour cent (OK).
+
+Pièges: un câble conforme en courant admissible peut être insuffisant en chute de tension; un câble court mais groupé dans un local chaud peut voir son Iz corrigé tomber sous le calibre; le PE a la même section que les actifs jusqu'à 16 millimètres carrés.
+
+À retenir: Ib vers In vers section vers Iz corrigé vers chute de tension vers conclusion écrite. Jamais 20 ampères sur 1,5 millimètres carrés ni 32 ampères sur 2,5 millimètres carrés. En cas de doute sur la longueur, augmenter la section.
+
+Approfondir: chute de tension, formule et exemples, Approfondir: dimensionner un circuit en 5 étapes, Approfondir: TP 2, dimensionner et vérifier la chute de tension.

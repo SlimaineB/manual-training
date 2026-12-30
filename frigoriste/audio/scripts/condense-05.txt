@@ -1,0 +1,23 @@
+Chapitre 5. Tuyauterie, brasage et mise en service.
+
+Préparer, braser, contrôler.
+
+Coupe d'équerre au coupe-tube, ébavurage intérieur et extérieur, dégraissage; rayon de cintrage d'au moins 3 à 5 fois le diamètre.
+
+Flare: collerette à 45 degrés sans fissure, serrage au couple (6,35 millimètres environ 14, 18 newtons mètres; 9,52 millimètres environ 30, 35 newtons mètres; 12,7 millimètres environ 45, 55 newtons mètres).
+
+Brasage capillaire: cuivre-phosphore auto-fluxant sur cuivre, argent et flux sur laiton ou acier, jeu 0,05 à 0,15 millimètres, chauffer le manchon, baguette fondue par le métal.
+
+Balayage à l'azote obligatoire pendant le brasage: sans lui, dépôt noir interne qui bouche filtres et capillaire.
+
+Un schéma ou un bloc de code figure ici dans le texte.
+
+Azote sec uniquement avec détendeur, pression inférieur ou égal à PS; jamais d'oxygène ni d'air comprimé.
+
+Vide: pompe deux étages, vacuomètre, moins de 500 microns, maintien 15 à 30 min, remontée faible après isolement.
+
+Charge à la balance, au gramme près, bouteille sur balance; récupération préalable obligatoire vers bouteille agréée (80 pour cent maximum).
+
+Mise en service: étanchéité, serrage électrique, ouverture des vannes, débit d'air, condensats, stabilisation 15 min, relevé de SH et SC.
+
+À retenir: un joint réussi est propre, régulier et sans dépôt noir à l'intérieur. Un circuit humide détruit le compresseur: le vide se mesure, il ne se devine pas.

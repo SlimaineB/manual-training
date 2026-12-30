@@ -343,6 +343,87 @@ body.drawer-open{overflow:hidden}
 <div class="page">
   <main class="content chapter-page">
 <h1 id="version-condensee-froid-climatisation-en-pratique">Version condensée — Froid &amp; climatisation en pratique</h1>
+<section class="audio-panel no-print" id="audio-condense" data-audio-key="frigoriste" aria-labelledby="audio-condense-title"><div class="audio-panel-head"><div><span class="audio-kicker">Audio &middot; version condensée</span><h2 id="audio-condense-title">Écouter le condensé</h2></div><span class="audio-total">8 pistes &middot; 16:07</span></div><p class="audio-note">Lecture à voix haute générée automatiquement (TTS). Le texte reste la référence ; les MP3 et les transcriptions sont téléchargeables.</p><audio id="audioCondensePlayer" controls preload="metadata" src="audio/condense-01.mp3"></audio><ol class="audio-tracks"><li><button type="button" class="audio-track" data-src="audio/condense-01.mp3" data-title="1. Bases pratiques du froid : chaleur, pression et température"><span class="audio-num">1</span><span class="audio-track-title">Bases pratiques du froid : chaleur, pression et température</span><span class="audio-dur">1:17</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-02.mp3" data-title="2. Fluides frigorigènes et réglementation"><span class="audio-num">2</span><span class="audio-track-title">Fluides frigorigènes et réglementation</span><span class="audio-dur">3:11</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-03.mp3" data-title="3. Le cycle frigorifique"><span class="audio-num">3</span><span class="audio-track-title">Le cycle frigorifique</span><span class="audio-dur">2:15</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-04.mp3" data-title="4. Composants d&#x27;une installation frigorifique"><span class="audio-num">4</span><span class="audio-track-title">Composants d&#x27;une installation frigorifique</span><span class="audio-dur">2:09</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-05.mp3" data-title="5. Tuyauterie, brasage et mise en service"><span class="audio-num">5</span><span class="audio-track-title">Tuyauterie, brasage et mise en service</span><span class="audio-dur">1:50</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-06.mp3" data-title="6. Diagnostic et dépannage"><span class="audio-num">6</span><span class="audio-track-title">Diagnostic et dépannage</span><span class="audio-dur">2:32</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-07.mp3" data-title="7. Climatisation, pompes à chaleur et réglages"><span class="audio-num">7</span><span class="audio-track-title">Climatisation, pompes à chaleur et réglages</span><span class="audio-dur">1:04</span></button></li><li><button type="button" class="audio-track" data-src="audio/condense-08.mp3" data-title="8. Sécurité, maintenance et obligations"><span class="audio-num">8</span><span class="audio-track-title">Sécurité, maintenance et obligations</span><span class="audio-dur">1:49</span></button></li></ol><script>
+(function () {
+  var panel = document.getElementById('audio-condense');
+  if (!panel) return;
+  var audio = document.getElementById('audioCondensePlayer');
+  var buttons = Array.prototype.slice.call(panel.querySelectorAll('.audio-track'));
+  if (!audio || !buttons.length) return;
+  var key = panel.getAttribute('data-audio-key') || 'cours';
+  var storeKey = 'audioCondense:' + key;
+  var current = 0;
+
+  function updateButtons() {
+    buttons.forEach(function (btn, i) {
+      btn.classList.toggle('active', i === current);
+      if (i === current) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+  }
+  function save() {
+    try {
+      localStorage.setItem(storeKey, JSON.stringify({i: current, t: audio.currentTime || 0}));
+    } catch (e) {}
+  }
+  function playCurrent() {
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function setTrack(i, autoplay) {
+    current = i;
+    var btn = buttons[i];
+    audio.src = btn.getAttribute('data-src');
+    audio.setAttribute('aria-label', 'Lecture : ' + btn.getAttribute('data-title'));
+    updateButtons();
+    save();
+    if (autoplay) playCurrent();
+  }
+  function restore() {
+    try {
+      var raw = localStorage.getItem(storeKey);
+      if (!raw) return false;
+      var state = JSON.parse(raw);
+      if (!state || typeof state.i !== 'number' || !buttons[state.i]) return false;
+      current = state.i;
+      var btn = buttons[current];
+      audio.src = btn.getAttribute('data-src');
+      audio.setAttribute('aria-label', 'Lecture : ' + btn.getAttribute('data-title'));
+      updateButtons();
+      var pos = Number(state.t) || 0;
+      if (pos > 0) {
+        audio.addEventListener('loadedmetadata', function () {
+          if (isFinite(audio.duration) && pos < audio.duration - 2) audio.currentTime = pos;
+        }, {once: true});
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  buttons.forEach(function (btn, i) {
+    btn.addEventListener('click', function () {
+      if (i === current && audio.src) {
+        if (audio.paused) playCurrent();
+        else audio.pause();
+      } else {
+        setTrack(i, true);
+      }
+    });
+  });
+  audio.addEventListener('ended', function () {
+    if (current < buttons.length - 1) setTrack(current + 1, true);
+    else save();
+  });
+  audio.addEventListener('pause', save);
+  window.addEventListener('beforeunload', save);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) save();
+  });
+  if (!restore()) setTrack(0, false);
+})();
+</script></section>
 <p>Cette page est un <strong>aide-mémoire de terrain</strong> : pour chaque module, l'essentiel à retenir, les gestes, les valeurs repères, les pannes typiques et les bons réflexes. Comptez <strong>2 à 4 heures</strong> pour un parcours complet, ou quelques minutes pour réviser un point avant une intervention ou un examen. Elle ne remplace ni le cours complet, ni la notice du constructeur, ni la réglementation en vigueur.</p>
 <p><strong>Mode d'emploi</strong> : lire un module, puis vérifier les gestes sur banc de formation encadré. Les valeurs sont des ordres de grandeur pédagogiques. Aucune manipulation de fluide frigorigène sans attestation d'aptitude ; aucun rejet à l'atmosphère ; tous les TP se font sur bancs de formation encadrés.</p>
 <h2 id="1-bases-pratiques-du-froid-chaleur-pression-et-temperature">1. Bases pratiques du froid : chaleur, pression et température</h2>

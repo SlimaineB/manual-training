@@ -1,0 +1,25 @@
+Chapitre 4. Protections et mise à la terre.
+
+Protéger les câbles et les personnes.
+
+Disjoncteur magnéto-thermique: thermique pour la surcharge, magnétique pour le court-circuit. Courbes: B 3, 5 In (résistif), C 5, 10 In (usage général), D 10, 20 In (moteurs, transformateurs).
+
+Pouvoir de coupure supérieur ou égal à courant de court-circuit présumé (souvent quelques kA en logement; se référer aux données du distributeur). Fusible: même calibre, même type, jamais de surcalibre.
+
+DDR: 30 milliampères pour les personnes, 300 milliampères pour l'incendie. Types AC (alternatif seul), A ( et continu pulsé), F ( et continu lisse et HF), B ( et continu lisse). Le DDR ne coupe ni surcharge ni court-circuit.
+
+Test du DDR au bouton (mécanisme) et au contrôleur de DDR (courant et temps: environ 30 milliampères, < 300 ms). Deux DDR 30 milliampères en série sans étude déclenchent ensemble.
+
+Terre et diagnostic.
+
+Logement en schéma TT: I_f égale 230 sur (Ra et Rb); condition Ra inférieur ou égal à 50 sur IΔn ( environ 1 667 ohms pour 30 milliampères); viser en pratique moins de 100 ohms. Exemple: Ra égale 80 ohms, Rb égale 10 ohms vers I_f égale 2,56 ampères, le DDR coupe, pas le disjoncteur C16.
+
+Mesure de terre: barrette ouverte, 3 piquets (intermédiaire à environ 62 pour cent ), puis rebrancher et serrer la barrette. Liaisons équipotentielles principales et liaison supplémentaire en salle d'eau (2,5 à 4 millimètres carrés selon protection).
+
+Parafoudre type 2 au tableau avec disjoncteur dédié et terre courte; vérifier le témoin de fin de vie.
+
+Pièges: réarmer sans hypothèse; confondre DDR et disjoncteur; mesurer la terre sans ouvrir la barrette; oublier de la rebrancher; croire qu'un DDR protège d'un contact direct.
+
+À retenir: disjoncteur égale câbles, DDR 30 milliampères égale personnes, terre et liaisons équipotentielles égale défaut. Un déclenchement est une information: on mesure avant de réarmer.
+
+Approfondir: le différentiel 30 milliampères, protecteur des personnes, Approfondir: terre, schémas de liaison et équipotentialité, Approfondir: TP 3, vérifier la terre et choisir ses protections.

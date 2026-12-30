@@ -1,0 +1,25 @@
+Chapitre 7. Moteurs et circuits de commande: câblage et dépannage.
+
+Moteur et couplage.
+
+Vitesse de synchronisme: ns égale 60 fois f sur p; à 50 hertz: 3 000, 1 500 ou 1 000 tr ou min; le rotor tourne un peu moins vite (glissement de quelques pour cent ). Exemple: 4 pôles vers 1 440 tr ou min.
+
+Courant nominal: I égale P sur (√3 fois U fois cos φ fois η); exemple 3 kilowatts, 400 volts, cos φ 0,8, η 0,85 vers I égale 6,4 ampères, valeur à régler sur le relais thermique.
+
+Plaque 230 ou 400 volts: étoile sur 400 volts, triangle sur 230 volts. Étoile égale barrettes W2-U2-V2; triangle égale barrettes verticales W2-U1, U2-V1, V2-W1; alimentation sur U1, V1, W1.
+
+Démarrage direct et dépannage.
+
+Puissance: sectionneur porte-fusible vers contacteur KM1 vers relais thermique F1 vers moteur M1. Commande: S1 NC arrêt en série, S2 NO marche, bobine A un, contact thermique 95-96 NC; auto-maintien 13-14 en parallèle sur S2.
+
+Étoile-triangle: démarrage en étoile (courant et couple divisés par environ 3), passage en triangle après 3 à 7 s, verrouillage mécanique et électrique des contacteurs.
+
+Inverseur: permutation de deux phases par deux contacteurs verrouillés; arrêt avant inversion. Variateur: paramétrer selon la plaque, câble moteur blindé, terre soignée; condensateurs chargés après coupure.
+
+Capteurs et API: entrées 24 volts DC (PNP ou NPN), sorties relais ou transistor; protecteurs et arrêt d'urgence jamais neutralisés; l'arrêt d'urgence ne remplace pas la consignation.
+
+Pièges: régler le thermique au-dessus du courant plaque supprime la protection; un mauvais couplage détruit le moteur en quelques secondes; un contacteur qui retombe quand on relâche S2 égale auto-maintien absent ou contact 13-14 HS.
+
+À retenir: lire la plaque avant de coupler; S1 NC en série, S2 NO, auto-maintien 13-14 en parallèle, thermique 95-96 en série; moteur qui tourne à l'envers égale deux phases à permuter, hors tension.
+
+Approfondir: lire la plaque et coupler le moteur, Approfondir: démarrage direct avec auto-maintien, Approfondir: étoile-triangle, inverseur, variateur et automatismes.

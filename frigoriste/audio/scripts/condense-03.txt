@@ -1,0 +1,17 @@
+Chapitre 3. Le cycle frigorifique.
+
+Compression (BP vers HP) vers condensation (vapeur vers liquide, rejette la chaleur) vers détente (HP vers BP, enthalpie constante) vers évaporation (liquide vers vapeur, absorbe la chaleur). La HP dépend du milieu de rejet, la BP de l'enceinte refroidie.
+
+Surchauffe, sous-refroidissement et pressions repères.
+
+Surchauffe SH : Plage usuelle : 4 à 8 K ; Trop bas : Retour de liquide, excès de charge, détendeur trop ouvert ; Trop haut : Manque de charge, fuite, filtre bouché, détendeur fermé.
+
+Sous-refroidissement SC : Plage usuelle : 4 à 8 K ; Trop bas : Manque de charge, fuite, condenseur froid ; Trop haut : Excès de charge, ligne liquide étranglée, incondensables.
+
+T_cond − T_air extérieur : Plage usuelle : 10 à 15 K ; Trop bas : Condenseur très efficace ; Trop haut : Condenseur sale, ventilateur faible, air chaud.
+
+T_air sortie évap − T_évap : Plage usuelle : 5 à 8 K ; Trop bas : Échangeur noyé, débit d'air fort ; Trop haut : Évaporateur encrassé, givré, débit faible.
+
+Pressions relatives indicatives à 5 degrés Celsius sur 40 degrés Celsius: R quatre cent dix A 8,3 sur 23,3 bar; R trente-deux 8,5 sur 23,8 bar; R cent trente-quatre A 2,5 sur 9,2 bar; R quatre cent quatre A 6,0 sur 17,3 bar. R sept cent quarante-quatre: environ 39,7 bar absolus à 5 degrés Celsius, point critique à 31 degrés Celsius et 73,8 bar. Zéotropes (R quatre cent quatre A, R quatre cent sept C, R-448 ampères, R-449 ampères): glissement de quelques kelvins, distinguer point de bulle et point de rosée.
+
+À retenir: on ne règle pas une pression, on agit sur un échangeur, un débit d'air ou une charge. Toujours croiser pressions, SH, SC et températures des échangeurs.

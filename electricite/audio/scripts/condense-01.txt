@@ -1,0 +1,25 @@
+Chapitre 1. Sécurité électrique et grandeurs de base.
+
+Seuils et gestes qui sauvent.
+
+Seuils (50 hertz, ordres de grandeur): perception environ 0,5 milliampères; tétanisation environ 10 milliampères; fibrillation dès 20, 30 milliampères; arrêt cardiaque supérieur ou égal à 1 ampère. Peau humide égale danger maximal.
+
+Conduite à tenir: ne pas toucher la victime vers couper l'alimentation vers alerter (15, 18, 112) vers secourir (RCP et DSA si formé).
+
+Domaines: TBT inférieur ou égal à 50 volts AC sur 120 volts DC; BT 50, 1000 volts AC; HTA 1, 50 kV; HT > 50 kV. Appareil minimum dans un tableau: CAT III 600 volts.
+
+Consignation: 1 séparer, 2 condamner, 3 identifier, 4 VAT, 5 terre et court-circuit (ou ruban); revérifier avant de toucher.
+
+Formules et mesure.
+
+Loi d'Ohm: U égale R fois I. Puissance: P égale U fois I fois cos φ en monophasé, P égale √3 fois U fois I fois cos φ en triphasé, cos φ égale 1 en résistif. Énergie: E (kilowattheures) égale P (kilowatts) fois t (h).
+
+Réseau 230 ou 400 volts: 230 volts phase-neutre, 400 volts entre phases (√3 fois 230 environ 398 volts). Exemple: radiateur 2 000 watts vers I égale 2000 sur 230 égale 8,7 ampères; R égale 230 au carré sur 2000 égale 26,5 ohms.
+
+Tension en parallèle (V environ ), courant en série ou à la pince, résistance et continuité hors tension et circuit déchargé.
+
+Pièges: ampèremètre branché en parallèle sur une prise égale court-circuit et arc; ohmmètre sur un circuit sous tension égale appareil détruit; calibre inférieur à la valeur présumée; tournevis néon qui ne prouve rien.
+
+À retenir: on ne travaille jamais sous tension; 30 milliampères est le seuil de protection des personnes; toute mesure de résistance se fait hors tension; un multimètre CAT III 600 volts minimum est indispensable dans un tableau.
+
+Approfondir: dangers du courant et gestes qui sauvent, Approfondir: consignation en 5 étapes, Approfondir: grandeurs, puissance et mesure.

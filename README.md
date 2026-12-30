@@ -26,21 +26,27 @@ La formation **Froid & climatisation** met l'accent sur l'installation et le dé
 
 ## Version audio (TTS)
 
-La version condensée de **Plomberie & sanitaire** dispose d'une version audio générée automatiquement (voix neuronale française Edge TTS) : 8 pistes, environ 23 minutes, lecteur intégré sur la page condensée, sur la page d'accueil du cours et dans chaque module (chapitres 1 à 8). Le portail signale les formations disposant d'une version audio et propose un lien direct « Écouter le condensé ».
+Les trois versions condensées (**Électricité**, **Froid & climatisation**, **Plomberie & sanitaire**) disposent d'une version audio générée automatiquement avec Edge TTS, voix **`fr-FR-YvesNeural` ralentie et posée** (`rate -8%`, `pitch -4Hz`). Chaque formation comporte 8 pistes, un lecteur intégré sur la page condensée, sur la page d'accueil du cours et dans chaque module (chapitres 1 à 8), ainsi qu'un lien direct « Écouter le condensé » sur le portail.
 
-- `plomberie/audio/condense-01.mp3` à `condense-08.mp3` : pistes MP3 mono.
-- `plomberie/audio/scripts/` : transcriptions lisibles des scripts parlés.
-- `plomberie/audio/tracks.json` : métadonnées lues par le build (titres, durées, chemins).
+| Formation | Pistes | Durée | Poids MP3 |
+|---|---:|---:|---:|
+| Électricité | 8 | ~22 min | ~7,7 Mo |
+| Froid & climatisation | 8 | ~16 min | ~5,5 Mo |
+| Plomberie & sanitaire | 8 | ~24 min | ~8,1 Mo |
+
+- `<formation>/audio/condense-01.mp3` à `condense-08.mp3` : pistes MP3 mono.
+- `<formation>/audio/scripts/` : transcriptions lisibles des scripts parlés.
+- `<formation>/audio/tracks.json` : métadonnées lues par le build (titres, durées, chemins, voix, débit, hauteur).
 - `make_audio.py` : extrait les scripts parlés de `condense.md`, nettoie les termes techniques et génère les MP3 ; le build injecte automatiquement les lecteurs dès que `tracks.json` existe.
 
 ```bash
-pip install edge-tts mutagen          # dépendances de génération audio
-python3 make_audio.py plomberie       # génère les MP3 de la plomberie
-python3 make_audio.py plomberie --force   # régénère les MP3 existants
-python3 make_audio.py --voice fr-FR-YvesNeural   # voix masculine
+pip install edge-tts mutagen                 # dépendances de génération audio
+python3 make_audio.py                        # génère les MP3 des trois formations
+python3 make_audio.py plomberie --force      # régénère une formation
+python3 make_audio.py --voice fr-FR-YvetteNeural --rate +0% --pitch +0Hz   # autre voix
 ```
 
-Pour généraliser aux autres formations, lancer `python3 make_audio.py electricite frigoriste` puis reconstruire le site : les lecteurs, les liens et le badge audio du portail sont ajoutés automatiquement. Les fichiers audio sont exclus de l'impression (`@media print`).
+Après génération, reconstruire le site (`python3 build_course.py && python3 build.py`) : les lecteurs, les liens et le badge audio du portail sont ajoutés automatiquement. Les fichiers audio sont exclus de l'impression (`@media print`).
 
 ## Parcours de certification
 

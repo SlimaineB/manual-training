@@ -1,0 +1,27 @@
+Chapitre 5. Installation domestique et tableau électrique.
+
+Tableau et circuits.
+
+Chaîne: arrivée vers comptage vers AGCP vers DDR vers peigne vers disjoncteurs vers circuits. GTL environ 0,6 fois 0,2 mètres; prévoir environ 20 pour cent de modules libres; tableau entre 0,90 et 1,80 mètres.
+
+Circuits usuels: éclairage 1,5 millimètres carrés sur 10, 16 ampères; prises 2,5 millimètres carrés sur 16, 20 ampères; spécialisés 2,5 millimètres carrés sur 20 ampères; cuisson mono 6 millimètres carrés sur 32 ampères; chauffe-eau 2,5 millimètres carrés sur 20 ampères; IRVE 10 millimètres carrés sur 40 ampères.
+
+Nombre de socles par circuit limité (8 ou 12 selon version et section; 5 dans l'ancienne pratique 2,5 ou 16 ampères). Un circuit spécialisé (cuisson, lave-linge, chauffe-eau, IRVE) a son propre disjoncteur et ne sert qu'à lui.
+
+Repérage: chaque départ étiqueté (numéro et usage), plan de repérage affiché près du tableau.
+
+Pose et salles d'eau.
+
+Gaines: ICTA 16 pour un 3G1,5, ICTA 20 pour un 3G2,5, ICTA 25 pour plusieurs circuits; boîtes accessibles, non noyées; 10 à 20 centimètres de réserve; jamais courants forts et faibles dans la même gaine.
+
+Salle d'eau: volume 0 égale intérieur du bac (IPX7, TBTS 12 volts seulement); volume 1 égale au-dessus jusqu'à 2,25 mètres (IPX4, aucun appareillage 230 volts); volume 2 égale 60 centimètres autour (IPX4, prise rasoir 20, 50 VA à transformateur de séparation admise); hors volume égale règles normales. Volume 3 supprimé depuis 2015.
+
+Tous les circuits de la salle d'eau en DDR 30 milliampères et liaison équipotentielle supplémentaire; jamais de boîte de dérivation sous la baignoire ou le receveur.
+
+Rénovation: mise en sécurité ≠ conformité. Traiter AGCP, DDR 30 milliampères, terre, tableau vétuste, conducteurs dégradés, salle d'eau; signaler les réserves par écrit.
+
+Pièges: remplacer un tableau sans vérifier l'état des câbles et la terre; mettre une prise ou un interrupteur dans un volume; confondre tableau principal et tableau divisionnaire.
+
+À retenir: un circuit égale un disjoncteur égale un repère; le DDR 30 milliampères et la terre sont indissociables; en salle d'eau, dans le doute, on place l'appareillage hors volume.
+
+Approfondir: les circuits d'un logement, Approfondir: règles de pose et zones sensibles, Approfondir: TP 4, câbler un tableau divisionnaire et ses circuits.

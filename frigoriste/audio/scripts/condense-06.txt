@@ -1,0 +1,25 @@
+Chapitre 6. Diagnostic et dépannage.
+
+Méthode et tableau express.
+
+Écouter vers observer vers sécuriser et mesurer à l'état stable vers calculer (SH, SC, approches) vers comparer et formuler une hypothèse vers tester, réparer, vérifier, tracer. Toujours croiser deux mesures et ne changer qu'une chose à la fois.
+
+HP haute : Cause probable : Condenseur sale, ventilateur faible, charge excessive, incondensables ; Vérification : T_cond − T_air, SC, propreté ; Action : Nettoyer, vérifier le ventilateur, contrôler la charge par pesée.
+
+HP basse : Cause probable : Manque de charge, fuite, compresseur usé ; Vérification : BP, SC, recherche de fuite ; Action : Réparer la fuite, vide, recharge pesée.
+
+BP haute : Cause probable : Charge excessive, détendeur trop ouvert, porte ouverte ; Vérification : SH basse, SC élevé ; Action : Récupérer l'excédent, corriger le détendeur ou l'usage.
+
+BP basse : Cause probable : Manque de charge, fuite, filtre bouché, givre ; Vérification : SH haute, givre, ΔT avant ou après filtre ; Action : Réparer, remplacer le filtre ou le détendeur.
+
+SH > 12 K et SC bas : Cause probable : Manque de charge, fuite, alimentation insuffisante ; Vérification : Détecteur de fuite, état du filtre ; Action : Localiser et réparer avant toute recharge.
+
+Givre sur l'aspiration : Cause probable : Retour de liquide, charge excessive ; Vérification : SH nulle, SC élevé ; Action : Arrêter, récupérer l'excédent, corriger le détendeur.
+
+Outils: manifold, thermomètre à pince, pince ampèremétrique, mégohmmètre, détecteur de fuite vérifié en air propre, vacuomètre, caméra thermique.
+
+Fuite: chercher du plus probable au moins probable (flares, vannes, brasures, collecteurs), balayage lent, sonde vers les points bas, confirmation au produit moussant.
+
+Jamais de recharge sans recherche de fuite, jamais de shunt d'une sécurité, récupération obligatoire avant ouverture.
+
+À retenir: un bon diagnostic commence par des mesures stables et se termine par un compte rendu chiffré. Remplacer une pièce sans mesure coûte cher et ne prouve rien.

@@ -1,0 +1,39 @@
+Chapitre 7. Climatisation, pompes à chaleur et réglages.
+
+Systèmes, dégivrage et réglages.
+
+Splits et multi-splits: filtres, batteries, condensats, SH ou SC, charge globale. DRV ou VRV: codes défaut, EEV, longueurs de ligne. Groupe d'eau glacée: températures d'eau (souvent 7 ou 12 degrés Celsius), débit, propreté.
+
+En chauffage, la vanne 4 voies inverse le cycle: l'échangeur extérieur devient évaporateur et givre, l'échangeur intérieur devient condenseur.
+
+Dégivrage automatique, bref et périodique; trop fréquent ou glace persistante égale sonde, charge, débit d'air ou paramètre à contrôler.
+
+Thermostat: hystérésis 1 à 2 K; inverter: fréquence modulée; EEV: pilotage automatique; loi d'eau: température d'eau adaptée à l'extérieur (exemple −5 degrés Celsius vers 35 degrés Celsius; 10 degrés Celsius vers 28 degrés Celsius).
+
+Dimensionnement indicatif chauffage: Φ égale G fois V fois ΔT (G de 0,4 à 2,5 watts/(mètres cubes, K) selon l'isolation); froid: ordre de 80 à 120 watts ou mètres carrés pour une pièce bien isolée.
+
+Implantation: dégagements d'air d'environ 10 à 30 centimètres à l'arrière, 30 centimètres sur les côtés, 50 centimètres devant; supports stables, silentblocs, ni source de chaleur ni feuilles.
+
+Condensats: pente 1 à 2 pour cent, siphon, évacuation libre; l'unité extérieure d'une PAC produit aussi de l'eau de dégivrage.
+
+Mise en service: étanchéité, vide, ouverture des vannes, serrage électrique, stabilisation 15 à 30 min, écart d'air de 8 à 12 K, relevé des pressions et de SH ou SC.
+
+Installer un split: l'ordre des gestes.
+
+Valider les emplacements (intérieur: hauteur, dégagement, accès filtres; extérieur: supports, dégagements d'air, bruit, accès vannes) et le tracé de la liaison.
+
+Poser la plaque intérieure de niveau et les supports extérieurs avec silentblocs; percer, fourreau, pente vers l'extérieur.
+
+Liaisons: coupe d'équerre, ébavurage, flare à 45 degrés au couple (6,35 millimètres environ 14, 18 newtons mètres; 9,52 millimètres environ 30, 35 newtons mètres; 12,7 millimètres environ 45, 55 newtons mètres), isolation continue.
+
+Condensats: pente 1 à 2 pour cent, siphon selon notice, essai à l'eau avant fermeture.
+
+Électricité: alimentation dédiée protégée, câblage selon le schéma constructeur, terre, serrage, repérage.
+
+Épreuve azote sec ( inférieur ou égal à PS, P2 égale P1 fois T2 ou T1) et détecteur et produit moussant; puis vide < 500 microns, maintien 15, 30 min, remontée faible.
+
+Ouvrir les vannes en grand, remettre les chapeaux; charge complémentaire pesée seulement si la liaison dépasse la longueur préchargée (ex. 20 grammes par mètre en 9,52 millimètres).
+
+Mettre en service (froid puis chaud), stabiliser 15 min, relever écart d'air, BP ou HP, SH ou SC, intensité, condensats; former le client aux filtres.
+
+À retenir: en climatisation comme en PAC, le même cycle fonctionne dans deux sens. La propreté des échangeurs, le débit d'air et la régulation expliquent la majorité des écarts de performance.

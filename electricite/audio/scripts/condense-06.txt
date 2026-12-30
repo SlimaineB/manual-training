@@ -1,0 +1,25 @@
+Chapitre 6. Éclairage, prises et appareillage.
+
+Luminaires et commandes.
+
+Choisir une LED en lumens, IRC ( supérieur ou égal à 80 en logement), température de couleur (2700, 3000 K chaud, 4000 K neutre) et efficacité (lm ou W). Équivalence: 60 watts incandescence environ 700, 800 lm vers LED 8, 10 watts.
+
+Repères d'éclairement: couloir 50, 100 lx; séjour et chambre 100, 200 lx; cuisine, salle de bain, bureau 200, 500 lx. Estimation: n égale E fois S sur (Φ fois U) avec U environ 0,5; exemple 12 mètres carrés à 100 lx avec 800 lm vers 3 luminaires.
+
+Va-et-vient: phase au commun C du 1er interrupteur; deux navettes entre 1-1 et 2-2; commun du 2e au retour de la lampe; neutre direct à la lampe; PE continu.
+
+Télérupteur: boutons-poussoirs en parallèle; minuterie: 3 fils (alimentation, commande, sortie); détecteur: le plus souvent 3 fils (L, N, retour), à régler en portée, lux et temporisation.
+
+Pannes et contrôle.
+
+Contrôle hors tension d'un va-et-vient: sur chaque interrupteur, C-1 continu dans une position et C-2 dans l'autre.
+
+Prises: bornes L, N, PE, serrage contrôlé, section du circuit respectée; une prise noircie ou ayant chauffé se remplace avec le câble abîmé.
+
+Télérupteur qui reste allumé: contact soudé ou bouton coincé. Détecteur qui s'allume seul: chaleur, courant d'air, portée trop grande. LED qui clignote: variateur incompatible, driver ou faux contact.
+
+Pièges: une LED qui clignote n'est pas forcément défectueuse; un interrupteur se câble sur la phase, jamais sur le neutre; les appareils connectés exigent souvent le neutre et une charge minimale.
+
+À retenir: on choisit une LED par ses lumens, son IRC et sa teinte; toute commande coupe la phase; on teste la lampe avant de démonter l'appareillage.
+
+Approfondir: choisir un éclairage sans se tromper, Approfondir: les montages d'éclairage à maîtriser, Approfondir: remplacer un interrupteur par un va-et-vient.

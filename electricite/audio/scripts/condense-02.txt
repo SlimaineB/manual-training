@@ -1,0 +1,23 @@
+Chapitre 2. Schémas, symboles et lecture d'un plan.
+
+Symboles et couleurs.
+
+Unifilaire égale départs, calibres, sections; multifilaire égale chaque conducteur; développé égale logique source vers protection vers commande vers récepteur.
+
+Couleurs: phases brun (L1), noir (L2), gris (L3); neutre bleu; PE vert-jaune exclusivement; navettes d'une autre couleur (souvent orange ou violet).
+
+Un circuit égale un disjoncteur égale un repère (ex. 1.1 Éclairage séjour). Toute commande coupe la phase, jamais le neutre.
+
+Lire un plan et métrer.
+
+Ordre de lecture: cartouche et échelle (1 ou 50 vers 1 centimètre égale 50 centimètres) vers pièces vers points vers cheminements vers circuits vers contrôles.
+
+Hauteurs usuelles: prises 0,30 mètres; plan de travail 1,10, 1,30 mètres; interrupteurs 0,90, 1,30 mètres; tableau 0,90, 1,80 mètres; applique 1,80, 2,00 mètres.
+
+Métré: cheminement et chutes verticales et 10 à 15 pour cent de pertes, puis arrondi à la longueur commerciale supérieure. Exemple: 12 et 4 fois 1,2 égale 16,8 mètres; fois 1,10 égale 18,5 mètres vers commander 20 mètres.
+
+Pièges: se fier à une couleur sans mesurer; oublier les chutes verticales et les pertes de coupe; confondre prise et socle; mélanger courants forts et faibles dans une même gaine.
+
+À retenir: le plan dit où passent les câbles, l'unifilaire dit comment c'est protégé. Vert-jaune égale terre, bleu égale neutre, jamais en navette. Le métré se fait toujours avec les chutes et une marge de coupe.
+
+Approfondir: symboles et repères de terrain, Approfondir: du plan architectural au schéma de câblage, Approfondir: lire un petit schéma.

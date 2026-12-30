@@ -1,6 +1,7 @@
 {
-  "voice": "fr-FR-YvetteNeural",
-  "rate": "+0%",
+  "voice": "fr-FR-YvesNeural",
+  "rate": "-8%",
+  "pitch": "-4Hz",
   "generator": "edge-tts",
   "tracks": [
     {
@@ -8,7 +9,7 @@
       "title": "1. Bases pratiques de l'eau : pression, débit et sécurité sanitaire",
       "src": "audio/condense-01.mp3",
       "script": "audio/scripts/condense-01.txt",
-      "duration": 228.0,
+      "duration": 237.4,
       "words": 540
     },
     {
@@ -16,7 +17,7 @@
       "title": "2. Matériaux, raccords et techniques d'assemblage",
       "src": "audio/condense-02.mp3",
       "script": "audio/scripts/condense-02.txt",
-      "duration": 166.4,
+      "duration": 172.7,
       "words": 381
     },
     {
@@ -24,7 +25,7 @@
       "title": "3. Alimentation en eau froide",
       "src": "audio/condense-03.mp3",
       "script": "audio/scripts/condense-03.txt",
-      "duration": 142.4,
+      "duration": 148.8,
       "words": 321
     },
     {
@@ -32,7 +33,7 @@
       "title": "4. Production d'eau chaude sanitaire",
       "src": "audio/condense-04.mp3",
       "script": "audio/scripts/condense-04.txt",
-      "duration": 174.9,
+      "duration": 180.3,
       "words": 376
     },
     {
@@ -40,7 +41,7 @@
       "title": "5. Évacuations et ventilation",
       "src": "audio/condense-05.mp3",
       "script": "audio/scripts/condense-05.txt",
-      "duration": 143.1,
+      "duration": 146.8,
       "words": 318
     },
     {
@@ -48,7 +49,7 @@
       "title": "6. Appareils sanitaires et robinetterie",
       "src": "audio/condense-06.mp3",
       "script": "audio/scripts/condense-06.txt",
-      "duration": 187.5,
+      "duration": 195.2,
       "words": 437
     },
     {
@@ -56,7 +57,7 @@
       "title": "7. Chauffage et réseaux hydrauliques",
       "src": "audio/condense-07.mp3",
       "script": "audio/scripts/condense-07.txt",
-      "duration": 169.8,
+      "duration": 176.4,
       "words": 385
     },
     {
@@ -64,7 +65,7 @@
       "title": "8. Dépannage, entretien et mise en service",
       "src": "audio/condense-08.mp3",
       "script": "audio/scripts/condense-08.txt",
-      "duration": 152.3,
+      "duration": 161.2,
       "words": 339
     }
   ]

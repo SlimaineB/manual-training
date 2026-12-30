@@ -1,0 +1,21 @@
+Chapitre 8. Sécurité, maintenance et obligations.
+
+EPI, urgence et maintenance.
+
+EPI: lunettes, gants cryogéniques ou anti-chaleur, chaussures de sécurité, vêtements couvrants; protection auditive et harnais selon la tâche.
+
+Consignation avant tout travail électrique; ventilation et détection en espace confiné; suppression des sources d'ignition pour les A deux L ou A trois.
+
+Urgence: évacuer, ventiler, alerter le 18 ou le 112; brûlure par le froid: rincer à l'eau tiède sans frotter; projection oculaire: rincer 15 min et consulter.
+
+Maintenance: condenseur et ailettes 1 à 2 fois par an avant l'été (T_cond − T_air < 15 K); filtres à air tous les 1 à 3 mois; essai des sécurités 1 fois par an; condensats et ventilateurs à chaque visite.
+
+Contrôle d'étanchéité: selon la charge, 5 sur 50 sur 500 tonnes équivalent CO2 vers 12 sur 6 sur 3 mois, intervalles doublés avec détection permanente; vérifier la version en vigueur du F Gas.
+
+PAC: avant la saison froide, contrôler le dégivrage, le circuit hydraulique, la pression, l'antigel et les appoints.
+
+Registre: identification, fluide, charge en kilogrammes et tonnes équivalent CO2, contrôles, interventions, quantités ajoutées et récupérées, opérateur.
+
+Compte rendu: constats, mesures avec unités et conditions, actions, fluide récupéré et ajouté, BSD, anomalies restantes, recommandations datées, signatures.
+
+À retenir: sécurité, propreté et traçabilité ne sont pas des options. Un compte rendu précis protège le client, le technicien et l'environnement.

@@ -1,0 +1,72 @@
+{
+  "voice": "fr-FR-YvesNeural",
+  "rate": "-8%",
+  "pitch": "-4Hz",
+  "generator": "edge-tts",
+  "tracks": [
+    {
+      "num": 1,
+      "title": "1. Bases pratiques du froid : chaleur, pression et température",
+      "src": "audio/condense-01.mp3",
+      "script": "audio/scripts/condense-01.txt",
+      "duration": 76.6,
+      "words": 181
+    },
+    {
+      "num": 2,
+      "title": "2. Fluides frigorigènes et réglementation",
+      "src": "audio/condense-02.mp3",
+      "script": "audio/scripts/condense-02.txt",
+      "duration": 191.4,
+      "words": 416
+    },
+    {
+      "num": 3,
+      "title": "3. Le cycle frigorifique",
+      "src": "audio/condense-03.mp3",
+      "script": "audio/scripts/condense-03.txt",
+      "duration": 134.7,
+      "words": 294
+    },
+    {
+      "num": 4,
+      "title": "4. Composants d'une installation frigorifique",
+      "src": "audio/condense-04.mp3",
+      "script": "audio/scripts/condense-04.txt",
+      "duration": 129.3,
+      "words": 262
+    },
+    {
+      "num": 5,
+      "title": "5. Tuyauterie, brasage et mise en service",
+      "src": "audio/condense-05.mp3",
+      "script": "audio/scripts/condense-05.txt",
+      "duration": 109.7,
+      "words": 220
+    },
+    {
+      "num": 6,
+      "title": "6. Diagnostic et dépannage",
+      "src": "audio/condense-06.mp3",
+      "script": "audio/scripts/condense-06.txt",
+      "duration": 152.3,
+      "words": 322
+    },
+    {
+      "num": 7,
+      "title": "7. Climatisation, pompes à chaleur et réglages",
+      "src": "audio/condense-07.mp3",
+      "script": "audio/scripts/condense-07.txt",
+      "duration": 64.2,
+      "words": 448
+    },
+    {
+      "num": 8,
+      "title": "8. Sécurité, maintenance et obligations",
+      "src": "audio/condense-08.mp3",
+      "script": "audio/scripts/condense-08.txt",
+      "duration": 109.2,
+      "words": 225
+    }
+  ]
+}

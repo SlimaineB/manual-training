@@ -1,0 +1,23 @@
+Chapitre 4. Composants d'une installation frigorifique.
+
+Organes et pannes typiques.
+
+Compresseur : Panne fréquente : Condensateur HS, rotor bloqué, clapets usés ; Signe observable : Bourdonnement sans démarrage, intensité anormale ; Action : Mesurer, remplacer le condensateur ou expertiser.
+
+Condenseur : Panne fréquente : Encrassement, ventilateur faible ; Signe observable : HP haute, T_cond − T_air > 15 K ; Action : Nettoyer, remplacer le ventilateur.
+
+Évaporateur : Panne fréquente : Givre, filtre colmaté, ventilateur HS ; Signe observable : BP basse, débit d'air faible ; Action : Dégivrer, nettoyer, contrôler sonde et dégivrage.
+
+Détendeur thermostatique : Panne fréquente : Bulbe déchargé, soupape bloquée ; Signe observable : SH très haute ou nulle, givre ; Action : Contrôler le bulbe, remplacer si nécessaire.
+
+Filtre déshydrateur : Panne fréquente : Colmatage, humidité ; Signe observable : Givre en aval, BP basse, voyant jaune ; Action : Remplacer après récupération et tirage au vide.
+
+Pressostat HP : Panne fréquente : Déclenchements répétés ; Signe observable : Coupure et réarmement manuel ; Action : Traiter la cause, jamais shunter.
+
+Compresseur: contrôler alimentation, protections, condensateur, enroulements et isolement avant de conclure au remplacement; hermétique égale non réparable.
+
+Détendeur thermostatique: ne régler qu'après contrôle de la charge, de la propreté et du débit d'air; avancer par quart de tour, attendre 10 à 15 min.
+
+Voyant avec bulles et SC bas égale sous-refroidissement insuffisant; SH très haute égale alimentation en défaut. Ne jamais neutraliser une sécurité.
+
+À retenir: la plupart des pannes de compresseur sont des défauts de condenseur, de charge ou de ventilation. Localiser, mesurer, puis remplacer.

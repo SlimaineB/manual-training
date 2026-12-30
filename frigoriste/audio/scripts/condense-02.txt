@@ -1,0 +1,27 @@
+Chapitre 2. Fluides frigorigènes et réglementation.
+
+Classes de sécurité et charge en tonnes équivalent CO2.
+
+A un : Signification : Faible toxicité, incombustible ; Fluides : R quatre cent dix A, R cent trente-quatre A, R quatre cent quatre A, R sept cent quarante-quatre ; Réflexe : Ventilation, EPI, détecteur adapté.
+
+A deux L : Signification : Légèrement inflammable ; Fluides : R trente-deux, R-1234yf, R-454B ; Réflexe : Pas de flamme ni d'étincelle, détecteur A deux L.
+
+A trois : Signification : Très inflammable ; Fluides : R deux cent quatre-vingt-dix, R-600a ; Réflexe : Zone ATEX, charge limitée, outils antistatiques.
+
+B deux L : Signification : Toxique et légèrement inflammable ; Fluides : R sept cent dix-sept (ammoniac) ; Réflexe : Spécialistes uniquement, ARI, détecteur NH₃.
+
+Un schéma ou un bloc de code figure ici dans le texte.
+
+GWP indicatifs: R quatre cent dix A 2 088; R trente-deux 675; R cent trente-quatre A 1 430; R quatre cent quatre A 3 922; R quatre cent sept C 1 774; R-1234yf 4; R deux cent quatre-vingt-dix et R-600a 3; R sept cent dix-sept 0; R sept cent quarante-quatre 1. Contrôles d'étanchéité: supérieur ou égal à 5 t vers 12 mois, supérieur ou égal à 50 t vers 6 mois, supérieur ou égal à 500 t vers 3 mois; intervalles doublés avec détection permanente. Seuils et exemptions évoluent avec le règlement F Gas (UE 2024 ou 573): vérifier la version en vigueur.
+
+Récupération, catégories et examen.
+
+Récupération obligatoire avant toute ouverture: bouteille agréée pesée, remplie à 80 pour cent maximum, étiquetée, sans mélange; fluide usagé remis en régénération avec BSD.
+
+Huiles: MO pour R-22, POE hygroscopique pour HFC ou HFO, PAG en automobile, PVE pour CO2; jamais de mélange, bidons refermés.
+
+Arrêté du 21 novembre 2025: catégories A un (toutes charges, fluorés et hydrocarbures), A2 (charge < 3 kilogrammes, ou < 6 kilogrammes si hermétiquement scellé et étiqueté), B (CO2), C (ammoniac), D, E, V, obligatoires au 1er janvier 2027; anciennes I à IV valables jusqu'au 12 mars 2029 avec remise à niveau.
+
+Examen: QCM et pratique sur équipement (ordre de grandeur A un ou A2: 1 h et 2 h 30), organisé par un organisme évaluateur certifié COFRAC, seul à délivrer l'attestation. Ce cours ne délivre pas l'attestation.
+
+À retenir: A2 suffit pour les petits équipements de moins de 3 kilogrammes, A un pour toutes charges. On récupère tout, on ne rejette rien. Attestation d'aptitude personnelle et attestation de capacité de l'entreprise sont obligatoires.
