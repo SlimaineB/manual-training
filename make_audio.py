@@ -6,9 +6,9 @@ Usage :
     python3 make_audio.py                 # toutes les formations
     python3 make_audio.py frigoriste      # une seule formation
     python3 make_audio.py --force         # régénère les MP3 existants
-    python3 make_audio.py --voice fr-FR-YvesNeural --rate +0% --pitch +0Hz
+    python3 make_audio.py --voice fr-FR-YvesNeural --rate -4% --pitch -2Hz
 
-Voix par défaut : fr-FR-YvetteNeural, débit -8 %, hauteur -4 Hz (voix posée).
+Voix par défaut : fr-FR-YvetteNeural, débit normal, hauteur normale.
 
 Les scripts parlés sont écrits dans <cours>/audio/condense-NN.txt, les MP3 dans
 <cours>/audio/condense-NN.mp3 et les métadonnées dans <cours>/audio/tracks.json.
@@ -28,8 +28,8 @@ from catalog import COURSES
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_VOICE = "fr-FR-YvetteNeural"
-DEFAULT_RATE = "-8%"
-DEFAULT_PITCH = "-4Hz"
+DEFAULT_RATE = "+0%"
+DEFAULT_PITCH = "+0Hz"
 
 
 # --- Nettoyage du Markdown pour une lecture à voix haute -------------------
