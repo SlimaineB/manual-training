@@ -1,0 +1,111 @@
+{
+  "categories": [
+    {
+      "id": "electricite",
+      "label": "Électricité"
+    },
+    {
+      "id": "froid",
+      "label": "Froid & climatisation"
+    },
+    {
+      "id": "plomberie",
+      "label": "Plomberie & sanitaire"
+    }
+  ],
+  "items": [
+    {
+      "key": "electricite",
+      "kind": "Formation pratique",
+      "title": "Électricité en pratique",
+      "short_title": "Électricité",
+      "category": "electricite",
+      "category_label": "Électricité",
+      "level": "Opérateur / réparateur",
+      "tags": [
+        "Électricité",
+        "Dépannage",
+        "Réparation",
+        "Entretien",
+        "Sécurité",
+        "Tableau",
+        "Mesures",
+        "Habilitation"
+      ],
+      "summary": "Sécurité et gestes de base, lecture de schéma, câbles et calibres, protections et terre, tableau électrique, éclairage et appareillage, moteurs et circuits de commande, mesures et diagnostic de pannes : le métier d'opérateur-réparateur en électricité.",
+      "stats": [
+        "8 modules",
+        "6 TP",
+        "Examen"
+      ],
+      "href": "electricite/index.html",
+      "condensed_href": "electricite/condense.html",
+      "full_href": "electricite/cours-complet.html",
+      "search": "électricité en pratique électricité formation pratique opérateur / réparateur électricité électricité dépannage réparation entretien sécurité tableau mesures habilitation sécurité et gestes de base, lecture de schéma, câbles et calibres, protections et terre, tableau électrique, éclairage et appareillage, moteurs et circuits de commande, mesures et diagnostic de pannes : le métier d'opérateur-réparateur en électricité. formation pratique d'électricité pour opérateur et réparateur : sécurité, repères, schémas, câbles, protections, tableau, éclairage, moteurs, mesures, diagnostic de pannes, entretien et remplacement de pièces. electricite"
+    },
+    {
+      "key": "frigoriste",
+      "kind": "Formation pratique",
+      "title": "Froid & climatisation en pratique (frigoriste)",
+      "short_title": "Frigoriste — froid & clim",
+      "category": "froid",
+      "category_label": "Froid & climatisation",
+      "level": "Opérateur / réparateur",
+      "tags": [
+        "Frigoriste",
+        "Froid",
+        "Climatisation",
+        "Installation clim",
+        "Split",
+        "Multi-split",
+        "Dépannage clim",
+        "PAC",
+        "Réparation",
+        "Entretien",
+        "Fluides frigorigènes",
+        "F-Gas"
+      ],
+      "summary": "Bases pratiques du froid, fluides et obligations F-Gas, cycle frigorifique, composants, brasage, tirage au vide et charge, diagnostic et réparation des pannes, installation et dépannage de climatisation (split, multi-split, PAC), entretien et sécurité : le métier d'opérateur-réparateur en froid et climatisation.",
+      "stats": [
+        "8 modules",
+        "6 TP",
+        "Examen"
+      ],
+      "href": "frigoriste/index.html",
+      "condensed_href": "frigoriste/condense.html",
+      "full_href": "frigoriste/cours-complet.html",
+      "search": "froid & climatisation en pratique (frigoriste) frigoriste — froid & clim formation pratique opérateur / réparateur froid & climatisation frigoriste froid climatisation installation clim split multi-split dépannage clim pac réparation entretien fluides frigorigènes f-gas bases pratiques du froid, fluides et obligations f-gas, cycle frigorifique, composants, brasage, tirage au vide et charge, diagnostic et réparation des pannes, installation et dépannage de climatisation (split, multi-split, pac), entretien et sécurité : le métier d'opérateur-réparateur en froid et climatisation. formation pratique de frigoriste pour opérateur et réparateur, orientée installation et dépannage de climatisation : repères du froid, fluides et f-gas, cycle, composants, brasage, tirage au vide, charge, pose et mise en service d'un split, diagnostic et réparation des pannes de clim, pac, entretien et sécurité. frigoriste"
+    },
+    {
+      "key": "plomberie",
+      "kind": "Formation pratique",
+      "title": "Plomberie & sanitaire en pratique",
+      "short_title": "Plomberie & sanitaire",
+      "category": "plomberie",
+      "category_label": "Plomberie & sanitaire",
+      "level": "Opérateur / réparateur",
+      "tags": [
+        "Plomberie",
+        "Sanitaire",
+        "Dépannage",
+        "Réparation",
+        "Entretien",
+        "Eau",
+        "Évacuation",
+        "ECS",
+        "Cuivre",
+        "PER"
+      ],
+      "summary": "Bases pratiques de l'eau, matériaux et raccords, alimentation en eau froide, eau chaude sanitaire, évacuations, appareils sanitaires et robinetterie, chauffage, dépannage, entretien et remplacement de pièces : le métier d'opérateur-réparateur en plomberie.",
+      "stats": [
+        "8 modules",
+        "6 TP",
+        "Examen"
+      ],
+      "href": "plomberie/index.html",
+      "condensed_href": "plomberie/condense.html",
+      "full_href": "plomberie/cours-complet.html",
+      "search": "plomberie & sanitaire en pratique plomberie & sanitaire formation pratique opérateur / réparateur plomberie & sanitaire plomberie sanitaire dépannage réparation entretien eau évacuation ecs cuivre per bases pratiques de l'eau, matériaux et raccords, alimentation en eau froide, eau chaude sanitaire, évacuations, appareils sanitaires et robinetterie, chauffage, dépannage, entretien et remplacement de pièces : le métier d'opérateur-réparateur en plomberie. formation pratique de plomberie et sanitaire pour opérateur et réparateur : repères de l'eau, raccords et matériaux, eau froide, ecs, évacuations, appareils sanitaires, robinetterie, chauffage, dépannage, entretien et mise en service. plomberie"
+    }
+  ]
+}

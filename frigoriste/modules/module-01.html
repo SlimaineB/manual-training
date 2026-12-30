@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="description" content="Module 1 — Bases pratiques du froid : chaleur, pression et température — Froid &amp; climatisation en pratique (frigoriste), édition décembre 2026.">
+<title>Module 1 — Bases pratiques du froid : chaleur, pression et température — Froid &amp; climatisation en pratique (frigoriste)</title>
+<style>
+:root{
+  --navy:#0b1f3a; --navy-2:#14375f; --teal:#0e7c86; --teal-d:#0a5b62;
+  --teal-l:#eef8f8; --amber:#9a5b06; --amber-l:#fff7e8; --red:#a4261b;
+  --ink:#172033; --muted:#596579; --line:#d9e0ea; --bg:#edf1f6; --code:#f4f7fb;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:10.8pt;line-height:1.55}
+.page{max-width:1060px;margin:0 auto;background:#fff;padding:44px 58px 70px;
+  box-shadow:0 12px 44px rgba(10,25,50,.14)}
+a{color:var(--teal-d);text-decoration:none}
+a:hover{text-decoration:underline}
+p{margin:.55em 0}
+strong{color:#0c1b30}
+code{font-family:"JetBrains Mono","DejaVu Sans Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.86em;background:#eef2f8;color:#8a1c2c;padding:1px 4px;border-radius:3px;
+  overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-left:4px solid var(--navy-2);
+  border-radius:6px;padding:11px 14px;margin:12px 0;overflow:auto;line-height:1.42}
+pre code{background:none;color:#111d33;padding:0;font-size:8.7pt;white-space:pre;
+  overflow-wrap:normal;word-break:normal}
+kbd{font-family:inherit;font-size:.82em;border:1px solid #b8c2d2;border-bottom-width:2px;
+  border-radius:4px;padding:1px 5px;background:#f7f9fc}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+
+/* Couverture */
+.cover{position:relative;overflow:hidden;border-radius:14px;color:#fff;
+  background:linear-gradient(140deg,#07162b 0%,#0b2547 48%,#0b5a66 100%);
+  padding:58px 54px 42px;min-height:78vh;display:flex;flex-direction:column;justify-content:space-between}
+.cover:before{content:"";position:absolute;right:-120px;top:-140px;width:460px;height:460px;
+  border-radius:50%;background:radial-gradient(circle,rgba(38,198,208,.42),rgba(38,198,208,0) 68%)}
+.cover:after{content:"";position:absolute;left:-80px;bottom:-160px;width:380px;height:380px;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,184,77,.20),rgba(255,184,77,0) 70%)}
+.cover>*{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:8.6pt;letter-spacing:.18em;text-transform:uppercase;
+  color:#9fe6ec;border:1px solid rgba(159,230,236,.45);border-radius:999px;padding:5px 12px}
+.cover-title{font-size:40pt;line-height:1.02;margin:26px 0 0;font-weight:800;letter-spacing:-.02em;
+  break-before:auto !important;background:none;border:none;padding:0;color:#fff;text-transform:none}
+.cover-title span{color:#7fe0e8}
+.cover-sub{font-size:14pt;line-height:1.35;color:#d7e6f3;max-width:680px;margin:16px 0 0;font-weight:400}
+.cover-chips{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0}
+.chip{font-size:8.8pt;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:5px 11px;color:#eaf4fb}
+.cover-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  border-top:1px solid rgba(255,255,255,.22);padding-top:18px;font-size:9pt;color:#d9e7f2}
+.cover-bottom strong{display:block;color:#8fe4ec;text-transform:uppercase;letter-spacing:.08em;
+  font-size:7.6pt;margin-bottom:3px}
+
+/* Titres */
+h1{font-size:23pt;line-height:1.16;color:#fff;margin:0 0 20px;padding:20px 24px;
+  border-radius:10px;background:linear-gradient(115deg,var(--navy) 0%,var(--navy-2) 62%,#0d6a76 100%);
+  letter-spacing:-.01em}
+h1 .mod{display:block;font-size:8.4pt;letter-spacing:.16em;text-transform:uppercase;
+  color:#93e2e9;font-weight:600;margin-bottom:6px}
+h2{font-size:15pt;color:var(--navy);margin:26px 0 10px;padding-bottom:5px;
+  border-bottom:2px solid #dbe5ef}
+h3{font-size:11.8pt;color:var(--teal-d);margin:18px 0 6px}
+h4{font-size:10.4pt;color:var(--navy-2);margin:14px 0 4px}
+
+/* Sommaire */
+.toc-page{padding-bottom:12px}
+.toc-title{font-size:25pt;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin:0 0 6px}
+.toc-intro{color:var(--muted);font-size:9.6pt;margin:0 0 18px}
+.toc-list{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc-list>li{padding:9px 0 8px;border-bottom:1px solid #e7edf4}
+.toc-list>li>a{font-weight:700;font-size:11.4pt;color:var(--navy)}
+.toc-sub{list-style:none;margin:5px 0 0;padding:0 0 0 2px;columns:2;column-gap:30px}
+.toc-sub li{font-size:9.3pt;padding:1.5px 0;break-inside:avoid}
+.toc-sub a{color:#36506c}
+.toc-num{display:inline-block;min-width:1.6em;color:var(--teal);font-weight:700}
+
+/* Encadrés (blockquotes) */
+blockquote{margin:14px 0;padding:9px 14px 10px;background:var(--teal-l);
+  border-left:4px solid var(--teal);border-radius:0 6px 6px 0;font-size:9.9pt}
+blockquote p{margin:.35em 0}
+blockquote ul,blockquote ol{margin:.35em 0 .35em 0;padding-left:1.25em}
+blockquote strong:first-child{display:inline-block;color:var(--teal-d);text-transform:uppercase;
+  font-size:8.2pt;letter-spacing:.09em;margin-bottom:2px}
+blockquote em{color:#2c4159}
+
+/* Tableaux */
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:9pt;line-height:1.42}
+thead th{background:var(--navy);color:#fff;text-align:left;padding:7px 8px;font-weight:600;
+  font-size:8.5pt;letter-spacing:.02em}
+td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+tbody tr:nth-child(even){background:#f6f9fc}
+td code{font-size:8.1pt}
+
+/* Listes */
+li{margin:.22em 0}
+ol,ul{padding-left:1.35em}
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding-left:0}
+
+/* Divers */
+.small{font-size:9pt;color:var(--muted)}
+.tag{display:inline-block;font-size:7.8pt;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--teal-d);background:#e3f3f4;border-radius:4px;padding:1px 6px}
+.tp{border:1px solid #cfe0e4;background:#f7fbfb;border-radius:8px;padding:2px 16px 8px;margin:16px 0}
+.print-hint{font-size:8.6pt;color:var(--muted);border-top:1px solid var(--line);
+  margin-top:26px;padding-top:10px}
+.footer-note{font-size:8.4pt;color:var(--muted)}
+
+/* Impression */
+@page{size:A4;margin:14mm 13mm 15mm 13mm}
+@media print{
+  body{background:#fff;font-size:9.9pt}
+  .page{max-width:none;margin:0;padding:0;box-shadow:none}
+  .no-print{display:none!important}
+  .cover{min-height:262mm;border-radius:0;padding:46px 40px 34px;break-after:page;page-break-after:always}
+  .cover-title{font-size:38pt}
+  h1{break-before:page;page-break-before:always;font-size:21pt;padding:15px 18px;margin-bottom:14px}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  h2{font-size:13.5pt;margin-top:20px}
+  h3{font-size:11pt}
+  table,figure,blockquote{break-inside:avoid;page-break-inside:avoid}
+  pre{break-inside:auto;page-break-inside:auto;font-size:8pt}
+  pre code{font-size:8pt}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  thead{display:table-header-group}
+  table{font-size:8.5pt}
+  .toc-sub{columns:2}
+  a{color:inherit;text-decoration:none}
+  .tp{break-inside:auto}
+}
+@media screen and (max-width:760px){
+  .page{padding:22px 18px 40px}
+  .cover{padding:34px 24px;min-height:auto}
+  .cover-title{font-size:29pt}
+  .cover-bottom{grid-template-columns:1fr}
+  .toc-sub{columns:1}
+  h1{font-size:19pt;padding:15px 16px}
+}
+
+/* En-tête collant, tiroir de sommaire, confort mobile */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:72px}
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;
+  padding:8px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);font-size:9.4pt}
+.topbar-brand{font-weight:800;color:var(--navy);letter-spacing:-.01em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.topbar-brand small{font-weight:500;color:var(--muted);margin-left:6px}
+.topbar-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.topbar button,.topbar a.btn{font:inherit;font-size:9pt;border:1px solid var(--line);
+  background:#fff;color:var(--navy);border-radius:7px;padding:6px 10px;cursor:pointer;
+  text-decoration:none;white-space:nowrap}
+.topbar button:hover,.topbar a.btn:hover{background:var(--teal-l);border-color:var(--teal)}
+.menu-btn{display:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:70;
+  background:linear-gradient(90deg,var(--teal),#26c6d0);transform:scaleX(0);transform-origin:0 50%}
+.toc-box{border:1px solid var(--line);border-radius:10px;padding:8px 16px 12px;background:#fbfdff}
+.toc-box>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;
+  font-size:11pt;list-style-position:inside}
+.toc-box[open]>summary{border-bottom:1px solid #e7edf4;margin-bottom:8px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 16px;border-radius:4px}
+.table-wrap>table{margin:0}
+.back-top{position:fixed;right:14px;bottom:16px;z-index:55;display:grid;place-items:center;
+  width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:17px;text-decoration:none;box-shadow:0 6px 18px rgba(10,25,50,.28);
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+
+.drawer-overlay{position:fixed;inset:0;background:rgba(7,22,43,.45);z-index:80;
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer-overlay.show{opacity:1;pointer-events:auto}
+.toc-drawer{position:fixed;top:0;left:0;bottom:0;width:min(88vw,380px);z-index:90;
+  background:#fff;box-shadow:0 0 40px rgba(7,22,43,.3);transform:translateX(-102%);
+  transition:transform .22s ease;display:flex;flex-direction:column}
+.toc-drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;border-bottom:1px solid var(--line);background:var(--navy);color:#fff}
+.drawer-head strong{font-size:11pt}
+.drawer-head button{font:inherit;font-size:16px;line-height:1;background:rgba(255,255,255,.12);
+  color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 10px;cursor:pointer}
+.drawer-body{overflow-y:auto;padding:8px 16px 28px;overscroll-behavior:contain}
+.drawer-body .toc-list>li{padding:6px 0}
+.drawer-body .toc-list>li>a{font-size:10pt;display:block;padding:4px 0}
+.drawer-body .toc-sub{display:block;columns:1;margin-top:2px}
+.drawer-body .toc-sub li{font-size:9pt;padding:3px 0}
+.drawer-body a{color:var(--navy)}
+.drawer-body .toc-sub a{color:#36506c}
+body.drawer-open{overflow:hidden}
+
+@media screen and (max-width:900px){
+  body{font-size:16px;line-height:1.62}
+  .page{padding:18px 16px 56px;box-shadow:none}
+  .topbar{padding:8px 12px}
+  .menu-btn{display:inline-flex;align-items:center;gap:6px}
+  .toc-page{padding-bottom:4px}
+  .toc-sub{display:none}
+  h1{font-size:24px;line-height:1.2;padding:16px 16px;margin-bottom:16px;border-radius:8px}
+  h2{font-size:20px;line-height:1.25;margin:30px 0 10px}
+  h3{font-size:17px;line-height:1.3;margin:22px 0 8px}
+  h4{font-size:16px}
+  p{margin:.75em 0}
+  ul,ol{padding-left:1.25em}
+  li{margin:.35em 0}
+  blockquote{padding:12px 14px;margin:16px 0;font-size:15.5px}
+  blockquote strong:first-child{font-size:11px}
+  code{font-size:.88em;padding:2px 4px}
+  pre{padding:12px;border-radius:6px}
+  pre code{font-size:12.5px;line-height:1.5}
+  .table-wrap{margin:14px -4px 18px;padding-bottom:4px}
+  .table-wrap>table{min-width:560px;font-size:13px;line-height:1.45}
+  thead th{padding:8px 9px;font-size:12px}
+  td{padding:8px 9px}
+  td code{font-size:12px}
+  .cover{min-height:auto;padding:36px 22px 28px;border-radius:10px}
+  .cover-title{font-size:34px}
+  .cover-sub{font-size:15px}
+  .cover-chips{gap:6px;margin:22px 0}
+  .chip{font-size:12px;padding:5px 10px}
+  .cover-bottom{grid-template-columns:1fr;gap:12px;font-size:13px}
+  .toc-title{font-size:26px}
+  .toc-box{padding:6px 14px 8px}
+  .toc-box>summary{font-size:17px;padding:12px 0}
+  .back-top{width:46px;height:46px;right:12px;bottom:14px;font-size:19px}
+  a.btn{display:none}
+}
+@media screen and (max-width:900px) and (min-width:561px){
+  .table-wrap>table{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.toc-drawer,.drawer-overlay,.back-top,.progress{display:none!important}
+  pre code{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+  .table-wrap{overflow:visible}
+  .toc-box{border:none;padding:0;background:none}
+  .toc-box>summary{display:none}
+  .toc-sub{display:block}
+  [id]{scroll-margin-top:0}
+}
+
+/* Version éclatée par chapitre */
+.topbar-brand{text-decoration:none}
+.home-hero{min-height:auto;padding:44px 44px 34px}
+.home-hero .cover-title{font-size:34pt}
+.home-hero .cover-sub{font-size:12.5pt}
+.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.chapter-card{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fbfdff;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.chapter-card:hover{border-color:var(--teal);box-shadow:0 6px 18px rgba(10,25,50,.08);text-decoration:none;transform:translateY(-1px)}
+.card-kicker{font-size:8.2pt;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);font-weight:700}
+.chapter-card strong{font-size:11.5pt;line-height:1.3;color:var(--navy)}
+.card-meta{font-size:8.8pt;color:var(--muted)}
+.breadcrumb{font-size:9pt;color:var(--muted);margin:0 0 14px}
+.breadcrumb a{color:var(--teal-d)}
+.chapter-toc{margin:0 0 20px}
+.chapter-toc-list{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.chapter-toc-list li{font-size:9.2pt;padding:2px 0;break-inside:avoid}
+.chapter-toc-list a{color:#36506c}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:34px 0 0;border-top:1px solid var(--line);padding-top:16px}
+.pager a{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#fbfdff;max-width:48%;font-weight:700;color:var(--navy);font-size:10pt}
+.pager a:hover{border-color:var(--teal);text-decoration:none;background:var(--teal-l)}
+.pager small{font-weight:500;color:var(--muted);font-size:8pt;text-transform:uppercase;letter-spacing:.08em}
+.pager .next{text-align:right;margin-left:auto}
+@media screen and (max-width:760px){
+  .chapter-grid{grid-template-columns:1fr}
+  .chapter-toc-list{columns:1}
+  .pager{flex-direction:column}
+  .pager a{max-width:none}
+  .pager .next{text-align:left}
+}
+@media screen and (max-width:900px){
+  .home-hero{padding:32px 22px 26px}
+  .home-hero .cover-title{font-size:30pt}
+  .home-hero .cover-sub{font-size:15px}
+  .chapter-card strong{font-size:16px}
+  .card-kicker{font-size:11px}
+  .card-meta{font-size:12.5px}
+  .breadcrumb{font-size:13px}
+  .chapter-toc-list li{font-size:14.5px}
+  .pager a{font-size:15px}
+  .pager small{font-size:11px}
+}
+@media print{
+  .home-hero,.chapter-grid,.pager,.breadcrumb,.chapter-toc{display:none!important}
+  body.multi h1{break-before:auto;page-break-before:auto}
+}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 26px}
+.course-card{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;background:#fbfdff}
+.course-card h3{margin:0;font-size:15pt;color:var(--navy);line-height:1.25}
+.course-card p{margin:0;color:#33445c;font-size:9.8pt}
+.course-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+.course-tag{font-size:8.2pt;background:var(--teal-l);color:var(--teal-d);border:1px solid #cfe0e4;border-radius:999px;padding:3px 9px;font-weight:600}
+.course-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.course-actions a{font-size:9.4pt;border:1px solid var(--line);border-radius:8px;padding:7px 11px;background:#fff;color:var(--navy);font-weight:700}
+.course-actions a:hover{border-color:var(--teal);background:var(--teal-l);text-decoration:none}
+.course-actions a.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.course-actions a.primary:hover{background:var(--navy-2)}
+.course-note{font-size:9pt;color:var(--muted);margin-top:4px}
+@media screen and (max-width:760px){.course-grid{grid-template-columns:1fr}}
+@media screen and (max-width:900px){.course-card h3{font-size:20px}.course-card p{font-size:15.5px}.course-tag{font-size:12px}.course-actions a{font-size:14px;padding:9px 13px}.course-note{font-size:14px}}
+</style>
+</head>
+<body id="top" class="multi">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="topbar no-print" aria-label="Navigation du support">
+  <a class="topbar-brand" href="../../index.html">Froid &amp; climatisation en pratique <small>édition 2026</small></a>
+  <div class="topbar-actions">
+    <button type="button" class="menu-btn" id="menuBtn" aria-controls="tocDrawer" aria-expanded="false">☰ Sommaire</button>
+    <a class="btn" href="../../index.html">Tous les cours</a>
+    <a class="btn" href="../condense.html">Version condensée</a>
+    <a class="btn" href="../cours-complet.html">Version complète</a>
+    <a class="btn" href="#" onclick="window.print();return false;">Imprimer</a>
+  </div>
+</nav>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="toc-drawer no-print" id="tocDrawer" aria-label="Sommaire" aria-hidden="true">
+  <div class="drawer-head">
+    <strong>Sommaire du cours</strong>
+    <button type="button" id="closeDrawer" aria-label="Fermer le sommaire">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerToc"><ol class="toc-list">
+<li><a href="avant-propos.html">Avant-propos — mode d&#x27;emploi</a>
+<ul class="toc-sub">
+<li><a href="avant-propos.html#objectif-et-public">Objectif et public</a></li>
+<li><a href="avant-propos.html#ce-que-la-formation-ne-remplace-pas">Ce que la formation ne remplace pas</a></li>
+<li><a href="avant-propos.html#parcours-des-8-modules-et-des-6-tp">Parcours des 8 modules et des 6 TP</a></li>
+<li><a href="avant-propos.html#certification-et-parcours">Certification et parcours</a></li>
+<li><a href="avant-propos.html#principes-directeurs">Principes directeurs</a></li>
+<li><a href="avant-propos.html#mode-demploi">Mode d&#x27;emploi</a></li>
+<li><a href="avant-propos.html#avertissement-securite-et-reglementation">Avertissement sécurité et réglementation</a></li>
+</ul>
+</li>
+<li><a href="#top">Module 1 — Bases pratiques du froid : chaleur, pression et température</a>
+<ul class="toc-sub">
+<li><a href="#10-comprendre-les-concepts">1.0 Comprendre les concepts</a></li>
+<li><a href="#11-temperature-pression-et-vide-les-bons-reflexes-de-mesure">1.1 Température, pression et vide : les bons réflexes de mesure</a></li>
+<li><a href="#12-chaleur-sensible-latente-et-lecture-du-p-h">1.2 Chaleur sensible, latente et lecture du P-h</a></li>
+<li><a href="#13-puissances-cop-et-bilan-simplifie-dune-enceinte">1.3 Puissances, COP et bilan simplifié d&#x27;une enceinte</a></li>
+<li><a href="#14-tp-1-lire-un-diagramme-p-h-et-calculer-un-cop">1.4 TP 1 — Lire un diagramme P-h et calculer un COP</a></li>
+<li><a href="#15-a-retenir">1.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-02.html">Module 2 — Fluides frigorigènes et réglementation</a>
+<ul class="toc-sub">
+<li><a href="module-02.html#20-comprendre-les-concepts">2.0 Comprendre les concepts</a></li>
+<li><a href="module-02.html#21-familles-de-fluides-classes-de-securite-et-fluides-du-marche">2.1 Familles de fluides, classes de sécurité et fluides du marché</a></li>
+<li><a href="module-02.html#22-reglementation-f-gas-etiquetage-et-controles-detancheite">2.2 Réglementation F-Gas, étiquetage et contrôles d&#x27;étanchéité</a></li>
+<li><a href="module-02.html#23-recuperation-huiles-bouteilles-et-bonnes-pratiques">2.3 Récupération, huiles, bouteilles et bonnes pratiques</a></li>
+<li><a href="module-02.html#24-a-retenir">2.4 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-03.html">Module 3 — Le cycle frigorifique</a>
+<ul class="toc-sub">
+<li><a href="module-03.html#30-comprendre-les-concepts">3.0 Comprendre les concepts</a></li>
+<li><a href="module-03.html#31-les-quatre-etapes-et-les-deux-pressions">3.1 Les quatre étapes et les deux pressions</a></li>
+<li><a href="module-03.html#32-surchauffe-et-sous-refroidissement-les-deux-reglages-cles">3.2 Surchauffe et sous-refroidissement : les deux réglages clés</a></li>
+<li><a href="module-03.html#33-pressions-saturantes-manifold-et-diagnostic-par-les-temperatures">3.3 Pressions saturantes, manifold et diagnostic par les températures</a></li>
+<li><a href="module-03.html#34-tp-2-relever-les-temperatures-et-pressions-dun-cycle-en-fonctionnement">3.4 TP 2 — Relever les températures et pressions d&#x27;un cycle en fonctionnement</a></li>
+<li><a href="module-03.html#35-a-retenir">3.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-04.html">Module 4 — Composants d&#x27;une installation frigorifique</a>
+<ul class="toc-sub">
+<li><a href="module-04.html#40-comprendre-les-concepts">4.0 Comprendre les concepts</a></li>
+<li><a href="module-04.html#41-compresseurs-reconnaitre-controler-diagnostiquer">4.1 Compresseurs : reconnaître, contrôler, diagnostiquer</a></li>
+<li><a href="module-04.html#42-condenseurs-et-evaporateurs-entretien-et-defauts">4.2 Condenseurs et évaporateurs : entretien et défauts</a></li>
+<li><a href="module-04.html#43-detendeurs-et-organes-annexes">4.3 Détendeurs et organes annexes</a></li>
+<li><a href="module-04.html#44-protections-electriques-pannes-typiques-et-exercices-guides">4.4 Protections électriques, pannes typiques et exercices guidés</a></li>
+<li><a href="module-04.html#45-a-retenir">4.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-05.html">Module 5 — Tuyauterie, brasage et mise en service</a>
+<ul class="toc-sub">
+<li><a href="module-05.html#50-comprendre-les-concepts">5.0 Comprendre les concepts</a></li>
+<li><a href="module-05.html#51-coupe-cintrage-et-raccords-flare">5.1 Coupe, cintrage et raccords flare</a></li>
+<li><a href="module-05.html#52-brasage-sous-balayage-dazote">5.2 Brasage sous balayage d&#x27;azote</a></li>
+<li><a href="module-05.html#53-tirage-au-vide-epreuve-a-lazote-et-charge">5.3 Tirage au vide, épreuve à l&#x27;azote et charge</a></li>
+<li><a href="module-05.html#54-tp-3-braser-tirer-au-vide-et-charger-un-banc-frigorifique">5.4 TP 3 — Braser, tirer au vide et charger un banc frigorifique</a></li>
+<li><a href="module-05.html#55-a-retenir">5.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-06.html">Module 6 — Diagnostic et dépannage</a>
+<ul class="toc-sub">
+<li><a href="module-06.html#60-comprendre-les-concepts">6.0 Comprendre les concepts</a></li>
+<li><a href="module-06.html#61-methode-de-diagnostic-et-outillage">6.1 Méthode de diagnostic et outillage</a></li>
+<li><a href="module-06.html#62-tableau-de-diagnostic-pressions-surchauffe-et-sous-refroidissement">6.2 Tableau de diagnostic : pressions, surchauffe et sous-refroidissement</a></li>
+<li><a href="module-06.html#63-pannes-electriques-mecaniques-bruit-et-contamination">6.3 Pannes électriques, mécaniques, bruit et contamination</a></li>
+<li><a href="module-06.html#64-tp-4-diagnostiquer-une-surchauffe-un-sous-refroidissement-et-une-fuite">6.4 TP 4 — Diagnostiquer une surchauffe, un sous-refroidissement et une fuite</a></li>
+<li><a href="module-06.html#65-a-retenir">6.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-07.html">Module 7 — Climatisation, pompes à chaleur et réglages</a>
+<ul class="toc-sub">
+<li><a href="module-07.html#70-comprendre-les-concepts">7.0 Comprendre les concepts</a></li>
+<li><a href="module-07.html#71-splits-multi-splits-drvvrv-et-groupes-deau-glacee">7.1 Splits, multi-splits, DRV/VRV et groupes d&#x27;eau glacée</a></li>
+<li><a href="module-07.html#72-pompes-a-chaleur-types-inversion-de-cycle-et-degivrage">7.2 Pompes à chaleur : types, inversion de cycle et dégivrage</a></li>
+<li><a href="module-07.html#73-regulation-dimensionnement-indicatif-et-mise-en-service">7.3 Régulation, dimensionnement indicatif et mise en service</a></li>
+<li><a href="module-07.html#74-tp-5-mettre-en-service-et-regler-une-climatisation-ou-une-pac">7.4 TP 5 — Mettre en service et régler une climatisation ou une PAC</a></li>
+<li><a href="module-07.html#75-a-retenir">7.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-08.html">Module 8 — Sécurité, maintenance et obligations</a>
+<ul class="toc-sub">
+<li><a href="module-08.html#80-comprendre-les-concepts">8.0 Comprendre les concepts</a></li>
+<li><a href="module-08.html#81-risques-epi-et-procedures-durgence">8.1 Risques, EPI et procédures d&#x27;urgence</a></li>
+<li><a href="module-08.html#82-maintenance-preventive-et-periodicites">8.2 Maintenance préventive et périodicités</a></li>
+<li><a href="module-08.html#83-registre-tracabilite-et-compte-rendu">8.3 Registre, traçabilité et compte rendu</a></li>
+<li><a href="module-08.html#84-tp-6-maintenance-preventive-et-controle-detancheite">8.4 TP 6 — Maintenance préventive et contrôle d&#x27;étanchéité</a></li>
+<li><a href="module-08.html#85-a-retenir">8.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="examen.html">Examen final — Froid &amp; climatisation en pratique</a>
+<ul class="toc-sub">
+<li><a href="examen.html#partie-1-questions-courtes-20-points">Partie 1 — Questions courtes (20 points)</a></li>
+<li><a href="examen.html#partie-2-exercices-et-calculs-40-points">Partie 2 — Exercices et calculs (40 points)</a></li>
+<li><a href="examen.html#partie-3-cas-pratiques-40-points">Partie 3 — Cas pratiques (40 points)</a></li>
+<li><a href="examen.html#bareme-et-conseils">Barème et conseils</a></li>
+</ul>
+</li>
+<li><a href="annexe-a.html">Annexe A — Glossaire</a>
+</li>
+<li><a href="annexe-b.html">Annexe B — Checklists, fiches et modèles</a>
+<ul class="toc-sub">
+<li><a href="annexe-b.html#b1-checklist-avant-toute-intervention-frigorifique">B.1 Checklist « avant toute intervention frigorifique »</a></li>
+<li><a href="annexe-b.html#b2-checklist-brasage-sous-azote">B.2 Checklist « brasage sous azote »</a></li>
+<li><a href="annexe-b.html#b3-checklist-epreuve-azote-tirage-au-vide-et-charge">B.3 Checklist « épreuve azote, tirage au vide et charge »</a></li>
+<li><a href="annexe-b.html#b4-checklist-installer-un-split-clim">B.4 Checklist « installer un split » (clim)</a></li>
+<li><a href="annexe-b.html#b5-fiche-de-releve-split-pac-en-fonctionnement">B.5 Fiche de relevé — split / PAC en fonctionnement</a></li>
+<li><a href="annexe-b.html#b6-checklist-maintenance-preventive-et-controle-detancheite">B.6 Checklist « maintenance préventive et contrôle d&#x27;étanchéité »</a></li>
+<li><a href="annexe-b.html#b7-tableau-express-depannage-de-climatisation">B.7 Tableau express — dépannage de climatisation</a></li>
+<li><a href="annexe-b.html#b8-modele-de-registre-dequipement-et-de-compte-rendu">B.8 Modèle de registre d&#x27;équipement et de compte rendu</a></li>
+</ul>
+</li>
+<li><a href="annexe-c.html">Annexe C — Sources, réglementation et bibliographie</a>
+<ul class="toc-sub">
+<li><a href="annexe-c.html#c1-reglementation-des-fluides-frigorigenes-f-gas">C.1 Réglementation des fluides frigorigènes (F-Gas)</a></li>
+<li><a href="annexe-c.html#c2-normes-et-referentiels-techniques">C.2 Normes et référentiels techniques</a></li>
+<li><a href="annexe-c.html#c3-organismes-et-ressources">C.3 Organismes et ressources</a></li>
+<li><a href="annexe-c.html#c4-ouvrages-et-supports-conseilles">C.4 Ouvrages et supports conseillés</a></li>
+<li><a href="annexe-c.html#c5-parcours-de-certification-et-demploi">C.5 Parcours de certification et d&#x27;emploi</a></li>
+</ul>
+</li>
+<li><a href="annexe-d.html">Annexe D — Aide-mémoire</a>
+<ul class="toc-sub">
+<li><a href="annexe-d.html#d1-les-reflexes-securite-et-conformite">D.1 Les réflexes sécurité et conformité</a></li>
+<li><a href="annexe-d.html#d2-formulaire">D.2 Formulaire</a></li>
+<li><a href="annexe-d.html#d3-reperes-par-fluide">D.3 Repères par fluide</a></li>
+<li><a href="annexe-d.html#d4-plages-de-fonctionnement-et-diagnostic-express">D.4 Plages de fonctionnement et diagnostic express</a></li>
+<li><a href="annexe-d.html#d5-installation-dun-split-lordre-qui-fait-gagner-du-temps">D.5 Installation d&#x27;un split : l&#x27;ordre qui fait gagner du temps</a></li>
+<li><a href="annexe-d.html#d6-valeurs-de-serrage-et-de-vide">D.6 Valeurs de serrage et de vide</a></li>
+<li><a href="annexe-d.html#d7-periodicites-et-obligations">D.7 Périodicités et obligations</a></li>
+</ul>
+</li>
+<li><a href="annexe-e.html">Annexe E — Corrigés des TP et de l&#x27;examen</a>
+<ul class="toc-sub">
+<li><a href="annexe-e.html#e1-corrige-du-tp-1-lire-un-diagramme-p-h-et-calculer-un-cop">E.1 Corrigé du TP 1 — Lire un diagramme P-h et calculer un COP</a></li>
+<li><a href="annexe-e.html#e2-corrige-du-tp-2-relever-les-temperatures-et-pressions-dun-cycle">E.2 Corrigé du TP 2 — Relever les températures et pressions d&#x27;un cycle</a></li>
+<li><a href="annexe-e.html#e3-corrige-du-tp-3-braser-tirer-au-vide-et-charger-un-banc-frigorifique">E.3 Corrigé du TP 3 — Braser, tirer au vide et charger un banc frigorifique</a></li>
+<li><a href="annexe-e.html#e4-corrige-du-tp-4-diagnostiquer-surchauffe-sous-refroidissement-et-fuite">E.4 Corrigé du TP 4 — Diagnostiquer surchauffe, sous-refroidissement et fuite</a></li>
+<li><a href="annexe-e.html#e5-corrige-du-tp-5-mettre-en-service-et-regler-une-climatisation-ou-une-pac">E.5 Corrigé du TP 5 — Mettre en service et régler une climatisation ou une PAC</a></li>
+<li><a href="annexe-e.html#e6-corrige-du-tp-6-maintenance-preventive-et-controle-detancheite">E.6 Corrigé du TP 6 — Maintenance préventive et contrôle d&#x27;étanchéité</a></li>
+<li><a href="annexe-e.html#e7-corrige-de-lexamen-final">E.7 Corrigé de l&#x27;examen final</a></li>
+</ul>
+</li>
+</ol></div>
+</aside>
+<div class="page">
+  <main class="content chapter-page">
+<p class="breadcrumb no-print"><a href="../index.html">Sommaire du cours</a> &rsaquo; <span>Module 1 — Bases pratiques du froid : chaleur, pression et température</span></p>
+<h1 id="module-1-bases-pratiques-du-froid-chaleur-pression-et-temperature">Module 1 — Bases pratiques du froid : chaleur, pression et température</h1>
+<details class="toc-box chapter-toc" open><summary>Dans ce chapitre</summary><ul class="chapter-toc-list"><li><a href="#10-comprendre-les-concepts">1.0 Comprendre les concepts</a></li>
+<li><a href="#11-temperature-pression-et-vide-les-bons-reflexes-de-mesure">1.1 Température, pression et vide : les bons réflexes de mesure</a></li>
+<li><a href="#12-chaleur-sensible-latente-et-lecture-du-p-h">1.2 Chaleur sensible, latente et lecture du P-h</a></li>
+<li><a href="#13-puissances-cop-et-bilan-simplifie-dune-enceinte">1.3 Puissances, COP et bilan simplifié d&#x27;une enceinte</a></li>
+<li><a href="#14-tp-1-lire-un-diagramme-p-h-et-calculer-un-cop">1.4 TP 1 — Lire un diagramme P-h et calculer un COP</a></li>
+<li><a href="#15-a-retenir">1.5 À retenir</a></li></ul></details>
+<p><strong>Durée</strong> : 4 h (théorie utile et TP 1) · <strong>Objectif</strong> : lire correctement pressions, températures et vide sur un banc, comprendre les échanges de chaleur et calculer un COP simple.<br>
+<strong>Prérequis</strong> : savoir lire un manomètre et utiliser une calculatrice. TP uniquement sur bancs de formation encadrés.</p>
+<h2 id="10-comprendre-les-concepts">1.0 Comprendre les concepts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Terme</th>
+<th>Définition précise</th>
+<th>Piège ou confusion fréquente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Température</td>
+<td>Niveau thermique d'un corps, en °C ou en K, mesuré au contact de la paroi.</td>
+<td>Prendre la température de l'air au lieu de celle du tube : 5 à 10 K d'écart facilement.</td>
+</tr>
+<tr>
+<td>Chaleur</td>
+<td>Énergie qui passe d'un corps chaud à un corps froid, en joules ou en kWh.</td>
+<td>Croire que le froid « entre » dans une chambre : on extrait de la chaleur.</td>
+</tr>
+<tr>
+<td>Pression relative</td>
+<td>Pression lue au manomètre, zéro = pression atmosphérique.</td>
+<td>Oublier que le manifold affiche 0 bar à l'arrêt alors que le circuit est déjà à 1 bar absolu.</td>
+</tr>
+<tr>
+<td>Pression absolue</td>
+<td>Pression mesurée par rapport au vide parfait ; c'est celle des tables de saturation.</td>
+<td>Comparer une lecture de manifold à une table en absolu sans ajouter 1,013 bar.</td>
+</tr>
+<tr>
+<td>Vide</td>
+<td>Pression absolue inférieure à l'atmosphère, mesurée en microns ou en millibar au vacuomètre.</td>
+<td>Juger le vide au cadran du manifold, qui ne distingue pas 1 000 microns de 100 microns.</td>
+</tr>
+<tr>
+<td>Chaleur sensible</td>
+<td>Chaleur qui change la température sans changer l'état : Q = m × c × ΔT.</td>
+<td>L'appliquer pendant une vaporisation, où la température reste constante.</td>
+</tr>
+<tr>
+<td>Chaleur latente</td>
+<td>Chaleur absorbée ou libérée lors d'un changement d'état à température constante : Q = m × L.</td>
+<td>Croire que la température du fluide monte pendant qu'il s'évapore.</td>
+</tr>
+<tr>
+<td>Enthalpie (h)</td>
+<td>Énergie par kilogramme lue sur le diagramme P-h, en kJ/kg ; seuls les écarts comptent.</td>
+<td>Chercher un sens physique à la valeur absolue de h.</td>
+</tr>
+<tr>
+<td>Puissance frigorifique</td>
+<td>Chaleur extraite de l'enceinte par seconde, en W ou kW.</td>
+<td>La confondre avec la puissance électrique absorbée par le compresseur.</td>
+</tr>
+<tr>
+<td>COP</td>
+<td>Rapport effet utile / puissance électrique consommée.</td>
+<td>Comparer un COP relevé à 43 °C extérieurs à un COP de catalogue à 35 °C.</td>
+</tr>
+<tr>
+<td>Diagramme P-h</td>
+<td>Graphique pression absolue / enthalpie avec la cloche de saturation.</td>
+<td>Lire une échelle logarithmique comme une échelle linéaire.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le frigoriste ne fabrique pas de froid : il déplace de la chaleur d'un endroit où on n'en veut pas vers un endroit où on peut la rejeter. Trois idées suffisent pour tout comprendre sur le terrain : la chaleur va du chaud vers le froid, la température de saturation d'un fluide dépend de sa pression, et le compresseur fournit le travail qui force ce transfert. Le manifold, les tables et le diagramme P-h ne sont que des outils pour vérifier ces trois idées.</p>
+<blockquote>
+<p><strong>À retenir</strong> : on lit des bars relatifs au manifold et des degrés au thermomètre, mais on convertit en bars absolus dès qu'on utilise une table, un vacuomètre ou un diagramme. Un relevé sans unité, sans endroit de mesure ni heure ne vaut rien.</p>
+</blockquote>
+<h2 id="11-temperature-pression-et-vide-les-bons-reflexes-de-mesure">1.1 Température, pression et vide : les bons réflexes de mesure</h2>
+<p><strong>Mesurer une température de tube.</strong> Utiliser une sonde à pince ou un thermomètre de contact sur le tube nu, bien serré, isolé par-dessus, et attendre une à deux minutes la stabilisation. Une sonde dans le flux d'air ou sur un tube givré donne une valeur fausse. Noter la valeur, l'unité et le point exact.</p>
+<pre><code class="language-text">T (K) = t (°C) + 273,15
+Écart : 1 °C = 1 K (ne jamais ajouter 273,15 à un écart)
+P absolue = P relative + 1,013 bar
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Grandeur</th>
+<th>Égalité utile</th>
+<th>Repère de terrain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 bar</td>
+<td>100 kPa = 0,1 MPa</td>
+<td>Unité courante des manomètres de service</td>
+</tr>
+<tr>
+<td>1 MPa</td>
+<td>10 bar</td>
+<td>Plaque de réservoir ou de compresseur</td>
+</tr>
+<tr>
+<td>1 psi</td>
+<td>0,068 95 bar</td>
+<td>Outils importés, bouteilles de récupération</td>
+</tr>
+<tr>
+<td>1 atm</td>
+<td>1,013 25 bar absolu</td>
+<td>Zéro des manomètres relatifs au niveau de la mer</td>
+</tr>
+<tr>
+<td>1 000 microns</td>
+<td>1,33 mbar</td>
+<td>Objectif courant de tirage au vide</td>
+</tr>
+<tr>
+<td>500 microns</td>
+<td>0,67 mbar</td>
+<td>Objectif de vide poussé avant charge</td>
+</tr>
+<tr>
+<td>1 mbar</td>
+<td>100 Pa = 1 hPa</td>
+<td>Vide moyen, vacuomètre numérique</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Exemples de lecture.</strong> Un manifold indique 8,3 bar en BP et 23,3 bar en HP sur un R-410A : en absolu 9,3 bar et 24,3 bar, soit environ 5 °C et 40 °C de saturation. Un manifold à −0,8 bar correspond à 0,21 bar absolu, soit 213 mbar ou 160 000 microns : le circuit est en sous-pression, pas en vide poussé.</p>
+<p><strong>Repères du manifold.</strong> Côté BP (bleu) sur l'aspiration, côté HP (rouge) sur le refoulement ou la ligne liquide. Flexibles propres, joints en bon état, jamais deux fluides dans le même manifold sans nettoyage adapté. Le vide se contrôle au vacuomètre sur un port non utilisé : descendre sous 500 microns, pompe en marche 15 à 30 min selon le volume, puis isoler et vérifier une remontée faible (moins de 100 à 200 microns en quelques minutes). Une remontée rapide signale une fuite, un flexible poreux ou de l'humidité.</p>
+<p><strong>Bons réflexes.</strong> Identifier les tuyaux (refoulement, liquide, aspiration) par traçage avant toute conclusion. Ne jamais toucher un tube susceptible d'être à −26 °C sans gants cryogéniques. Les essais de pression se font à l'azote sec avec détendeur, jamais à l'oxygène, à l'air comprimé ou au fluide seul, et sans dépasser la pression maximale de service (PS) de la plaque.</p>
+<h2 id="12-chaleur-sensible-latente-et-lecture-du-p-h">1.2 Chaleur sensible, latente et lecture du P-h</h2>
+<p>Dans l'évaporateur, le fluide bout à température presque constante en absorbant de la chaleur latente, puis se surchauffe légèrement avant de partir au compresseur. Dans le condenseur, la vapeur se condense à température constante, puis le liquide se refroidit un peu (sous-refroidissement). La chaleur sensible et la chaleur latente se calculent simplement :</p>
+<pre><code class="language-text">Chaleur sensible : Q = m × c × ΔT      1 kWh = 3 600 kJ
+Chaleur latente  : Q = m × L
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Corps</th>
+<th>c indicatif</th>
+<th>L indicatif</th>
+<th>Remarque de terrain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eau</td>
+<td>4,18 kJ/(kg·K)</td>
+<td>2 257 kJ/kg à 100 °C</td>
+<td>Calculs d'ECS et de dégivrage</td>
+</tr>
+<tr>
+<td>Glace</td>
+<td>2,1 kJ/(kg·K)</td>
+<td>334 kJ/kg à 0 °C</td>
+<td>La fusion consomme beaucoup d'énergie</td>
+</tr>
+<tr>
+<td>Air sec</td>
+<td>1,005 kJ/(kg·K)</td>
+<td>—</td>
+<td>Renouvellements d'air</td>
+</tr>
+<tr>
+<td>Légumes</td>
+<td>3,5 à 3,9 kJ/(kg·K)</td>
+<td>—</td>
+<td>Refroidir vite après récolte</td>
+</tr>
+<tr>
+<td>R-134a</td>
+<td>—</td>
+<td>environ 200 kJ/kg à −10 °C</td>
+<td>Effet frigorifique par kg</td>
+</tr>
+<tr>
+<td>R-410A</td>
+<td>—</td>
+<td>environ 275 kJ/kg à 5 °C</td>
+<td>Fluide très « latitudes » de changement d'état</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Exemple — refroidir des produits.</strong> 200 kg de légumes passent de 20 °C à 2 °C en 12 h : Q = 200 × 3,8 × 18 = 13 680 kJ, soit 3,8 kWh, donc 0,32 kW en moyenne. Ajouter la respiration, les caisses et les ouvertures de porte.</p>
+<p><strong>Exemple — effet frigorifique.</strong> 1 kg de R-134a qui s'évapore à −10 °C absorbe environ 200 kJ, soit 0,055 kWh. Avec 0,02 kg/s, la puissance frigorifique est 0,02 × 200 = 4 kW.</p>
+<p><strong>Lire le P-h en cinq gestes.</strong></p>
+<ol>
+<li>Relever BP et HP relatives, ajouter 1,013 bar pour obtenir les pressions absolues.</li>
+<li>Lire les températures de saturation dans la table du fluide et les noter.</li>
+<li>Tracer les deux horizontales BP et HP, repérer la cloche de saturation.</li>
+<li>Placer les points : 1 aspiration (droite de la cloche, à BP), 2 refoulement (vapeur, à HP, plus à droite), 3 sortie condenseur (à gauche ou sur la cloche, à HP), 4 après détente (sous la cloche, à BP, même enthalpie que 3).</li>
+<li>Lire h1, h2, h3 = h4 et calculer q_f = h1 − h4, w = h2 − h1, q_c = h2 − h3 ; vérifier q_c ≈ q_f + w.</li>
+</ol>
+<p><strong>Exemple chiffré (R-134a).</strong> À 2,0 bar absolus en évaporation et 10,2 bar absolus en condensation : h1 = 392, h2 = 424, h3 = h4 = 256 kJ/kg. q_f = 136 kJ/kg, w = 32 kJ/kg, q_c = 168 kJ/kg, COP = q_f / w = 4,25. Le bilan 168 = 136 + 32 est vérifié.</p>
+<p><strong>Pièges.</strong> Lire des bars relatifs sur un diagramme en absolu ; confondre les branches liquide et vapeur de la cloche ; placer le point 2 à la température de condensation au lieu de la température réelle de refoulement ; oublier que le cycle réel consomme plus que le cycle théorique.</p>
+<h2 id="13-puissances-cop-et-bilan-simplifie-dune-enceinte">1.3 Puissances, COP et bilan simplifié d'une enceinte</h2>
+<p>Sur le terrain, on distingue la puissance frigorifique Φ_f (effet utile), la puissance électrique P_élec (mesurée à la pince) et la puissance rejetée au condenseur Φ_c = Φ_f + P_élec.</p>
+<pre><code class="language-text">COP froid = Φ_f / P_élec       COP chaud = Φ_c / P_élec = COP froid + 1
+EER = COP × 3,412              P_élec mono ≈ U × I × cos φ
+P_élec triphasé ≈ 1,732 × U × I × cos φ
+</code></pre>
+<p><strong>Exemple — split 3,5 kW.</strong> 3,5 kW de froid pour 1,1 kW électriques : COP = 3,18 ; puissance rejetée 4,6 kW ; COP chaud 4,18 ; EER = 10,85.</p>
+<p><strong>Exemple — mesure sur le terrain.</strong> Compresseur triphasé 400 V, 4,2 A par phase, cos φ 0,85 : P_élec = 1,732 × 400 × 4,2 × 0,85 = 2 472 W. Pour 7,5 kW de froid estimés, COP mesuré = 3,04. Toujours comparer aux conditions réelles (température extérieure, propreté du condenseur) et non au catalogue.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Machine indicative</th>
+<th>COP froid</th>
+<th>COP chaud</th>
+<th>À retenir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Split air/air résidentiel</td>
+<td>2,5 à 4,0</td>
+<td>3,0 à 4,5</td>
+<td>Varie avec la température extérieure</td>
+</tr>
+<tr>
+<td>Groupe d'eau glacée</td>
+<td>2,5 à 3,5</td>
+<td>3,0 à 4,0</td>
+<td>Dépend de l'eau produite</td>
+</tr>
+<tr>
+<td>PAC eau/eau ou géothermique</td>
+<td>4,0 à 6,0</td>
+<td>4,0 à 6,0</td>
+<td>Bon COP, installation lourde</td>
+</tr>
+<tr>
+<td>Meuble frigorifique</td>
+<td>1,5 à 3,0</td>
+<td>—</td>
+<td>Condenseur proche de l'évaporateur</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un COP de 2,2 sur un split annoncé à 3,2 n'est pas une preuve de malfaçon : c'est d'abord un signal pour contrôler le condenseur, la charge et le débit d'air. La limite théorique de Carnot, COP_max = T_f / (T_c − T_f) en kelvins (soit 5,26 entre −10 °C et 40 °C), sert seulement à repérer une anomalie grossière.</p>
+<p><strong>Bilan simplifié d'une enceinte.</strong> Additionner les postes, puis ajouter 10 à 20 % de marge.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Poste</th>
+<th>Calcul ou repère</th>
+<th>Erreur fréquente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parois</td>
+<td>Φ = U × A × ΔT, U = 1 / R</td>
+<td>Oublier porte, ponts thermiques et passages de tuyaux</td>
+</tr>
+<tr>
+<td>Produits</td>
+<td>m × c × ΔT / temps</td>
+<td>Oublier la respiration et les emballages</td>
+</tr>
+<tr>
+<td>Air neuf, portes</td>
+<td>Débit × 1,2 kg/m³ × 1,0 kJ/(kg·K) × ΔT, + chaleur latente</td>
+<td>Sous-estimer les ouvertures répétées</td>
+</tr>
+<tr>
+<td>Charges internes</td>
+<td>Éclairage, ventilateurs, dégivrage</td>
+<td>Oublier les résistances de dégivrage</td>
+</tr>
+<tr>
+<td>Marge</td>
+<td>10 à 20 %</td>
+<td>Prendre 100 % et dégrader la régulation</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Exemple.</strong> Chambre de 3 × 2 × 2,5 m (31 m², 15 m³) à 2 °C dans un local à 30 °C, panneaux de 100 mm de polyuréthane (λ = 0,025) : U = 0,25 W/(m²·K) ; parois 0,25 × 31 × 28 = 217 W, portées à 240 W avec la porte. Produits 317 W, air et humidité 80 W, charges internes 200 W : total 837 W, soit 0,96 kW avec 15 % de marge. La machine doit fournir cette puissance aux conditions réelles.</p>
+<p><strong>Checklist « l'enceinte ne tient pas le froid ».</strong> Contrôler d'abord : fermeture et joints de porte, glace sur l'évaporateur, débit des ventilateurs, propreté du condenseur, produits chauds ou portes ouvertes, consigne réelle, cycle de dégivrage. La charge en fluide ne vient qu'après.</p>
+<h2 id="14-tp-1-lire-un-diagramme-p-h-et-calculer-un-cop">1.4 TP 1 — Lire un diagramme P-h et calculer un COP</h2>
+<p><strong>Objectif</strong> : relever pressions et températures sur un banc en fonctionnement, tracer les points sur le diagramme P-h du fluide, calculer q_f, w, q_c et le COP, puis comparer au COP mesuré à l'électricité.</p>
+<p><strong>Matériel</strong> : banc de formation R-134a ou R-410A, manifold deux voies et flexibles adaptés, thermomètre à pince, pince ampèremétrique, multimètre, diagramme P-h et table de saturation, fiche de relevé, calculatrice. EPI : lunettes, gants adaptés, chaussures de sécurité.</p>
+<p><strong>Sécurité</strong> : banc de formation encadré par le formateur uniquement. Aucune ouverture du circuit, aucune récupération, aucun rejet à l'atmosphère, aucun réglage de charge. Vérifier flexibles et joints avant branchement. Ne pas dépasser la pression de service. Signaler toute odeur, fuite ou bruit anormal.</p>
+<p><strong>Déroulé.</strong></p>
+<ol>
+<li>Faire valider par le formateur un régime stable (ventilateurs en marche, porte fermée) et noter la température ambiante.</li>
+<li>Brancher le manifold : BP sur l'aspiration, HP sur le refoulement, vannes fermées ; purger les flexibles selon la procédure du formateur.</li>
+<li>Relever BP et HP relatives, les convertir en bar absolus, puis relever les températures d'aspiration, de refoulement, de liquide et d'évaporation.</li>
+<li>Lire les températures de saturation et calculer surchauffe (T_aspiration − T_sat BP) et sous-refroidissement (T_sat HP − T_liquide).</li>
+<li>Mesurer tension et courant du compresseur, puis calculer P_élec.</li>
+<li>Tracer BP et HP sur le diagramme, placer les points 1 à 4 et lire h1, h2, h3 = h4.</li>
+<li>Calculer q_f, w, q_c et le COP du cycle ; si la puissance frigorifique du banc est connue, calculer le COP mesuré et comparer.</li>
+<li>Rédiger la conclusion : surchauffe et sous-refroidissement obtenus, cohérence du bilan, causes probables de l'écart entre les deux COP.</li>
+</ol>
+<p><strong>Résultat attendu</strong> : fiche complète avec pressions absolues, températures, enthalpies, q_f, w, q_c en kJ/kg, COP du cycle, COP mesuré, surchauffe et sous-refroidissement en K. Critères de réussite : conversions correctes, lectures d'enthalpie à ±5 kJ/kg, bilan q_c = q_f + w vérifié, écart entre COP expliqué par au moins deux causes concrètes, aucune consigne de sécurité transgressée.</p>
+<p><strong>Corrigé détaillé : annexe E.</strong></p>
+<h2 id="15-a-retenir">1.5 À retenir</h2>
+<ul>
+<li>Le froid est une extraction de chaleur : le compresseur fournit le travail qui la déplace du froid vers le chaud.</li>
+<li>Le manifold lit des bars relatifs ; tables et diagrammes se lisent en bars absolus : ajouter 1,013 bar.</li>
+<li>Le vide se contrôle au vacuomètre : objectif courant sous 500 microns, maintien 15 à 30 min, remontée faible après isolement.</li>
+<li>Chaleur sensible : Q = m × c × ΔT ; chaleur latente : Q = m × L, à température constante.</li>
+<li>COP = Φ_f / P_élec ; COP chaud = COP froid + 1 ; EER = COP × 3,412 ; toujours comparer aux conditions réelles.</li>
+<li>Sur le P-h : évaporation horizontale vers la droite, condensation vers la gauche, détente verticale à enthalpie constante.</li>
+<li>Avant de suspecter un manque de charge : porte, joints, givre, ventilateurs, condenseur, dégivrage.</li>
+<li>Manipulation des fluides réservée aux titulaires de l'attestation d'aptitude ; récupération obligatoire, aucun rejet à l'atmosphère.</li>
+</ul>
+<nav class="pager no-print" aria-label="Navigation entre chapitres"><a class="prev" href="avant-propos.html"><small>Chapitre précédent</small>← Avant-propos — mode d&#x27;emploi</a><a class="next" href="module-02.html"><small>Chapitre suivant</small>Module 2 — Fluides frigorigènes et réglementation →</a></nav>
+  </main>
+  <p class="print-hint"><strong>Froid & climatisation en pratique (frigoriste) &mdash; édition décembre 2026.</strong> Support pédagogique : la réglementation et les normes évoluent ; faites valider vos travaux par un professionnel qualifié.</p>
+</div>
+<a class="back-top no-print" id="toTop" href="#top" aria-label="Retour en haut de page">↑</a>
+<script>
+(function () {
+  var doc = document.documentElement;
+  var bar = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  function onScroll() {
+    var max = doc.scrollHeight - doc.clientHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+    if (bar) bar.style.transform = 'scaleX(' + p + ')';
+    if (toTop) toTop.classList.toggle('show', doc.scrollTop > 650);
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+
+  var box = document.querySelector('.toc-box');
+  if (box && window.matchMedia('(max-width: 900px)').matches) box.open = false;
+
+  var btn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('tocDrawer');
+  var overlay = document.getElementById('drawerOverlay');
+  var closeBtn = document.getElementById('closeDrawer');
+  var target = document.getElementById('drawerToc');
+  var src = document.querySelector('.toc-box .toc-list');
+  if (src && target && !target.children.length) target.appendChild(src.cloneNode(true));
+
+  function openDrawer() {
+    if (!drawer) return;
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (overlay) overlay.classList.add('show');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('drawer-open');
+  }
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (overlay) overlay.classList.remove('show');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('drawer-open');
+  }
+  if (btn) btn.addEventListener('click', openDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  if (overlay) overlay.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeDrawer();
+  });
+  if (target) target.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a')) closeDrawer();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900) closeDrawer();
+  });
+})();
+</script>
+</body>
+</html>

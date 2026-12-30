@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="description" content="Module 8 — Mesure, dépannage et mise en service — Électricité en pratique, édition décembre 2026.">
+<title>Module 8 — Mesure, dépannage et mise en service — Électricité en pratique</title>
+<style>
+:root{
+  --navy:#0b1f3a; --navy-2:#14375f; --teal:#0e7c86; --teal-d:#0a5b62;
+  --teal-l:#eef8f8; --amber:#9a5b06; --amber-l:#fff7e8; --red:#a4261b;
+  --ink:#172033; --muted:#596579; --line:#d9e0ea; --bg:#edf1f6; --code:#f4f7fb;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:10.8pt;line-height:1.55}
+.page{max-width:1060px;margin:0 auto;background:#fff;padding:44px 58px 70px;
+  box-shadow:0 12px 44px rgba(10,25,50,.14)}
+a{color:var(--teal-d);text-decoration:none}
+a:hover{text-decoration:underline}
+p{margin:.55em 0}
+strong{color:#0c1b30}
+code{font-family:"JetBrains Mono","DejaVu Sans Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.86em;background:#eef2f8;color:#8a1c2c;padding:1px 4px;border-radius:3px;
+  overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-left:4px solid var(--navy-2);
+  border-radius:6px;padding:11px 14px;margin:12px 0;overflow:auto;line-height:1.42}
+pre code{background:none;color:#111d33;padding:0;font-size:8.7pt;white-space:pre;
+  overflow-wrap:normal;word-break:normal}
+kbd{font-family:inherit;font-size:.82em;border:1px solid #b8c2d2;border-bottom-width:2px;
+  border-radius:4px;padding:1px 5px;background:#f7f9fc}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+
+/* Couverture */
+.cover{position:relative;overflow:hidden;border-radius:14px;color:#fff;
+  background:linear-gradient(140deg,#07162b 0%,#0b2547 48%,#0b5a66 100%);
+  padding:58px 54px 42px;min-height:78vh;display:flex;flex-direction:column;justify-content:space-between}
+.cover:before{content:"";position:absolute;right:-120px;top:-140px;width:460px;height:460px;
+  border-radius:50%;background:radial-gradient(circle,rgba(38,198,208,.42),rgba(38,198,208,0) 68%)}
+.cover:after{content:"";position:absolute;left:-80px;bottom:-160px;width:380px;height:380px;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,184,77,.20),rgba(255,184,77,0) 70%)}
+.cover>*{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:8.6pt;letter-spacing:.18em;text-transform:uppercase;
+  color:#9fe6ec;border:1px solid rgba(159,230,236,.45);border-radius:999px;padding:5px 12px}
+.cover-title{font-size:40pt;line-height:1.02;margin:26px 0 0;font-weight:800;letter-spacing:-.02em;
+  break-before:auto !important;background:none;border:none;padding:0;color:#fff;text-transform:none}
+.cover-title span{color:#7fe0e8}
+.cover-sub{font-size:14pt;line-height:1.35;color:#d7e6f3;max-width:680px;margin:16px 0 0;font-weight:400}
+.cover-chips{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0}
+.chip{font-size:8.8pt;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:5px 11px;color:#eaf4fb}
+.cover-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  border-top:1px solid rgba(255,255,255,.22);padding-top:18px;font-size:9pt;color:#d9e7f2}
+.cover-bottom strong{display:block;color:#8fe4ec;text-transform:uppercase;letter-spacing:.08em;
+  font-size:7.6pt;margin-bottom:3px}
+
+/* Titres */
+h1{font-size:23pt;line-height:1.16;color:#fff;margin:0 0 20px;padding:20px 24px;
+  border-radius:10px;background:linear-gradient(115deg,var(--navy) 0%,var(--navy-2) 62%,#0d6a76 100%);
+  letter-spacing:-.01em}
+h1 .mod{display:block;font-size:8.4pt;letter-spacing:.16em;text-transform:uppercase;
+  color:#93e2e9;font-weight:600;margin-bottom:6px}
+h2{font-size:15pt;color:var(--navy);margin:26px 0 10px;padding-bottom:5px;
+  border-bottom:2px solid #dbe5ef}
+h3{font-size:11.8pt;color:var(--teal-d);margin:18px 0 6px}
+h4{font-size:10.4pt;color:var(--navy-2);margin:14px 0 4px}
+
+/* Sommaire */
+.toc-page{padding-bottom:12px}
+.toc-title{font-size:25pt;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin:0 0 6px}
+.toc-intro{color:var(--muted);font-size:9.6pt;margin:0 0 18px}
+.toc-list{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc-list>li{padding:9px 0 8px;border-bottom:1px solid #e7edf4}
+.toc-list>li>a{font-weight:700;font-size:11.4pt;color:var(--navy)}
+.toc-sub{list-style:none;margin:5px 0 0;padding:0 0 0 2px;columns:2;column-gap:30px}
+.toc-sub li{font-size:9.3pt;padding:1.5px 0;break-inside:avoid}
+.toc-sub a{color:#36506c}
+.toc-num{display:inline-block;min-width:1.6em;color:var(--teal);font-weight:700}
+
+/* Encadrés (blockquotes) */
+blockquote{margin:14px 0;padding:9px 14px 10px;background:var(--teal-l);
+  border-left:4px solid var(--teal);border-radius:0 6px 6px 0;font-size:9.9pt}
+blockquote p{margin:.35em 0}
+blockquote ul,blockquote ol{margin:.35em 0 .35em 0;padding-left:1.25em}
+blockquote strong:first-child{display:inline-block;color:var(--teal-d);text-transform:uppercase;
+  font-size:8.2pt;letter-spacing:.09em;margin-bottom:2px}
+blockquote em{color:#2c4159}
+
+/* Tableaux */
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:9pt;line-height:1.42}
+thead th{background:var(--navy);color:#fff;text-align:left;padding:7px 8px;font-weight:600;
+  font-size:8.5pt;letter-spacing:.02em}
+td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+tbody tr:nth-child(even){background:#f6f9fc}
+td code{font-size:8.1pt}
+
+/* Listes */
+li{margin:.22em 0}
+ol,ul{padding-left:1.35em}
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding-left:0}
+
+/* Divers */
+.small{font-size:9pt;color:var(--muted)}
+.tag{display:inline-block;font-size:7.8pt;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--teal-d);background:#e3f3f4;border-radius:4px;padding:1px 6px}
+.tp{border:1px solid #cfe0e4;background:#f7fbfb;border-radius:8px;padding:2px 16px 8px;margin:16px 0}
+.print-hint{font-size:8.6pt;color:var(--muted);border-top:1px solid var(--line);
+  margin-top:26px;padding-top:10px}
+.footer-note{font-size:8.4pt;color:var(--muted)}
+
+/* Impression */
+@page{size:A4;margin:14mm 13mm 15mm 13mm}
+@media print{
+  body{background:#fff;font-size:9.9pt}
+  .page{max-width:none;margin:0;padding:0;box-shadow:none}
+  .no-print{display:none!important}
+  .cover{min-height:262mm;border-radius:0;padding:46px 40px 34px;break-after:page;page-break-after:always}
+  .cover-title{font-size:38pt}
+  h1{break-before:page;page-break-before:always;font-size:21pt;padding:15px 18px;margin-bottom:14px}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  h2{font-size:13.5pt;margin-top:20px}
+  h3{font-size:11pt}
+  table,figure,blockquote{break-inside:avoid;page-break-inside:avoid}
+  pre{break-inside:auto;page-break-inside:auto;font-size:8pt}
+  pre code{font-size:8pt}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  thead{display:table-header-group}
+  table{font-size:8.5pt}
+  .toc-sub{columns:2}
+  a{color:inherit;text-decoration:none}
+  .tp{break-inside:auto}
+}
+@media screen and (max-width:760px){
+  .page{padding:22px 18px 40px}
+  .cover{padding:34px 24px;min-height:auto}
+  .cover-title{font-size:29pt}
+  .cover-bottom{grid-template-columns:1fr}
+  .toc-sub{columns:1}
+  h1{font-size:19pt;padding:15px 16px}
+}
+
+/* En-tête collant, tiroir de sommaire, confort mobile */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:72px}
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;
+  padding:8px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);font-size:9.4pt}
+.topbar-brand{font-weight:800;color:var(--navy);letter-spacing:-.01em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.topbar-brand small{font-weight:500;color:var(--muted);margin-left:6px}
+.topbar-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.topbar button,.topbar a.btn{font:inherit;font-size:9pt;border:1px solid var(--line);
+  background:#fff;color:var(--navy);border-radius:7px;padding:6px 10px;cursor:pointer;
+  text-decoration:none;white-space:nowrap}
+.topbar button:hover,.topbar a.btn:hover{background:var(--teal-l);border-color:var(--teal)}
+.menu-btn{display:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:70;
+  background:linear-gradient(90deg,var(--teal),#26c6d0);transform:scaleX(0);transform-origin:0 50%}
+.toc-box{border:1px solid var(--line);border-radius:10px;padding:8px 16px 12px;background:#fbfdff}
+.toc-box>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;
+  font-size:11pt;list-style-position:inside}
+.toc-box[open]>summary{border-bottom:1px solid #e7edf4;margin-bottom:8px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 16px;border-radius:4px}
+.table-wrap>table{margin:0}
+.back-top{position:fixed;right:14px;bottom:16px;z-index:55;display:grid;place-items:center;
+  width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:17px;text-decoration:none;box-shadow:0 6px 18px rgba(10,25,50,.28);
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+
+.drawer-overlay{position:fixed;inset:0;background:rgba(7,22,43,.45);z-index:80;
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer-overlay.show{opacity:1;pointer-events:auto}
+.toc-drawer{position:fixed;top:0;left:0;bottom:0;width:min(88vw,380px);z-index:90;
+  background:#fff;box-shadow:0 0 40px rgba(7,22,43,.3);transform:translateX(-102%);
+  transition:transform .22s ease;display:flex;flex-direction:column}
+.toc-drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;border-bottom:1px solid var(--line);background:var(--navy);color:#fff}
+.drawer-head strong{font-size:11pt}
+.drawer-head button{font:inherit;font-size:16px;line-height:1;background:rgba(255,255,255,.12);
+  color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 10px;cursor:pointer}
+.drawer-body{overflow-y:auto;padding:8px 16px 28px;overscroll-behavior:contain}
+.drawer-body .toc-list>li{padding:6px 0}
+.drawer-body .toc-list>li>a{font-size:10pt;display:block;padding:4px 0}
+.drawer-body .toc-sub{display:block;columns:1;margin-top:2px}
+.drawer-body .toc-sub li{font-size:9pt;padding:3px 0}
+.drawer-body a{color:var(--navy)}
+.drawer-body .toc-sub a{color:#36506c}
+body.drawer-open{overflow:hidden}
+
+@media screen and (max-width:900px){
+  body{font-size:16px;line-height:1.62}
+  .page{padding:18px 16px 56px;box-shadow:none}
+  .topbar{padding:8px 12px}
+  .menu-btn{display:inline-flex;align-items:center;gap:6px}
+  .toc-page{padding-bottom:4px}
+  .toc-sub{display:none}
+  h1{font-size:24px;line-height:1.2;padding:16px 16px;margin-bottom:16px;border-radius:8px}
+  h2{font-size:20px;line-height:1.25;margin:30px 0 10px}
+  h3{font-size:17px;line-height:1.3;margin:22px 0 8px}
+  h4{font-size:16px}
+  p{margin:.75em 0}
+  ul,ol{padding-left:1.25em}
+  li{margin:.35em 0}
+  blockquote{padding:12px 14px;margin:16px 0;font-size:15.5px}
+  blockquote strong:first-child{font-size:11px}
+  code{font-size:.88em;padding:2px 4px}
+  pre{padding:12px;border-radius:6px}
+  pre code{font-size:12.5px;line-height:1.5}
+  .table-wrap{margin:14px -4px 18px;padding-bottom:4px}
+  .table-wrap>table{min-width:560px;font-size:13px;line-height:1.45}
+  thead th{padding:8px 9px;font-size:12px}
+  td{padding:8px 9px}
+  td code{font-size:12px}
+  .cover{min-height:auto;padding:36px 22px 28px;border-radius:10px}
+  .cover-title{font-size:34px}
+  .cover-sub{font-size:15px}
+  .cover-chips{gap:6px;margin:22px 0}
+  .chip{font-size:12px;padding:5px 10px}
+  .cover-bottom{grid-template-columns:1fr;gap:12px;font-size:13px}
+  .toc-title{font-size:26px}
+  .toc-box{padding:6px 14px 8px}
+  .toc-box>summary{font-size:17px;padding:12px 0}
+  .back-top{width:46px;height:46px;right:12px;bottom:14px;font-size:19px}
+  a.btn{display:none}
+}
+@media screen and (max-width:900px) and (min-width:561px){
+  .table-wrap>table{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.toc-drawer,.drawer-overlay,.back-top,.progress{display:none!important}
+  pre code{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+  .table-wrap{overflow:visible}
+  .toc-box{border:none;padding:0;background:none}
+  .toc-box>summary{display:none}
+  .toc-sub{display:block}
+  [id]{scroll-margin-top:0}
+}
+
+/* Version éclatée par chapitre */
+.topbar-brand{text-decoration:none}
+.home-hero{min-height:auto;padding:44px 44px 34px}
+.home-hero .cover-title{font-size:34pt}
+.home-hero .cover-sub{font-size:12.5pt}
+.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.chapter-card{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fbfdff;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.chapter-card:hover{border-color:var(--teal);box-shadow:0 6px 18px rgba(10,25,50,.08);text-decoration:none;transform:translateY(-1px)}
+.card-kicker{font-size:8.2pt;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);font-weight:700}
+.chapter-card strong{font-size:11.5pt;line-height:1.3;color:var(--navy)}
+.card-meta{font-size:8.8pt;color:var(--muted)}
+.breadcrumb{font-size:9pt;color:var(--muted);margin:0 0 14px}
+.breadcrumb a{color:var(--teal-d)}
+.chapter-toc{margin:0 0 20px}
+.chapter-toc-list{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.chapter-toc-list li{font-size:9.2pt;padding:2px 0;break-inside:avoid}
+.chapter-toc-list a{color:#36506c}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:34px 0 0;border-top:1px solid var(--line);padding-top:16px}
+.pager a{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#fbfdff;max-width:48%;font-weight:700;color:var(--navy);font-size:10pt}
+.pager a:hover{border-color:var(--teal);text-decoration:none;background:var(--teal-l)}
+.pager small{font-weight:500;color:var(--muted);font-size:8pt;text-transform:uppercase;letter-spacing:.08em}
+.pager .next{text-align:right;margin-left:auto}
+@media screen and (max-width:760px){
+  .chapter-grid{grid-template-columns:1fr}
+  .chapter-toc-list{columns:1}
+  .pager{flex-direction:column}
+  .pager a{max-width:none}
+  .pager .next{text-align:left}
+}
+@media screen and (max-width:900px){
+  .home-hero{padding:32px 22px 26px}
+  .home-hero .cover-title{font-size:30pt}
+  .home-hero .cover-sub{font-size:15px}
+  .chapter-card strong{font-size:16px}
+  .card-kicker{font-size:11px}
+  .card-meta{font-size:12.5px}
+  .breadcrumb{font-size:13px}
+  .chapter-toc-list li{font-size:14.5px}
+  .pager a{font-size:15px}
+  .pager small{font-size:11px}
+}
+@media print{
+  .home-hero,.chapter-grid,.pager,.breadcrumb,.chapter-toc{display:none!important}
+  body.multi h1{break-before:auto;page-break-before:auto}
+}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 26px}
+.course-card{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;background:#fbfdff}
+.course-card h3{margin:0;font-size:15pt;color:var(--navy);line-height:1.25}
+.course-card p{margin:0;color:#33445c;font-size:9.8pt}
+.course-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+.course-tag{font-size:8.2pt;background:var(--teal-l);color:var(--teal-d);border:1px solid #cfe0e4;border-radius:999px;padding:3px 9px;font-weight:600}
+.course-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.course-actions a{font-size:9.4pt;border:1px solid var(--line);border-radius:8px;padding:7px 11px;background:#fff;color:var(--navy);font-weight:700}
+.course-actions a:hover{border-color:var(--teal);background:var(--teal-l);text-decoration:none}
+.course-actions a.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.course-actions a.primary:hover{background:var(--navy-2)}
+.course-note{font-size:9pt;color:var(--muted);margin-top:4px}
+@media screen and (max-width:760px){.course-grid{grid-template-columns:1fr}}
+@media screen and (max-width:900px){.course-card h3{font-size:20px}.course-card p{font-size:15.5px}.course-tag{font-size:12px}.course-actions a{font-size:14px;padding:9px 13px}.course-note{font-size:14px}}
+</style>
+</head>
+<body id="top" class="multi">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="topbar no-print" aria-label="Navigation du support">
+  <a class="topbar-brand" href="../../index.html">Électricité en pratique <small>édition 2026</small></a>
+  <div class="topbar-actions">
+    <button type="button" class="menu-btn" id="menuBtn" aria-controls="tocDrawer" aria-expanded="false">☰ Sommaire</button>
+    <a class="btn" href="../../index.html">Tous les cours</a>
+    <a class="btn" href="../condense.html">Version condensée</a>
+    <a class="btn" href="../cours-complet.html">Version complète</a>
+    <a class="btn" href="#" onclick="window.print();return false;">Imprimer</a>
+  </div>
+</nav>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="toc-drawer no-print" id="tocDrawer" aria-label="Sommaire" aria-hidden="true">
+  <div class="drawer-head">
+    <strong>Sommaire du cours</strong>
+    <button type="button" id="closeDrawer" aria-label="Fermer le sommaire">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerToc"><ol class="toc-list">
+<li><a href="avant-propos.html">Avant-propos — mode d&#x27;emploi</a>
+<ul class="toc-sub">
+<li><a href="avant-propos.html#objectif-de-la-formation">Objectif de la formation</a></li>
+<li><a href="avant-propos.html#public-et-prerequis">Public et prérequis</a></li>
+<li><a href="avant-propos.html#ce-que-cette-formation-ne-remplace-pas">Ce que cette formation ne remplace pas</a></li>
+<li><a href="avant-propos.html#parcours-des-8-modules-et-des-6-tp">Parcours des 8 modules et des 6 TP</a></li>
+<li><a href="avant-propos.html#cinq-principes-directeurs">Cinq principes directeurs</a></li>
+<li><a href="avant-propos.html#certification-et-parcours">Certification et parcours</a></li>
+<li><a href="avant-propos.html#mode-demploi">Mode d&#x27;emploi</a></li>
+<li><a href="avant-propos.html#limites-du-champ-dintervention">Limites du champ d&#x27;intervention</a></li>
+</ul>
+</li>
+<li><a href="module-01.html">Module 1 — Sécurité électrique et grandeurs de base</a>
+<ul class="toc-sub">
+<li><a href="module-01.html#10-comprendre-les-concepts">1.0 Comprendre les concepts</a></li>
+<li><a href="module-01.html#11-dangers-du-courant-seuils-et-gestes-qui-sauvent">1.1 Dangers du courant : seuils et gestes qui sauvent</a></li>
+<li><a href="module-01.html#12-domaines-de-tension-epi-et-categories-dappareils">1.2 Domaines de tension, EPI et catégories d&#x27;appareils</a></li>
+<li><a href="module-01.html#13-consignation-en-5-etapes-et-verification-dabsence-de-tension">1.3 Consignation en 5 étapes et vérification d&#x27;absence de tension</a></li>
+<li><a href="module-01.html#14-grandeurs-loi-dohm-puissance-energie-et-mesure">1.4 Grandeurs, loi d&#x27;Ohm, puissance, énergie et mesure</a></li>
+<li><a href="module-01.html#15-tp-1-mesurer-en-securite-tension-courant-et-resistance">1.5 TP 1 — Mesurer en sécurité : tension, courant et résistance</a></li>
+<li><a href="module-01.html#16-a-retenir">1.6 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-02.html">Module 2 — Schémas, symboles et lecture d&#x27;un plan</a>
+<ul class="toc-sub">
+<li><a href="module-02.html#20-comprendre-les-concepts">2.0 Comprendre les concepts</a></li>
+<li><a href="module-02.html#21-les-trois-schemas-a-connaitre">2.1 Les trois schémas à connaître</a></li>
+<li><a href="module-02.html#22-symboles-et-reperes-de-terrain">2.2 Symboles et repères de terrain</a></li>
+<li><a href="module-02.html#23-du-plan-architectural-au-schema-de-cablage">2.3 Du plan architectural au schéma de câblage</a></li>
+<li><a href="module-02.html#24-exercice-guide-lire-un-petit-schema">2.4 Exercice guidé — Lire un petit schéma</a></li>
+<li><a href="module-02.html#25-a-retenir">2.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-03.html">Module 3 — Câbles, calibres et chute de tension</a>
+<ul class="toc-sub">
+<li><a href="module-03.html#30-comprendre-les-concepts">3.0 Comprendre les concepts</a></li>
+<li><a href="module-03.html#31-sections-et-calibres-usuels-reperes-de-terrain">3.1 Sections et calibres usuels (repères de terrain)</a></li>
+<li><a href="module-03.html#32-chute-de-tension-formule-de-terrain-et-exemples">3.2 Chute de tension : formule de terrain et exemples</a></li>
+<li><a href="module-03.html#33-methode-de-dimensionnement-dun-circuit-en-5-etapes">3.3 Méthode de dimensionnement d&#x27;un circuit en 5 étapes</a></li>
+<li><a href="module-03.html#34-tp-2-dimensionner-un-circuit-et-verifier-la-chute-de-tension">3.4 TP 2 — Dimensionner un circuit et vérifier la chute de tension</a></li>
+<li><a href="module-03.html#35-a-retenir">3.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-04.html">Module 4 — Protections et mise à la terre</a>
+<ul class="toc-sub">
+<li><a href="module-04.html#40-comprendre-les-concepts">4.0 Comprendre les concepts</a></li>
+<li><a href="module-04.html#41-surcharges-courts-circuits-fusible-ou-disjoncteur">4.1 Surcharges, courts-circuits : fusible ou disjoncteur</a></li>
+<li><a href="module-04.html#42-le-differentiel-30-ma-protecteur-des-personnes">4.2 Le différentiel 30 mA, protecteur des personnes</a></li>
+<li><a href="module-04.html#43-terre-schemas-de-liaison-et-equipotentialite">4.3 Terre, schémas de liaison et équipotentialité</a></li>
+<li><a href="module-04.html#44-tp-3-verifier-la-terre-et-choisir-ses-protections">4.4 TP 3 — Vérifier la terre et choisir ses protections</a></li>
+<li><a href="module-04.html#45-a-retenir">4.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-05.html">Module 5 — Installation domestique et tableau électrique</a>
+<ul class="toc-sub">
+<li><a href="module-05.html#50-comprendre-les-concepts">5.0 Comprendre les concepts</a></li>
+<li><a href="module-05.html#51-architecture-dun-tableau-de-logement">5.1 Architecture d&#x27;un tableau de logement</a></li>
+<li><a href="module-05.html#52-les-circuits-dun-logement-reperes-de-terrain">5.2 Les circuits d&#x27;un logement (repères de terrain)</a></li>
+<li><a href="module-05.html#53-regles-de-pose-et-zones-sensibles">5.3 Règles de pose et zones sensibles</a></li>
+<li><a href="module-05.html#54-tp-4-cabler-un-tableau-divisionnaire-et-ses-circuits">5.4 TP 4 — Câbler un tableau divisionnaire et ses circuits</a></li>
+<li><a href="module-05.html#55-renovation-les-points-de-vigilance">5.5 Rénovation : les points de vigilance</a></li>
+<li><a href="module-05.html#56-a-retenir">5.6 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-06.html">Module 6 — Éclairage, prises et appareillage</a>
+<ul class="toc-sub">
+<li><a href="module-06.html#60-comprendre-les-concepts">6.0 Comprendre les concepts</a></li>
+<li><a href="module-06.html#61-choisir-un-eclairage-sans-se-tromper">6.1 Choisir un éclairage sans se tromper</a></li>
+<li><a href="module-06.html#62-trois-montages-declairage-a-maitriser">6.2 Trois montages d&#x27;éclairage à maîtriser</a></li>
+<li><a href="module-06.html#63-prises-et-appareillage-remplacer-et-depanner">6.3 Prises et appareillage : remplacer et dépanner</a></li>
+<li><a href="module-06.html#64-exercice-guide-remplacer-un-interrupteur-par-un-va-et-vient">6.4 Exercice guidé — Remplacer un interrupteur par un va-et-vient</a></li>
+<li><a href="module-06.html#65-a-retenir">6.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-07.html">Module 7 — Moteurs et circuits de commande : câblage et dépannage</a>
+<ul class="toc-sub">
+<li><a href="module-07.html#70-comprendre-les-concepts">7.0 Comprendre les concepts</a></li>
+<li><a href="module-07.html#71-lire-la-plaque-et-coupler-le-moteur">7.1 Lire la plaque et coupler le moteur</a></li>
+<li><a href="module-07.html#72-demarrage-direct-avec-auto-maintien-schema-type">7.2 Démarrage direct avec auto-maintien (schéma type)</a></li>
+<li><a href="module-07.html#73-etoile-triangle-inverseur-variateur-et-automatismes">7.3 Étoile-triangle, inverseur, variateur et automatismes</a></li>
+<li><a href="module-07.html#74-tp-5-cabler-et-depanner-un-demarrage-direct-de-moteur">7.4 TP 5 — Câbler et dépanner un démarrage direct de moteur</a></li>
+<li><a href="module-07.html#75-a-retenir">7.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="#top">Module 8 — Mesure, dépannage et mise en service</a>
+<ul class="toc-sub">
+<li><a href="#80-comprendre-les-concepts">8.0 Comprendre les concepts</a></li>
+<li><a href="#81-les-instruments-du-depanneur">8.1 Les instruments du dépanneur</a></li>
+<li><a href="#82-methode-de-diagnostic-par-elimination-et-pannes-frequentes">8.2 Méthode de diagnostic par élimination et pannes fréquentes</a></li>
+<li><a href="#83-isolement-continuite-terre-et-ddr-protocoles-et-seuils">8.3 Isolement, continuité, terre et DDR : protocoles et seuils</a></li>
+<li><a href="#84-habilitation-nf-c-18-510-mise-en-service-et-rapport">8.4 Habilitation NF C 18-510, mise en service et rapport</a></li>
+<li><a href="#85-tp-6-diagnostiquer-une-panne-electrique-par-elimination">8.5 TP 6 — Diagnostiquer une panne électrique par élimination</a></li>
+<li><a href="#86-a-retenir">8.6 À retenir</a></li>
+</ul>
+</li>
+<li><a href="examen.html">Examen final — Électricité en pratique</a>
+<ul class="toc-sub">
+<li><a href="examen.html#partie-1-questions-courtes-20-points">Partie 1 — Questions courtes (20 points)</a></li>
+<li><a href="examen.html#partie-2-exercices-et-calculs-40-points">Partie 2 — Exercices et calculs (40 points)</a></li>
+<li><a href="examen.html#partie-3-cas-pratiques-40-points">Partie 3 — Cas pratiques (40 points)</a></li>
+<li><a href="examen.html#bareme-et-conseils">Barème et conseils</a></li>
+</ul>
+</li>
+<li><a href="annexe-a.html">Annexe A — Glossaire</a>
+</li>
+<li><a href="annexe-b.html">Annexe B — Checklists, formulaires et abaques</a>
+<ul class="toc-sub">
+<li><a href="annexe-b.html#b1-checklist-avant-toute-intervention">B.1 Checklist « avant toute intervention »</a></li>
+<li><a href="annexe-b.html#b2-checklist-consignation-en-5-etapes">B.2 Checklist « consignation en 5 étapes »</a></li>
+<li><a href="annexe-b.html#b3-checklist-remplacer-une-prise-ou-un-interrupteur">B.3 Checklist « remplacer une prise ou un interrupteur »</a></li>
+<li><a href="annexe-b.html#b4-checklist-tableau-et-mise-en-service">B.4 Checklist « tableau et mise en service »</a></li>
+<li><a href="annexe-b.html#b5-fiche-de-mesure-tensions-courant-continuite">B.5 Fiche de mesure — tensions, courant, continuité</a></li>
+<li><a href="annexe-b.html#b6-formulaire-de-calcul-electricite">B.6 Formulaire de calcul électricité</a></li>
+<li><a href="annexe-b.html#b7-abaques-de-choix-rapide">B.7 Abaques de choix rapide</a></li>
+<li><a href="annexe-b.html#b8-modele-de-rapport-dintervention">B.8 Modèle de rapport d&#x27;intervention</a></li>
+</ul>
+</li>
+<li><a href="annexe-c.html">Annexe C — Sources, normes et bibliographie</a>
+<ul class="toc-sub">
+<li><a href="annexe-c.html#c1-normes-electriques">C.1 Normes électriques</a></li>
+<li><a href="annexe-c.html#c2-reglementation-et-textes-officiels">C.2 Réglementation et textes officiels</a></li>
+<li><a href="annexe-c.html#c3-organismes-et-ressources">C.3 Organismes et ressources</a></li>
+<li><a href="annexe-c.html#c4-ouvrages-et-supports-conseilles">C.4 Ouvrages et supports conseillés</a></li>
+<li><a href="annexe-c.html#c5-voies-de-certification-a-explorer">C.5 Voies de certification à explorer</a></li>
+</ul>
+</li>
+<li><a href="annexe-d.html">Annexe D — Aide-mémoire</a>
+<ul class="toc-sub">
+<li><a href="annexe-d.html#d1-les-reflexes-securite-en-10-points">D.1 Les réflexes sécurité en 10 points</a></li>
+<li><a href="annexe-d.html#d2-valeurs-et-seuils-a-connaitre">D.2 Valeurs et seuils à connaître</a></li>
+<li><a href="annexe-d.html#d3-formulaire">D.3 Formulaire</a></li>
+<li><a href="annexe-d.html#d4-tables-de-poche">D.4 Tables de poche</a></li>
+<li><a href="annexe-d.html#d5-methode-de-diagnostic-en-8-etapes">D.5 Méthode de diagnostic en 8 étapes</a></li>
+<li><a href="annexe-d.html#d6-pannes-express">D.6 Pannes express</a></li>
+<li><a href="annexe-d.html#d7-cablage-express-demarrage-direct-avec-auto-maintien">D.7 Câblage express : démarrage direct avec auto-maintien</a></li>
+</ul>
+</li>
+<li><a href="annexe-e.html">Annexe E — Corrigés des TP et de l&#x27;examen</a>
+<ul class="toc-sub">
+<li><a href="annexe-e.html#e1-corrige-du-tp-1-mesurer-en-securite">E.1 Corrigé du TP 1 — Mesurer en sécurité</a></li>
+<li><a href="annexe-e.html#e2-corrige-du-tp-2-dimensionner-un-circuit-et-verifier-la-chute-de-tension">E.2 Corrigé du TP 2 — Dimensionner un circuit et vérifier la chute de tension</a></li>
+<li><a href="annexe-e.html#e3-corrige-du-tp-3-verifier-la-terre-et-choisir-ses-protections">E.3 Corrigé du TP 3 — Vérifier la terre et choisir ses protections</a></li>
+<li><a href="annexe-e.html#e4-corrige-du-tp-4-cabler-un-tableau-divisionnaire-et-ses-circuits">E.4 Corrigé du TP 4 — Câbler un tableau divisionnaire et ses circuits</a></li>
+<li><a href="annexe-e.html#e5-corrige-du-tp-5-cabler-et-depanner-un-demarrage-direct-de-moteur">E.5 Corrigé du TP 5 — Câbler et dépanner un démarrage direct de moteur</a></li>
+<li><a href="annexe-e.html#e6-corrige-du-tp-6-diagnostiquer-une-panne-electrique-par-elimination">E.6 Corrigé du TP 6 — Diagnostiquer une panne électrique par élimination</a></li>
+<li><a href="annexe-e.html#e7-corrige-de-lexamen-final">E.7 Corrigé de l&#x27;examen final</a></li>
+</ul>
+</li>
+</ol></div>
+</aside>
+<div class="page">
+  <main class="content chapter-page">
+<p class="breadcrumb no-print"><a href="../index.html">Sommaire du cours</a> &rsaquo; <span>Module 8 — Mesure, dépannage et mise en service</span></p>
+<h1 id="module-8-mesure-depannage-et-mise-en-service">Module 8 — Mesure, dépannage et mise en service</h1>
+<details class="toc-box chapter-toc" open><summary>Dans ce chapitre</summary><ul class="chapter-toc-list"><li><a href="#80-comprendre-les-concepts">8.0 Comprendre les concepts</a></li>
+<li><a href="#81-les-instruments-du-depanneur">8.1 Les instruments du dépanneur</a></li>
+<li><a href="#82-methode-de-diagnostic-par-elimination-et-pannes-frequentes">8.2 Méthode de diagnostic par élimination et pannes fréquentes</a></li>
+<li><a href="#83-isolement-continuite-terre-et-ddr-protocoles-et-seuils">8.3 Isolement, continuité, terre et DDR : protocoles et seuils</a></li>
+<li><a href="#84-habilitation-nf-c-18-510-mise-en-service-et-rapport">8.4 Habilitation NF C 18-510, mise en service et rapport</a></li>
+<li><a href="#85-tp-6-diagnostiquer-une-panne-electrique-par-elimination">8.5 TP 6 — Diagnostiquer une panne électrique par élimination</a></li>
+<li><a href="#86-a-retenir">8.6 À retenir</a></li></ul></details>
+<p><strong>Durée</strong> : 4 h · <strong>Objectif</strong> : utiliser les instruments de mesure avec méthode, diagnostiquer une panne par élimination, réaliser les vérifications de mise en service, situer son champ d'intervention selon l'habilitation NF C 18-510 et rédiger un rapport.
+<strong>Prérequis</strong> : modules 1 à 7.</p>
+<h2 id="80-comprendre-les-concepts">8.0 Comprendre les concepts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Terme</th>
+<th>Définition précise</th>
+<th>Piège ou confusion fréquente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multimètre</td>
+<td>Instrument de mesure de tensions, courants, résistances, continuité</td>
+<td>Oublier la catégorie ou brancher l'ampèremètre en parallèle</td>
+</tr>
+<tr>
+<td>Pince ampèremétrique</td>
+<td>Mesure le courant sans ouvrir le circuit, par champ magnétique</td>
+<td>Entourer plusieurs conducteurs à la fois (le champ s'annule)</td>
+</tr>
+<tr>
+<td>Mégohmmètre</td>
+<td>Applique une tension continue (500 V) et mesure la résistance d'isolement</td>
+<td>L'utiliser sur un circuit sous tension ou avec de l'électronique raccordée</td>
+</tr>
+<tr>
+<td>Testeur de terre</td>
+<td>Mesure la résistance de la prise de terre (3 piquets ou pinces)</td>
+<td>Oublier de débrancher la barrette de terre</td>
+</tr>
+<tr>
+<td>VAT</td>
+<td>Vérificateur d'absence de tension</td>
+<td>Le remplacer par un multimètre ou un tournevis néon</td>
+</tr>
+<tr>
+<td>Testeur de prise / de DDR</td>
+<td>Vérifie le câblage d'une prise et le déclenchement d'un DDR</td>
+<td>Croire que le bouton Test suffit à prouver la terre</td>
+</tr>
+<tr>
+<td>Court-circuit</td>
+<td>Liaison franche entre deux conducteurs actifs</td>
+<td>Confondre avec un défaut d'isolement résistif</td>
+</tr>
+<tr>
+<td>Défaut d'isolement</td>
+<td>Passage indésirable de courant entre un actif et la terre</td>
+<td>Le chercher avec un simple ohmmètre : il faut souvent un mégohmmètre</td>
+</tr>
+<tr>
+<td>Faux contact</td>
+<td>Liaison électrique intermittente (borne desserrée, fil pincé)</td>
+<td>Remplacer l'appareil alors que le défaut est dans la borne</td>
+</tr>
+<tr>
+<td>Mise en service</td>
+<td>Ensemble des vérifications et essais avant remise à l'usage</td>
+<td>Remettre sous tension sans avoir mesuré l'isolement et la terre</td>
+</tr>
+<tr>
+<td>Habilitation NF C 18-510</td>
+<td>Reconnaissance par l'employeur d'une aptitude à opérer selon un symbole</td>
+<td>La croire définitive ou valable pour tous les travaux</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un dépannage réussi repose sur une démarche, pas sur la chance : <strong>observer, sécuriser, formuler des hypothèses, tester du plus simple au plus complexe, réparer, vérifier, tracer</strong>. Chaque mesure répond à une question précise et se compare à une valeur attendue ou à une mesure de référence. Un appareil remplacé « au cas où » sans mesure ne démontre rien et peut masquer la vraie cause.</p>
+<blockquote>
+<p><strong>Sécurité</strong> : mesurer ne dispense pas de consigner. Les mesures de résistance, de continuité, d'isolement et de terre se font <strong>hors tension</strong> ; les mesures de tension et de courant sous tension se font uniquement avec un appareil de catégorie adaptée, sur instruction et sous contrôle d'une personne habilitée, avec les EPI. Un multimètre en position ohmmètre ou ampèremètre sur une installation sous tension peut exploser.</p>
+</blockquote>
+<h2 id="81-les-instruments-du-depanneur">8.1 Les instruments du dépanneur</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Ce qu'il mesure</th>
+<th>Bon usage</th>
+<th>Précaution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multimètre CAT III 600 V</td>
+<td>Tensions AC/DC, résistance, continuité, fréquence</td>
+<td>Vérifier la position et le calibre avant chaque mesure</td>
+<td>Jamais en position A ou Ω sur un circuit sous tension</td>
+</tr>
+<tr>
+<td>Pince ampèremétrique</td>
+<td>Courant AC/DC sans coupure</td>
+<td>Entourer <strong>un seul</strong> conducteur</td>
+<td>Calibre adapté, zéro effectué en DC, ouverture des mâchoires suffisante</td>
+</tr>
+<tr>
+<td>Pince de fuite (mA)</td>
+<td>Courant différentiel résiduel</td>
+<td>Repérer les fuites à la terre sur un départ</td>
+<td>Mesure les fuites cumulées, pas un défaut franc</td>
+</tr>
+<tr>
+<td>Mégohmmètre 500 V</td>
+<td>Résistance d'isolement (MΩ, GΩ)</td>
+<td>Circuit consigné, récepteurs sensibles déconnectés</td>
+<td>Décharger après mesure ; ne jamais toucher les pointes pendant l'essai</td>
+</tr>
+<tr>
+<td>Testeur de terre</td>
+<td>Résistance de prise de terre (Ω)</td>
+<td>Barrette ouverte, piquets plantés selon la notice</td>
+<td>Rebrancher et serrer la barrette après mesure</td>
+</tr>
+<tr>
+<td>VAT</td>
+<td>Présence ou absence de tension</td>
+<td>Tester sur source connue avant et après</td>
+<td>Appareil conforme à la norme, pointes et cordons en bon état</td>
+</tr>
+<tr>
+<td>Testeur de prise / DDR</td>
+<td>Câblage de prise, déclenchement et temps du DDR</td>
+<td>Comparer phase/neutre/terre, tester le DDR</td>
+<td>Ne remplace pas une mesure d'isolement ni une mesure de terre</td>
+</tr>
+<tr>
+<td>Contrôleur d'installation</td>
+<td>Terre, isolement, boucle, DDR, continuité</td>
+<td>Vérifications complètes de mise en service</td>
+<td>Suivre la notice, consigner tension, calibre et date</td>
+</tr>
+<tr>
+<td>Caméra thermique</td>
+<td>Points chauds (bornes, disjoncteurs)</td>
+<td>Comparer les départs en charge</td>
+<td>Ne pas ouvrir un tableau sous tension pour « mieux voir »</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="82-methode-de-diagnostic-par-elimination-et-pannes-frequentes">8.2 Méthode de diagnostic par élimination et pannes fréquentes</h2>
+<pre><code class="language-text">1. QUESTIONNER  : depuis quand ? quel appareil ? quel circuit ? déclenchement immédiat ou différé ?
+2. SÉCURISER    : couper, condamner, VAT ; protéger le sol et les tiers ; EPI
+3. OBSERVER     : odeur, trace de brûlure, isolation fondue, serrage, humidité, voyants, disjoncteur
+4. HYPOTHÈSES   : lister 2 à 3 causes probables, de la plus simple à la plus coûteuse
+5. TESTER       : une mesure par hypothèse, du plus simple au plus complexe ; noter les valeurs
+6. RÉPARER      : remplacer ou refaire le défaut identifié, pas l'appareil entier par défaut
+7. VÉRIFIER     : continuité, isolement, essai fonctionnel, absence d'échauffement
+8. TRACER       : décrire la panne, la cause, la mesure, la réparation et les essais
+</code></pre>
+<p><strong>Règles d'or</strong> : ne jamais réarmer un disjoncteur sans hypothèse ; ne changer qu'une chose à la fois ; noter les valeurs ; comparer avec un circuit sain ; si le défaut est dans le tableau ou sur l'arrivée, <strong>arrêter et appeler un électricien habilité</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+<th>Test</th>
+<th>Réparation / action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le disjoncteur déclenche dès la remise en marche</td>
+<td>Court-circuit franc ou défaut d'isolement</td>
+<td>Couper le circuit, débrancher les récepteurs, mesurer l'isolement et la continuité</td>
+<td>Localiser le tronçon ou l'appareil en défaut, remplacer</td>
+</tr>
+<tr>
+<td>Le disjoncteur déclenche après quelques minutes</td>
+<td>Surcharge (trop d'appareils, moteur bloqué)</td>
+<td>Mesurer le courant à la pince, comparer au calibre</td>
+<td>Réduire la charge, répartir les circuits, vérifier le moteur</td>
+</tr>
+<tr>
+<td>Le différentiel déclenche</td>
+<td>Fuite à la terre, humidité, cumul de fuites, appareil défectueux</td>
+<td>Débrancher les appareils un par un, mesurer l'isolement et la fuite</td>
+<td>Supprimer l'appareil ou l'humidité, vérifier le type de DDR</td>
+</tr>
+<tr>
+<td>Absence de tension sur une prise ou un luminaire</td>
+<td>Coupure de phase, de neutre, borne desserrée, disjoncteur ouvert</td>
+<td>VAT en amont et en aval, continuité hors tension</td>
+<td>Réparer la liaison ou remplacer l'appareil</td>
+</tr>
+<tr>
+<td>Courts déclenchements intermittents</td>
+<td>Faux contact, fil pincé, borne desserrée, vibration</td>
+<td>Inspection, mesure de continuité en remuant légèrement le faisceau hors tension</td>
+<td>Refaire la connexion, remplacer le câble pincé</td>
+</tr>
+<tr>
+<td>Odeur de brûlé, trace noire sur une prise</td>
+<td>Serrage insuffisant, surcharge, section trop faible</td>
+<td>Couper, inspecter les bornes et l'isolant, mesurer le courant</td>
+<td>Remplacer prise et câble abîmés, corriger la charge</td>
+</tr>
+<tr>
+<td>Le moteur ne démarre pas</td>
+<td>Fusible, thermique, bobine, bouton, alimentation</td>
+<td>Mesurer la tension aux bornes de la bobine et la continuité des contacts</td>
+<td>Réarmer, remplacer le composant défectueux</td>
+</tr>
+<tr>
+<td>Le moteur chauffe ou disjoncte</td>
+<td>Surcharge, couplage incorrect, tension déséquilibrée, roulements</td>
+<td>Courants par phase, tension entre phases, contrôle du couplage</td>
+<td>Corriger le couplage, alléger la charge, réparer le moteur</td>
+</tr>
+<tr>
+<td>L'éclairage LED clignote</td>
+<td>Variateur incompatible, driver, faux contact</td>
+<td>Essai sur douille fixe, contrôle du variateur</td>
+<td>Remplacer la lampe ou le variateur, resserrer</td>
+</tr>
+<tr>
+<td>Le DDR ne déclenche pas au bouton Test</td>
+<td>DDR défectueux ou mal alimenté</td>
+<td>Contrôle de l'alimentation et du bouton</td>
+<td>Faire remplacer le DDR (électricien)</td>
+</tr>
+<tr>
+<td>La terre est absente sur une prise</td>
+<td>PE non raccordé, borne arrachée, câble sans PE</td>
+<td>Continuité PE jusqu'au bornier, VAT hors tension</td>
+<td>Rétablir le PE, remplacer le câble si nécessaire</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="83-isolement-continuite-terre-et-ddr-protocoles-et-seuils">8.3 Isolement, continuité, terre et DDR : protocoles et seuils</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mesure</th>
+<th>Protocole</th>
+<th>Valeur attendue</th>
+<th>Seuil ou remarque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Continuité du PE</td>
+<td>Circuit hors tension, ohmmètre entre borne PE de la prise et bornier de terre</td>
+<td>Ordre de quelques dixièmes d'ohm</td>
+<td><strong>&lt; 1 Ω</strong> en pratique ; une valeur élevée signale un serrage ou une coupure</td>
+</tr>
+<tr>
+<td>Isolement phase-terre</td>
+<td>Consigner, débrancher les récepteurs et l'électronique sensible, mégohmmètre 500 V entre L et PE</td>
+<td>Plusieurs MΩ sur un circuit sain</td>
+<td>Seuil minimal : <strong>0,5 MΩ</strong> (NF C 15-100) ; viser <strong>≥ 1 MΩ</strong> ; se référer à la version en vigueur</td>
+</tr>
+<tr>
+<td>Isolement neutre-terre</td>
+<td>Même méthode, entre N et PE</td>
+<td>Plusieurs MΩ</td>
+<td>À faire aussi entre phase et neutre, appareils déconnectés</td>
+</tr>
+<tr>
+<td>Résistance de terre Ra</td>
+<td>Barrette ouverte, testeur 3 piquets (ou pince selon méthode)</td>
+<td>Souvent quelques dizaines d'ohms</td>
+<td>Condition <strong>Ra ≤ 50 / IΔn</strong> ; pour 30 mA : ≤ 1 667 Ω théorique, viser <strong>&lt; 100 Ω</strong></td>
+</tr>
+<tr>
+<td>DDR 30 mA</td>
+<td>Bouton Test + contrôleur de DDR (courant et temps)</td>
+<td>Déclenchement à ≈ 30 mA en <strong>&lt; 300 ms</strong></td>
+<td>Tester aussi le bouton ; un DDR muet se remplace</td>
+</tr>
+<tr>
+<td>Tension réseau</td>
+<td>Multimètre V~ sur prise, catégorie III</td>
+<td>230 V ± 10 % (207 à 253 V)</td>
+<td>En triphasé : ≈ 400 V entre phases, ≈ 230 V entre phase et neutre</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Protocole d'isolement</strong> : couper et consigner ; débrancher les appareils électroniques (ils seraient détruits par les 500 V et fausseraient la mesure) ; relier éventuellement phase et neutre ; appliquer 500 V entre les actifs et la terre ; lire la valeur, attendre la décharge ; si la valeur est basse, diviser le circuit en tronçons pour localiser le défaut. Ne jamais mesurer l'isolement d'un circuit sous tension ou d'un appareil encore alimenté par un condensateur chargé.</p>
+<p><strong>Protocole de terre</strong> : localiser la barrette de terre, la photographier avant, l'ouvrir, planter les piquets auxiliaires (piquet intermédiaire à environ 62 % de la distance), mesurer, noter, <strong>rebrancher et serrer la barrette</strong>, vérifier la continuité du PE. Une terre laissée ouverte est plus dangereuse qu'une terre médiocre.</p>
+<h2 id="84-habilitation-nf-c-18-510-mise-en-service-et-rapport">8.4 Habilitation NF C 18-510, mise en service et rapport</h2>
+<p>L'habilitation est <strong>délivrée par l'employeur</strong> après une formation théorique et pratique, une évaluation et un avis favorable. Elle est limitée à un domaine de tension et à un type d'opérations ; elle doit être entretenue par un recyclage périodique. Le tableau ci-dessous reprend les symboles utiles à un opérateur ou réparateur en basse tension :</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symbole</th>
+<th>Intitulé</th>
+<th>Ce que le titulaire est autorisé à faire</th>
+<th>Limites</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0</td>
+<td>Opérations d'ordre non électrique (exécutant ou chargé de chantier)</td>
+<td>Travaux non électriques (peinture, maçonnerie, nettoyage) à proximité d'installations</td>
+<td>Aucune opération d'ordre électrique, aucun réarmement</td>
+</tr>
+<tr>
+<td>BS</td>
+<td>Chargé d'intervention BT élémentaire</td>
+<td>Remplacement à l'identique de fusibles BT, lampes, socles, interrupteurs ; raccordement d'appareils sur circuit en attente ; réarmement</td>
+<td>Circuits terminaux <strong>≤ 400 V et ≤ 32 A</strong> ; pas de recherche de panne générale</td>
+</tr>
+<tr>
+<td>BE + attribut</td>
+<td>Chargé d'opérations spécifiques (Essai, Vérification, Mesurage, Manœuvre)</td>
+<td>Essais, vérifications, mesurages ou manœuvres précisés par l'attribut (ex. BE Manœuvre pour réarmer)</td>
+<td>Uniquement les opérations de l'attribut, pas de travaux</td>
+</tr>
+<tr>
+<td>BR</td>
+<td>Chargé d'intervention BT générale</td>
+<td>Dépannage, recherche de panne, mesurages, remplacement de matériels, raccordement ; <strong>peut consigner pour son propre compte</strong></td>
+<td>BT uniquement ; ne vaut pas pour les travaux neufs</td>
+</tr>
+<tr>
+<td>B1V</td>
+<td>Exécutant de travaux électriques au voisinage renforcé</td>
+<td>Travaux d'ordre électrique (hors tension ou au voisinage) sous la direction d'un chargé de travaux</td>
+<td>Ne dirige pas les travaux, ne consigne pas</td>
+</tr>
+<tr>
+<td>B2V</td>
+<td>Chargé de travaux électriques au voisinage renforcé</td>
+<td>Direction effective des travaux, autorisations de travail, réception de l'attestation de consignation</td>
+<td>Ne consigne pas lui-même (rôle du BC)</td>
+</tr>
+<tr>
+<td>BC</td>
+<td>Chargé de consignation BT</td>
+<td>Réalise la consignation et la déconsignation pour des tiers</td>
+<td>Uniquement ces opérations ; ne fait pas les travaux</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Symboles équivalents en haute tension : H0, H1, H1V, H2, H2V, HC, HE. Se référer à la NF C 18-510 en vigueur et au titre d'habilitation délivré par l'employeur.</em></p>
+<p><strong>Ce qu'un opérateur non habilité ne fait pas</strong> : ouvrir un tableau, remplacer un disjoncteur ou un câble, intervenir sur une installation sous tension ou au voisinage de pièces nues, modifier une installation fixe. En logement, un particulier peut changer une lampe ou réarmer un disjoncteur après avoir coupé, mais toute intervention sur le tableau ou les circuits fixes relève d'un professionnel.</p>
+<p><strong>Checklist de mise en service</strong> (avant remise sous tension) :</p>
+<ol>
+<li>Vérification visuelle : tableau propre, bornes serrées, repérage conforme, pas de conducteur dénudé, capots en place.</li>
+<li>Continuité du PE et des liaisons équipotentielles ; terre mesurée et barrette rebranchée.</li>
+<li>Isolement mesuré (L-PE, N-PE, L-N), récepteurs sensibles déconnectés ; valeurs notées.</li>
+<li>DDR testé (bouton et contrôleur) ; disjoncteurs calibrés et courbes adaptées ; repérage vérifié.</li>
+<li>Mise sous tension progressive, essai fonctionnel de chaque circuit, mesure de la tension aux points d'utilisation, contrôle d'absence d'échauffement après quelques minutes.</li>
+<li>Consignation levée, zone rangée, utilisateur informé, rapport remis.</li>
+</ol>
+<p><strong>Rapport d'intervention</strong> : identité du client et du site, date et heure, motif de l'appel, description de l'installation (tableau, protections, terre), observations et mesures avec valeurs et unités, cause identifiée, travaux réalisés et pièces remplacées, essais effectués et résultats, réserves ou limites, signature de l'intervenant et du client. Un bon rapport est compréhensible par un autre technicien six mois plus tard.</p>
+<h2 id="85-tp-6-diagnostiquer-une-panne-electrique-par-elimination">8.5 TP 6 — Diagnostiquer une panne électrique par élimination</h2>
+<p><strong>Objectif</strong> : localiser et réparer des pannes injectées sur une maquette d'installation domestique, en appliquant la méthode d'élimination et en rédigeant un rapport d'intervention.</p>
+<p><strong>Matériel</strong> : maquette didactique avec tableau (DDR 30 mA, disjoncteurs 10/16/20 A), circuits éclairage, prises et circuit spécialisé, récepteurs d'essai, boîte à pannes (fils coupés, bornes desserrées, récepteur défectueux, résistance de fuite, DDR débranché), multimètre CAT III, pince ampèremétrique, VAT, mégohmmètre 500 V, contrôleur de DDR, outillage isolé, fiche de diagnostic et modèle de rapport.</p>
+<p><strong>Sécurité</strong> : toute recherche de continuité, d'isolement ou de résistance se fait maquette hors tension et consignée. Les mesures de tension sous tension sont réalisées uniquement avec l'encadrant, sur la maquette protégée par DDR, sans toucher les bornes. Ne jamais court-circuiter volontairement deux points d'un circuit sous tension. Signaler immédiatement toute odeur, étincelle ou échauffement.</p>
+<ol>
+<li>Lire la fiche d'appel : « le circuit prises du séjour ne fonctionne plus ; le disjoncteur tient ». Noter les faits, poser 2 à 3 questions à l'encadrant (depuis quand, appareil branché, travaux récents).</li>
+<li>Sécuriser : couper le disjoncteur concerné, condamner, VAT.</li>
+<li>Observer la maquette : bornes, repérages, traces, récepteurs.</li>
+<li>Formuler les hypothèses : coupure de phase, coupure de neutre, borne desserrée, prise défectueuse, disjoncteur ouvert en interne.</li>
+<li>Tester par élimination, hors tension : continuité entre la sortie du disjoncteur et la borne L de la prise, puis entre le bornier neutre et la borne N ; identifier le conducteur ouvert. Si tout est continu, mesurer l'isolement pour éliminer un défaut à la terre.</li>
+<li>Sous surveillance, mesurer la tension à la sortie du disjoncteur puis à la prise, pour confirmer la localisation.</li>
+<li>Réparer : refaire la borne ou remplacer le conducteur ou la prise défectueuse ; une seule modification à la fois.</li>
+<li>Revérifier : continuité, isolement, essai fonctionnel du circuit et des circuits voisins, absence d'échauffement. Rédiger le rapport : symptôme, hypothèse, mesures, cause, réparation, essais.</li>
+<li>L'encadrant injecte une deuxième panne (par exemple fuite à la terre ou DDR neutralisé) : recommencer la démarche et vérifier que le circuit reste hors tension avant toute manipulation. Faire valider le rapport.</li>
+</ol>
+<p><strong>Résultat attendu</strong> : panne localisée avec au moins une mesure à l'appui, réparation fonctionnelle, aucun défaut résiduel, rapport clair et complet (valeurs, unités, conclusion). <strong>Critères de réussite</strong> : respect total des règles de sécurité, démarche structurée, une hypothèse testée à la fois, essais de remise en service concluants.</p>
+<p><strong>Corrigé détaillé : annexe E.</strong></p>
+<h2 id="86-a-retenir">8.6 À retenir</h2>
+<ul>
+<li>Chaque instrument a un usage précis : multimètre CAT III pour tensions et continuité, pince pour le courant, mégohmmètre 500 V pour l'isolement, testeur de terre pour Ra, VAT pour l'absence de tension.</li>
+<li>Méthode : questionner, sécuriser, observer, hypothèses, tester par élimination, réparer, vérifier, tracer.</li>
+<li>Seuils pratiques : continuité PE &lt; 1 Ω ; isolement ≥ 0,5 MΩ (viser ≥ 1 MΩ, se référer à la version en vigueur) ; terre Ra ≤ 50 / IΔn et viser &lt; 100 Ω ; DDR 30 mA &lt; 300 ms.</li>
+<li>Toute mesure d'isolement, de continuité ou de terre se fait hors tension, barrette rebranchée ensuite, récepteurs sensibles déconnectés.</li>
+<li>Habilitation : B0 = non-électricien ; BS = remplacements élémentaires ≤ 400 V / 32 A ; BE + attribut = opérations spécifiques ; BR = intervention BT générale et consignation pour soi ; B1V/B2V = travaux au voisinage ; BC = consignation pour tiers.</li>
+<li>L'habilitation est délivrée par l'employeur après formation et évaluation ; elle ne dispense jamais des EPI, de la consignation et des procédures.</li>
+<li>Le rapport d'intervention fait partie du travail : mesures, cause, réparation, essais, réserves.</li>
+</ul>
+<nav class="pager no-print" aria-label="Navigation entre chapitres"><a class="prev" href="module-07.html"><small>Chapitre précédent</small>← Module 7 — Moteurs et circuits de commande : câblage et dépannage</a><a class="next" href="examen.html"><small>Chapitre suivant</small>Examen final — Électricité en pratique →</a></nav>
+  </main>
+  <p class="print-hint"><strong>Électricité en pratique &mdash; édition décembre 2026.</strong> Support pédagogique : la réglementation et les normes évoluent ; faites valider vos travaux par un professionnel qualifié.</p>
+</div>
+<a class="back-top no-print" id="toTop" href="#top" aria-label="Retour en haut de page">↑</a>
+<script>
+(function () {
+  var doc = document.documentElement;
+  var bar = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  function onScroll() {
+    var max = doc.scrollHeight - doc.clientHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+    if (bar) bar.style.transform = 'scaleX(' + p + ')';
+    if (toTop) toTop.classList.toggle('show', doc.scrollTop > 650);
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+
+  var box = document.querySelector('.toc-box');
+  if (box && window.matchMedia('(max-width: 900px)').matches) box.open = false;
+
+  var btn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('tocDrawer');
+  var overlay = document.getElementById('drawerOverlay');
+  var closeBtn = document.getElementById('closeDrawer');
+  var target = document.getElementById('drawerToc');
+  var src = document.querySelector('.toc-box .toc-list');
+  if (src && target && !target.children.length) target.appendChild(src.cloneNode(true));
+
+  function openDrawer() {
+    if (!drawer) return;
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (overlay) overlay.classList.add('show');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('drawer-open');
+  }
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (overlay) overlay.classList.remove('show');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('drawer-open');
+  }
+  if (btn) btn.addEventListener('click', openDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  if (overlay) overlay.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeDrawer();
+  });
+  if (target) target.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a')) closeDrawer();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900) closeDrawer();
+  });
+})();
+</script>
+</body>
+</html>

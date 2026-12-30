@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="description" content="Module 4 — Production d&#x27;eau chaude sanitaire — Plomberie &amp; sanitaire en pratique, édition décembre 2026.">
+<title>Module 4 — Production d&#x27;eau chaude sanitaire — Plomberie &amp; sanitaire en pratique</title>
+<style>
+:root{
+  --navy:#0b1f3a; --navy-2:#14375f; --teal:#0e7c86; --teal-d:#0a5b62;
+  --teal-l:#eef8f8; --amber:#9a5b06; --amber-l:#fff7e8; --red:#a4261b;
+  --ink:#172033; --muted:#596579; --line:#d9e0ea; --bg:#edf1f6; --code:#f4f7fb;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:10.8pt;line-height:1.55}
+.page{max-width:1060px;margin:0 auto;background:#fff;padding:44px 58px 70px;
+  box-shadow:0 12px 44px rgba(10,25,50,.14)}
+a{color:var(--teal-d);text-decoration:none}
+a:hover{text-decoration:underline}
+p{margin:.55em 0}
+strong{color:#0c1b30}
+code{font-family:"JetBrains Mono","DejaVu Sans Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.86em;background:#eef2f8;color:#8a1c2c;padding:1px 4px;border-radius:3px;
+  overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-left:4px solid var(--navy-2);
+  border-radius:6px;padding:11px 14px;margin:12px 0;overflow:auto;line-height:1.42}
+pre code{background:none;color:#111d33;padding:0;font-size:8.7pt;white-space:pre;
+  overflow-wrap:normal;word-break:normal}
+kbd{font-family:inherit;font-size:.82em;border:1px solid #b8c2d2;border-bottom-width:2px;
+  border-radius:4px;padding:1px 5px;background:#f7f9fc}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+
+/* Couverture */
+.cover{position:relative;overflow:hidden;border-radius:14px;color:#fff;
+  background:linear-gradient(140deg,#07162b 0%,#0b2547 48%,#0b5a66 100%);
+  padding:58px 54px 42px;min-height:78vh;display:flex;flex-direction:column;justify-content:space-between}
+.cover:before{content:"";position:absolute;right:-120px;top:-140px;width:460px;height:460px;
+  border-radius:50%;background:radial-gradient(circle,rgba(38,198,208,.42),rgba(38,198,208,0) 68%)}
+.cover:after{content:"";position:absolute;left:-80px;bottom:-160px;width:380px;height:380px;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,184,77,.20),rgba(255,184,77,0) 70%)}
+.cover>*{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:8.6pt;letter-spacing:.18em;text-transform:uppercase;
+  color:#9fe6ec;border:1px solid rgba(159,230,236,.45);border-radius:999px;padding:5px 12px}
+.cover-title{font-size:40pt;line-height:1.02;margin:26px 0 0;font-weight:800;letter-spacing:-.02em;
+  break-before:auto !important;background:none;border:none;padding:0;color:#fff;text-transform:none}
+.cover-title span{color:#7fe0e8}
+.cover-sub{font-size:14pt;line-height:1.35;color:#d7e6f3;max-width:680px;margin:16px 0 0;font-weight:400}
+.cover-chips{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0}
+.chip{font-size:8.8pt;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:5px 11px;color:#eaf4fb}
+.cover-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  border-top:1px solid rgba(255,255,255,.22);padding-top:18px;font-size:9pt;color:#d9e7f2}
+.cover-bottom strong{display:block;color:#8fe4ec;text-transform:uppercase;letter-spacing:.08em;
+  font-size:7.6pt;margin-bottom:3px}
+
+/* Titres */
+h1{font-size:23pt;line-height:1.16;color:#fff;margin:0 0 20px;padding:20px 24px;
+  border-radius:10px;background:linear-gradient(115deg,var(--navy) 0%,var(--navy-2) 62%,#0d6a76 100%);
+  letter-spacing:-.01em}
+h1 .mod{display:block;font-size:8.4pt;letter-spacing:.16em;text-transform:uppercase;
+  color:#93e2e9;font-weight:600;margin-bottom:6px}
+h2{font-size:15pt;color:var(--navy);margin:26px 0 10px;padding-bottom:5px;
+  border-bottom:2px solid #dbe5ef}
+h3{font-size:11.8pt;color:var(--teal-d);margin:18px 0 6px}
+h4{font-size:10.4pt;color:var(--navy-2);margin:14px 0 4px}
+
+/* Sommaire */
+.toc-page{padding-bottom:12px}
+.toc-title{font-size:25pt;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin:0 0 6px}
+.toc-intro{color:var(--muted);font-size:9.6pt;margin:0 0 18px}
+.toc-list{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc-list>li{padding:9px 0 8px;border-bottom:1px solid #e7edf4}
+.toc-list>li>a{font-weight:700;font-size:11.4pt;color:var(--navy)}
+.toc-sub{list-style:none;margin:5px 0 0;padding:0 0 0 2px;columns:2;column-gap:30px}
+.toc-sub li{font-size:9.3pt;padding:1.5px 0;break-inside:avoid}
+.toc-sub a{color:#36506c}
+.toc-num{display:inline-block;min-width:1.6em;color:var(--teal);font-weight:700}
+
+/* Encadrés (blockquotes) */
+blockquote{margin:14px 0;padding:9px 14px 10px;background:var(--teal-l);
+  border-left:4px solid var(--teal);border-radius:0 6px 6px 0;font-size:9.9pt}
+blockquote p{margin:.35em 0}
+blockquote ul,blockquote ol{margin:.35em 0 .35em 0;padding-left:1.25em}
+blockquote strong:first-child{display:inline-block;color:var(--teal-d);text-transform:uppercase;
+  font-size:8.2pt;letter-spacing:.09em;margin-bottom:2px}
+blockquote em{color:#2c4159}
+
+/* Tableaux */
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:9pt;line-height:1.42}
+thead th{background:var(--navy);color:#fff;text-align:left;padding:7px 8px;font-weight:600;
+  font-size:8.5pt;letter-spacing:.02em}
+td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+tbody tr:nth-child(even){background:#f6f9fc}
+td code{font-size:8.1pt}
+
+/* Listes */
+li{margin:.22em 0}
+ol,ul{padding-left:1.35em}
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding-left:0}
+
+/* Divers */
+.small{font-size:9pt;color:var(--muted)}
+.tag{display:inline-block;font-size:7.8pt;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--teal-d);background:#e3f3f4;border-radius:4px;padding:1px 6px}
+.tp{border:1px solid #cfe0e4;background:#f7fbfb;border-radius:8px;padding:2px 16px 8px;margin:16px 0}
+.print-hint{font-size:8.6pt;color:var(--muted);border-top:1px solid var(--line);
+  margin-top:26px;padding-top:10px}
+.footer-note{font-size:8.4pt;color:var(--muted)}
+
+/* Impression */
+@page{size:A4;margin:14mm 13mm 15mm 13mm}
+@media print{
+  body{background:#fff;font-size:9.9pt}
+  .page{max-width:none;margin:0;padding:0;box-shadow:none}
+  .no-print{display:none!important}
+  .cover{min-height:262mm;border-radius:0;padding:46px 40px 34px;break-after:page;page-break-after:always}
+  .cover-title{font-size:38pt}
+  h1{break-before:page;page-break-before:always;font-size:21pt;padding:15px 18px;margin-bottom:14px}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  h2{font-size:13.5pt;margin-top:20px}
+  h3{font-size:11pt}
+  table,figure,blockquote{break-inside:avoid;page-break-inside:avoid}
+  pre{break-inside:auto;page-break-inside:auto;font-size:8pt}
+  pre code{font-size:8pt}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  thead{display:table-header-group}
+  table{font-size:8.5pt}
+  .toc-sub{columns:2}
+  a{color:inherit;text-decoration:none}
+  .tp{break-inside:auto}
+}
+@media screen and (max-width:760px){
+  .page{padding:22px 18px 40px}
+  .cover{padding:34px 24px;min-height:auto}
+  .cover-title{font-size:29pt}
+  .cover-bottom{grid-template-columns:1fr}
+  .toc-sub{columns:1}
+  h1{font-size:19pt;padding:15px 16px}
+}
+
+/* En-tête collant, tiroir de sommaire, confort mobile */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:72px}
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;
+  padding:8px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);font-size:9.4pt}
+.topbar-brand{font-weight:800;color:var(--navy);letter-spacing:-.01em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.topbar-brand small{font-weight:500;color:var(--muted);margin-left:6px}
+.topbar-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.topbar button,.topbar a.btn{font:inherit;font-size:9pt;border:1px solid var(--line);
+  background:#fff;color:var(--navy);border-radius:7px;padding:6px 10px;cursor:pointer;
+  text-decoration:none;white-space:nowrap}
+.topbar button:hover,.topbar a.btn:hover{background:var(--teal-l);border-color:var(--teal)}
+.menu-btn{display:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:70;
+  background:linear-gradient(90deg,var(--teal),#26c6d0);transform:scaleX(0);transform-origin:0 50%}
+.toc-box{border:1px solid var(--line);border-radius:10px;padding:8px 16px 12px;background:#fbfdff}
+.toc-box>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;
+  font-size:11pt;list-style-position:inside}
+.toc-box[open]>summary{border-bottom:1px solid #e7edf4;margin-bottom:8px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 16px;border-radius:4px}
+.table-wrap>table{margin:0}
+.back-top{position:fixed;right:14px;bottom:16px;z-index:55;display:grid;place-items:center;
+  width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:17px;text-decoration:none;box-shadow:0 6px 18px rgba(10,25,50,.28);
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+
+.drawer-overlay{position:fixed;inset:0;background:rgba(7,22,43,.45);z-index:80;
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer-overlay.show{opacity:1;pointer-events:auto}
+.toc-drawer{position:fixed;top:0;left:0;bottom:0;width:min(88vw,380px);z-index:90;
+  background:#fff;box-shadow:0 0 40px rgba(7,22,43,.3);transform:translateX(-102%);
+  transition:transform .22s ease;display:flex;flex-direction:column}
+.toc-drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;border-bottom:1px solid var(--line);background:var(--navy);color:#fff}
+.drawer-head strong{font-size:11pt}
+.drawer-head button{font:inherit;font-size:16px;line-height:1;background:rgba(255,255,255,.12);
+  color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 10px;cursor:pointer}
+.drawer-body{overflow-y:auto;padding:8px 16px 28px;overscroll-behavior:contain}
+.drawer-body .toc-list>li{padding:6px 0}
+.drawer-body .toc-list>li>a{font-size:10pt;display:block;padding:4px 0}
+.drawer-body .toc-sub{display:block;columns:1;margin-top:2px}
+.drawer-body .toc-sub li{font-size:9pt;padding:3px 0}
+.drawer-body a{color:var(--navy)}
+.drawer-body .toc-sub a{color:#36506c}
+body.drawer-open{overflow:hidden}
+
+@media screen and (max-width:900px){
+  body{font-size:16px;line-height:1.62}
+  .page{padding:18px 16px 56px;box-shadow:none}
+  .topbar{padding:8px 12px}
+  .menu-btn{display:inline-flex;align-items:center;gap:6px}
+  .toc-page{padding-bottom:4px}
+  .toc-sub{display:none}
+  h1{font-size:24px;line-height:1.2;padding:16px 16px;margin-bottom:16px;border-radius:8px}
+  h2{font-size:20px;line-height:1.25;margin:30px 0 10px}
+  h3{font-size:17px;line-height:1.3;margin:22px 0 8px}
+  h4{font-size:16px}
+  p{margin:.75em 0}
+  ul,ol{padding-left:1.25em}
+  li{margin:.35em 0}
+  blockquote{padding:12px 14px;margin:16px 0;font-size:15.5px}
+  blockquote strong:first-child{font-size:11px}
+  code{font-size:.88em;padding:2px 4px}
+  pre{padding:12px;border-radius:6px}
+  pre code{font-size:12.5px;line-height:1.5}
+  .table-wrap{margin:14px -4px 18px;padding-bottom:4px}
+  .table-wrap>table{min-width:560px;font-size:13px;line-height:1.45}
+  thead th{padding:8px 9px;font-size:12px}
+  td{padding:8px 9px}
+  td code{font-size:12px}
+  .cover{min-height:auto;padding:36px 22px 28px;border-radius:10px}
+  .cover-title{font-size:34px}
+  .cover-sub{font-size:15px}
+  .cover-chips{gap:6px;margin:22px 0}
+  .chip{font-size:12px;padding:5px 10px}
+  .cover-bottom{grid-template-columns:1fr;gap:12px;font-size:13px}
+  .toc-title{font-size:26px}
+  .toc-box{padding:6px 14px 8px}
+  .toc-box>summary{font-size:17px;padding:12px 0}
+  .back-top{width:46px;height:46px;right:12px;bottom:14px;font-size:19px}
+  a.btn{display:none}
+}
+@media screen and (max-width:900px) and (min-width:561px){
+  .table-wrap>table{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.toc-drawer,.drawer-overlay,.back-top,.progress{display:none!important}
+  pre code{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+  .table-wrap{overflow:visible}
+  .toc-box{border:none;padding:0;background:none}
+  .toc-box>summary{display:none}
+  .toc-sub{display:block}
+  [id]{scroll-margin-top:0}
+}
+
+/* Version éclatée par chapitre */
+.topbar-brand{text-decoration:none}
+.home-hero{min-height:auto;padding:44px 44px 34px}
+.home-hero .cover-title{font-size:34pt}
+.home-hero .cover-sub{font-size:12.5pt}
+.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.chapter-card{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fbfdff;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.chapter-card:hover{border-color:var(--teal);box-shadow:0 6px 18px rgba(10,25,50,.08);text-decoration:none;transform:translateY(-1px)}
+.card-kicker{font-size:8.2pt;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);font-weight:700}
+.chapter-card strong{font-size:11.5pt;line-height:1.3;color:var(--navy)}
+.card-meta{font-size:8.8pt;color:var(--muted)}
+.breadcrumb{font-size:9pt;color:var(--muted);margin:0 0 14px}
+.breadcrumb a{color:var(--teal-d)}
+.chapter-toc{margin:0 0 20px}
+.chapter-toc-list{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.chapter-toc-list li{font-size:9.2pt;padding:2px 0;break-inside:avoid}
+.chapter-toc-list a{color:#36506c}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:34px 0 0;border-top:1px solid var(--line);padding-top:16px}
+.pager a{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#fbfdff;max-width:48%;font-weight:700;color:var(--navy);font-size:10pt}
+.pager a:hover{border-color:var(--teal);text-decoration:none;background:var(--teal-l)}
+.pager small{font-weight:500;color:var(--muted);font-size:8pt;text-transform:uppercase;letter-spacing:.08em}
+.pager .next{text-align:right;margin-left:auto}
+@media screen and (max-width:760px){
+  .chapter-grid{grid-template-columns:1fr}
+  .chapter-toc-list{columns:1}
+  .pager{flex-direction:column}
+  .pager a{max-width:none}
+  .pager .next{text-align:left}
+}
+@media screen and (max-width:900px){
+  .home-hero{padding:32px 22px 26px}
+  .home-hero .cover-title{font-size:30pt}
+  .home-hero .cover-sub{font-size:15px}
+  .chapter-card strong{font-size:16px}
+  .card-kicker{font-size:11px}
+  .card-meta{font-size:12.5px}
+  .breadcrumb{font-size:13px}
+  .chapter-toc-list li{font-size:14.5px}
+  .pager a{font-size:15px}
+  .pager small{font-size:11px}
+}
+@media print{
+  .home-hero,.chapter-grid,.pager,.breadcrumb,.chapter-toc{display:none!important}
+  body.multi h1{break-before:auto;page-break-before:auto}
+}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 26px}
+.course-card{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;background:#fbfdff}
+.course-card h3{margin:0;font-size:15pt;color:var(--navy);line-height:1.25}
+.course-card p{margin:0;color:#33445c;font-size:9.8pt}
+.course-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+.course-tag{font-size:8.2pt;background:var(--teal-l);color:var(--teal-d);border:1px solid #cfe0e4;border-radius:999px;padding:3px 9px;font-weight:600}
+.course-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.course-actions a{font-size:9.4pt;border:1px solid var(--line);border-radius:8px;padding:7px 11px;background:#fff;color:var(--navy);font-weight:700}
+.course-actions a:hover{border-color:var(--teal);background:var(--teal-l);text-decoration:none}
+.course-actions a.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.course-actions a.primary:hover{background:var(--navy-2)}
+.course-note{font-size:9pt;color:var(--muted);margin-top:4px}
+@media screen and (max-width:760px){.course-grid{grid-template-columns:1fr}}
+@media screen and (max-width:900px){.course-card h3{font-size:20px}.course-card p{font-size:15.5px}.course-tag{font-size:12px}.course-actions a{font-size:14px;padding:9px 13px}.course-note{font-size:14px}}
+</style>
+</head>
+<body id="top" class="multi">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="topbar no-print" aria-label="Navigation du support">
+  <a class="topbar-brand" href="../../index.html">Plomberie &amp; sanitaire en pratique <small>édition 2026</small></a>
+  <div class="topbar-actions">
+    <button type="button" class="menu-btn" id="menuBtn" aria-controls="tocDrawer" aria-expanded="false">☰ Sommaire</button>
+    <a class="btn" href="../../index.html">Tous les cours</a>
+    <a class="btn" href="../condense.html">Version condensée</a>
+    <a class="btn" href="../cours-complet.html">Version complète</a>
+    <a class="btn" href="#" onclick="window.print();return false;">Imprimer</a>
+  </div>
+</nav>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="toc-drawer no-print" id="tocDrawer" aria-label="Sommaire" aria-hidden="true">
+  <div class="drawer-head">
+    <strong>Sommaire du cours</strong>
+    <button type="button" id="closeDrawer" aria-label="Fermer le sommaire">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerToc"><ol class="toc-list">
+<li><a href="avant-propos.html">Avant-propos — mode d&#x27;emploi</a>
+<ul class="toc-sub">
+<li><a href="avant-propos.html#objectif-et-public">Objectif et public</a></li>
+<li><a href="avant-propos.html#ce-que-la-formation-ne-remplace-pas">Ce que la formation ne remplace pas</a></li>
+<li><a href="avant-propos.html#les-huit-modules-et-les-six-tp">Les huit modules et les six TP</a></li>
+<li><a href="avant-propos.html#principes-directeurs">Principes directeurs</a></li>
+<li><a href="avant-propos.html#certification-et-parcours">Certification et parcours</a></li>
+<li><a href="avant-propos.html#mode-demploi">Mode d&#x27;emploi</a></li>
+<li><a href="avant-propos.html#avertissement-securite">Avertissement sécurité</a></li>
+</ul>
+</li>
+<li><a href="module-01.html">Module 1 — Bases pratiques de l&#x27;eau : pression, débit et sécurité sanitaire</a>
+<ul class="toc-sub">
+<li><a href="module-01.html#10-comprendre-les-concepts">1.0 Comprendre les concepts</a></li>
+<li><a href="module-01.html#11-pression-les-reperes-du-terrain">1.1 Pression : les repères du terrain</a></li>
+<li><a href="module-01.html#12-debit-diametre-et-vitesse-ce-quil-faut-retenir">1.2 Débit, diamètre et vitesse : ce qu&#x27;il faut retenir</a></li>
+<li><a href="module-01.html#13-securite-sanitaire-eau-potable-et-retour-deau">1.3 Sécurité sanitaire : eau potable et retour d&#x27;eau</a></li>
+<li><a href="module-01.html#14-securite-du-chantier-electricite-gaz-produits-epi">1.4 Sécurité du chantier : électricité, gaz, produits, EPI</a></li>
+<li><a href="module-01.html#15-tp-1-mesurer-pression-debit-et-vitesse-dans-un-circuit">1.5 TP 1 — Mesurer pression, débit et vitesse dans un circuit</a></li>
+<li><a href="module-01.html#16-a-retenir">1.6 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-02.html">Module 2 — Matériaux, raccords et techniques d&#x27;assemblage</a>
+<ul class="toc-sub">
+<li><a href="module-02.html#20-comprendre-les-concepts">2.0 Comprendre les concepts</a></li>
+<li><a href="module-02.html#21-choisir-le-materiau-cuivre-per-multicouche-pvc-pehd-fonte-acier">2.1 Choisir le matériau : cuivre, PER, multicouche, PVC, PEHD, fonte, acier</a></li>
+<li><a href="module-02.html#22-preparer-et-couper-les-tubes-les-bons-gestes">2.2 Préparer et couper les tubes : les bons gestes</a></li>
+<li><a href="module-02.html#23-assembler-brasage-sertissage-collage-vissage">2.3 Assembler : brasage, sertissage, collage, vissage</a></li>
+<li><a href="module-02.html#24-etancheite-corrosion-et-dilatation-les-pieges">2.4 Étanchéité, corrosion et dilatation : les pièges</a></li>
+<li><a href="module-02.html#25-tp-2-assembler-et-eprouver-un-troncon-cuivre-per-et-multicouche">2.5 TP 2 — Assembler et éprouver un tronçon cuivre, PER et multicouche</a></li>
+<li><a href="module-02.html#26-a-retenir">2.6 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-03.html">Module 3 — Alimentation en eau froide</a>
+<ul class="toc-sub">
+<li><a href="module-03.html#30-comprendre-les-concepts">3.0 Comprendre les concepts</a></li>
+<li><a href="module-03.html#31-du-compteur-au-robinet-les-organes-a-connaitre">3.1 Du compteur au robinet : les organes à connaître</a></li>
+<li><a href="module-03.html#32-dimensionner-vite-et-juste-debits-indicatifs-et-diametres">3.2 Dimensionner vite et juste : débits indicatifs et diamètres</a></li>
+<li><a href="module-03.html#33-poser-et-proteger-une-alimentation-gel-accessibilite-tracage">3.3 Poser et protéger une alimentation : gel, accessibilité, traçage</a></li>
+<li><a href="module-03.html#34-epreuves-detancheite-et-mise-en-service">3.4 Épreuves d&#x27;étanchéité et mise en service</a></li>
+<li><a href="module-03.html#35-tp-3-dimensionner-et-installer-une-alimentation-en-eau-froide">3.5 TP 3 — Dimensionner et installer une alimentation en eau froide</a></li>
+<li><a href="module-03.html#36-a-retenir">3.6 À retenir</a></li>
+</ul>
+</li>
+<li><a href="#top">Module 4 — Production d&#x27;eau chaude sanitaire</a>
+<ul class="toc-sub">
+<li><a href="#40-comprendre-les-concepts">4.0 Comprendre les concepts</a></li>
+<li><a href="#41-chauffe-eau-electrique-anatomie-pannes-et-entretien">4.1 Chauffe-eau électrique : anatomie, pannes et entretien</a></li>
+<li><a href="#42-eau-chaude-gaz-chaudiere-pac-ce-qui-est-reserve-aux-qualifies">4.2 Eau chaude gaz, chaudière, PAC : ce qui est réservé aux qualifiés</a></li>
+<li><a href="#43-dimensionner-et-regler-leau-chaude-capacite-temperatures-legionelle">4.3 Dimensionner et régler l&#x27;eau chaude : capacité, températures, légionelle</a></li>
+<li><a href="#44-installer-mettre-en-service-et-entretenir-un-chauffe-eau">4.4 Installer, mettre en service et entretenir un chauffe-eau</a></li>
+<li><a href="#45-tp-4-installer-et-mettre-en-service-un-chauffe-eau-electrique">4.5 TP 4 — Installer et mettre en service un chauffe-eau électrique</a></li>
+<li><a href="#46-a-retenir">4.6 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-05.html">Module 5 — Évacuations et ventilation</a>
+<ul class="toc-sub">
+<li><a href="module-05.html#50-comprendre-les-concepts">5.0 Comprendre les concepts</a></li>
+<li><a href="module-05.html#51-reperes-diametres-pentes-et-raccordements">5.1 Repères : diamètres, pentes et raccordements</a></li>
+<li><a href="module-05.html#52-siphons-desiphonnage-et-ventilation">5.2 Siphons, désiphonnage et ventilation</a></li>
+<li><a href="module-05.html#53-poser-une-evacuation-gestes-et-controles">5.3 Poser une évacuation : gestes et contrôles</a></li>
+<li><a href="module-05.html#54-engorgements-entretien-et-pompes-de-relevage">5.4 Engorgements, entretien et pompes de relevage</a></li>
+<li><a href="module-05.html#55-tp-5-tracer-et-assembler-une-evacuation-avec-pente-et-ventilation">5.5 TP 5 — Tracer et assembler une évacuation avec pente et ventilation</a></li>
+<li><a href="module-05.html#56-a-retenir">5.6 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-06.html">Module 6 — Appareils sanitaires et robinetterie</a>
+<ul class="toc-sub">
+<li><a href="module-06.html#60-comprendre-les-concepts">6.0 Comprendre les concepts</a></li>
+<li><a href="module-06.html#61-wc-poser-suspendre-depanner">6.1 WC : poser, suspendre, dépanner</a></li>
+<li><a href="module-06.html#62-lavabo-lave-mains-douche-baignoire-evier-et-machines">6.2 Lavabo, lave-mains, douche, baignoire, évier et machines</a></li>
+<li><a href="module-06.html#63-robinetterie-pannes-et-remplacement-de-pieces">6.3 Robinetterie : pannes et remplacement de pièces</a></li>
+<li><a href="module-06.html#64-etancheite-calages-accessibilite-et-exercices-guides">6.4 Étanchéité, calages, accessibilité et exercices guidés</a></li>
+<li><a href="module-06.html#65-a-retenir">6.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-07.html">Module 7 — Chauffage et réseaux hydrauliques</a>
+<ul class="toc-sub">
+<li><a href="module-07.html#70-comprendre-les-concepts">7.0 Comprendre les concepts</a></li>
+<li><a href="module-07.html#71-emetteurs-et-reseaux-reperes-de-choix-et-de-pose">7.1 Émetteurs et réseaux : repères de choix et de pose</a></li>
+<li><a href="module-07.html#72-securite-equilibrage-et-mise-en-service">7.2 Sécurité, équilibrage et mise en service</a></li>
+<li><a href="module-07.html#73-pannes-entretien-et-dimensionnement-indicatif">7.3 Pannes, entretien et dimensionnement indicatif</a></li>
+<li><a href="module-07.html#74-gaz-ecs-et-chauffage-limites-et-coexistence">7.4 Gaz, ECS et chauffage : limites et coexistence</a></li>
+<li><a href="module-07.html#75-a-retenir">7.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-08.html">Module 8 — Dépannage, entretien et mise en service</a>
+<ul class="toc-sub">
+<li><a href="module-08.html#80-comprendre-les-concepts">8.0 Comprendre les concepts</a></li>
+<li><a href="module-08.html#81-recherche-de-fuite-methode-et-outils">8.1 Recherche de fuite : méthode et outils</a></li>
+<li><a href="module-08.html#82-pannes-courantes-manque-deau-pression-bruits-gel">8.2 Pannes courantes : manque d&#x27;eau, pression, bruits, gel</a></li>
+<li><a href="module-08.html#83-debouchage-et-produits-chimiques">8.3 Débouchage et produits chimiques</a></li>
+<li><a href="module-08.html#84-remplacement-de-pieces-outillage-et-tracabilite">8.4 Remplacement de pièces, outillage et traçabilité</a></li>
+<li><a href="module-08.html#85-tp-6-localiser-une-fuite-et-deboucher-une-canalisation">8.5 TP 6 — Localiser une fuite et déboucher une canalisation</a></li>
+<li><a href="module-08.html#86-a-retenir">8.6 À retenir</a></li>
+</ul>
+</li>
+<li><a href="examen.html">Examen final — Plomberie &amp; sanitaire en pratique</a>
+<ul class="toc-sub">
+<li><a href="examen.html#partie-1-questions-courtes-20-points">Partie 1 — Questions courtes (20 points)</a></li>
+<li><a href="examen.html#partie-2-exercices-et-calculs-40-points">Partie 2 — Exercices et calculs (40 points)</a></li>
+<li><a href="examen.html#partie-3-cas-pratiques-40-points">Partie 3 — Cas pratiques (40 points)</a></li>
+<li><a href="examen.html#bareme-et-conseils">Barème et conseils</a></li>
+</ul>
+</li>
+<li><a href="annexe-a.html">Annexe A — Glossaire</a>
+</li>
+<li><a href="annexe-b.html">Annexe B — Checklists, formulaires et abaques</a>
+<ul class="toc-sub">
+<li><a href="annexe-b.html#b1-checklist-avant-toute-intervention">B.1 Checklist « avant toute intervention »</a></li>
+<li><a href="annexe-b.html#b2-checklist-epreuve-detancheite-a-leau">B.2 Checklist « épreuve d&#x27;étanchéité à l&#x27;eau »</a></li>
+<li><a href="annexe-b.html#b3-checklist-brasage-tendre-du-cuivre">B.3 Checklist « brasage tendre du cuivre »</a></li>
+<li><a href="annexe-b.html#b4-checklist-sertissage-per-multicouche">B.4 Checklist « sertissage PER / multicouche »</a></li>
+<li><a href="annexe-b.html#b5-checklist-collage-pvc-evacuation">B.5 Checklist « collage PVC évacuation »</a></li>
+<li><a href="annexe-b.html#b6-formulaire-de-dimensionnement-dun-depart-deau-froide">B.6 Formulaire de dimensionnement d&#x27;un départ d&#x27;eau froide</a></li>
+<li><a href="annexe-b.html#b7-abaque-simplifie-debit-diametre-vitesse">B.7 Abaque simplifié débit / diamètre / vitesse</a></li>
+<li><a href="annexe-b.html#b8-fiche-de-releve-alimentation-et-pression">B.8 Fiche de relevé — alimentation et pression</a></li>
+<li><a href="annexe-b.html#b9-checklist-mise-en-service-dun-chauffe-eau-electrique">B.9 Checklist « mise en service d&#x27;un chauffe-eau électrique »</a></li>
+<li><a href="annexe-b.html#b10-checklist-depannage-rapide">B.10 Checklist « dépannage rapide »</a></li>
+<li><a href="annexe-b.html#b11-formulaire-de-rapport-dintervention">B.11 Formulaire de rapport d&#x27;intervention</a></li>
+<li><a href="annexe-b.html#b12-tableau-de-correspondance-rapide-des-pentes-devacuation">B.12 Tableau de correspondance rapide des pentes d&#x27;évacuation</a></li>
+</ul>
+</li>
+<li><a href="annexe-c.html">Annexe C — Sources, normes et bibliographie</a>
+<ul class="toc-sub">
+<li><a href="annexe-c.html#c1-normes-et-dtu-de-reference">C.1 Normes et DTU de référence</a></li>
+<li><a href="annexe-c.html#c2-reglementation-et-textes-officiels">C.2 Réglementation et textes officiels</a></li>
+<li><a href="annexe-c.html#c3-organismes-et-ressources">C.3 Organismes et ressources</a></li>
+<li><a href="annexe-c.html#c4-ouvrages-et-supports-conseilles">C.4 Ouvrages et supports conseillés</a></li>
+<li><a href="annexe-c.html#c5-parcours-de-certification-et-de-qualification">C.5 Parcours de certification et de qualification</a></li>
+</ul>
+</li>
+<li><a href="annexe-d.html">Annexe D — Aide-mémoire</a>
+<ul class="toc-sub">
+<li><a href="annexe-d.html#d1-les-reflexes-securite">D.1 Les réflexes sécurité</a></li>
+<li><a href="annexe-d.html#d2-formulaire-et-conversions">D.2 Formulaire et conversions</a></li>
+<li><a href="annexe-d.html#d3-reperes-par-domaine">D.3 Repères par domaine</a></li>
+<li><a href="annexe-d.html#d4-categories-de-retour-deau-nf-en-1717">D.4 Catégories de retour d&#x27;eau (NF EN 1717)</a></li>
+<li><a href="annexe-d.html#d5-chaine-deau-froide-et-points-de-controle">D.5 Chaîne d&#x27;eau froide et points de contrôle</a></li>
+<li><a href="annexe-d.html#d6-reperes-de-depannage-express">D.6 Repères de dépannage express</a></li>
+<li><a href="annexe-d.html#d7-les-gestes-qui-font-letancheite">D.7 Les gestes qui font l&#x27;étanchéité</a></li>
+</ul>
+</li>
+<li><a href="annexe-e.html">Annexe E — Corrigés des TP et de l&#x27;examen</a>
+<ul class="toc-sub">
+<li><a href="annexe-e.html#e1-corrige-du-tp-1-mesurer-pression-debit-et-vitesse-dans-un-circuit">E.1 Corrigé du TP 1 — Mesurer pression, débit et vitesse dans un circuit</a></li>
+<li><a href="annexe-e.html#e2-corrige-du-tp-2-assembler-et-eprouver-un-troncon-cuivre-per-et-multicouche">E.2 Corrigé du TP 2 — Assembler et éprouver un tronçon cuivre, PER et multicouche</a></li>
+<li><a href="annexe-e.html#e3-corrige-du-tp-3-dimensionner-et-installer-une-alimentation-en-eau-froide">E.3 Corrigé du TP 3 — Dimensionner et installer une alimentation en eau froide</a></li>
+<li><a href="annexe-e.html#e4-corrige-du-tp-4-installer-et-mettre-en-service-un-chauffe-eau-electrique">E.4 Corrigé du TP 4 — Installer et mettre en service un chauffe-eau électrique</a></li>
+<li><a href="annexe-e.html#e5-corrige-du-tp-5-tracer-et-assembler-une-evacuation-avec-pente-et-ventilation">E.5 Corrigé du TP 5 — Tracer et assembler une évacuation avec pente et ventilation</a></li>
+<li><a href="annexe-e.html#e6-corrige-du-tp-6-localiser-une-fuite-et-deboucher-une-canalisation">E.6 Corrigé du TP 6 — Localiser une fuite et déboucher une canalisation</a></li>
+<li><a href="annexe-e.html#e7-corrige-de-lexamen-final">E.7 Corrigé de l&#x27;examen final</a></li>
+</ul>
+</li>
+</ol></div>
+</aside>
+<div class="page">
+  <main class="content chapter-page">
+<p class="breadcrumb no-print"><a href="../index.html">Sommaire du cours</a> &rsaquo; <span>Module 4 — Production d&#x27;eau chaude sanitaire</span></p>
+<h1 id="module-4-production-deau-chaude-sanitaire">Module 4 — Production d'eau chaude sanitaire</h1>
+<details class="toc-box chapter-toc" open><summary>Dans ce chapitre</summary><ul class="chapter-toc-list"><li><a href="#40-comprendre-les-concepts">4.0 Comprendre les concepts</a></li>
+<li><a href="#41-chauffe-eau-electrique-anatomie-pannes-et-entretien">4.1 Chauffe-eau électrique : anatomie, pannes et entretien</a></li>
+<li><a href="#42-eau-chaude-gaz-chaudiere-pac-ce-qui-est-reserve-aux-qualifies">4.2 Eau chaude gaz, chaudière, PAC : ce qui est réservé aux qualifiés</a></li>
+<li><a href="#43-dimensionner-et-regler-leau-chaude-capacite-temperatures-legionelle">4.3 Dimensionner et régler l&#x27;eau chaude : capacité, températures, légionelle</a></li>
+<li><a href="#44-installer-mettre-en-service-et-entretenir-un-chauffe-eau">4.4 Installer, mettre en service et entretenir un chauffe-eau</a></li>
+<li><a href="#45-tp-4-installer-et-mettre-en-service-un-chauffe-eau-electrique">4.5 TP 4 — Installer et mettre en service un chauffe-eau électrique</a></li>
+<li><a href="#46-a-retenir">4.6 À retenir</a></li></ul></details>
+<p><strong>Durée</strong> : 3 h 30 (dont 1 h 30 de TP) · <strong>Objectif</strong> : installer, régler, entretenir et dépanner un chauffe-eau électrique, connaître les limites des autres productions d'ECS et prévenir le risque légionelle.
+<strong>Prérequis</strong> : modules 1 à 3 ; savoir réaliser une épreuve d'étanchéité et raccorder un appareil à l'eau froide.</p>
+<h2 id="40-comprendre-les-concepts">4.0 Comprendre les concepts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Terme</th>
+<th>Définition précise</th>
+<th>Piège ou confusion fréquente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chauffe-eau à accumulation</td>
+<td>Ballon calorifugé qui stocke l'eau chaude produite par une résistance ou un échangeur.</td>
+<td>Le croire « sous pression » comme un circuit fermé : son groupe de sécurité doit pouvoir goutter.</td>
+</tr>
+<tr>
+<td>Résistance immergée</td>
+<td>Élément chauffant placé dans le ballon, souvent 1 200 à 3 000 W, commandé par le thermostat.</td>
+<td>La remplacer sans détartrer la cuve ni vérifier l'anode : elle grille à nouveau.</td>
+</tr>
+<tr>
+<td>Thermostat</td>
+<td>Sonde et contact qui coupent la résistance à la température réglée (souvent 55 à 60 °C) et la relancent.</td>
+<td>Le régler à 45 °C pour « économiser » : le développement bactérien devient possible et l'autonomie s'écroule.</td>
+</tr>
+<tr>
+<td>Anode magnésium</td>
+<td>Pièce sacrificielle qui se corrode à la place de la cuve ; à contrôler et remplacer périodiquement.</td>
+<td>L'oublier : la cuve se perfore de l'intérieur et le ballon est bon à jeter.</td>
+</tr>
+<tr>
+<td>Groupe de sécurité</td>
+<td>Ensemble soupape + clapet + robinet de vidange monté sur l'entrée eau froide, taré en général à 7 bar.</td>
+<td>Boucher le tuyau de vidange ou supprimer l'écoulement : la surpression détruit le ballon.</td>
+</tr>
+<tr>
+<td>Vase d'expansion sanitaire</td>
+<td>Réservoir à membrane qui absorbe la dilatation de l'eau pendant la chauffe et limite les gouttes au groupe.</td>
+<td>Le gonfler à la pression d'un vase de chauffage ou l'installer à l'envers (membrane côté eau).</td>
+</tr>
+<tr>
+<td>Mitigeur thermostatique</td>
+<td>Mitigeur qui délivre une eau à température stable en mélangeant eau chaude et eau froide.</td>
+<td>Le poser sans clapet anti-retour ni filtre : l'eau chaude refoule vers l'eau froide ou la cartouche s'entartre.</td>
+</tr>
+<tr>
+<td>Légionelle</td>
+<td>Bactérie présente dans l'eau tiède qui peut provoquer une infection pulmonaire grave par inhalation d'aérosols.</td>
+<td>Croire qu'elle ne concerne que les hôpitaux : toute eau chaude stagnante entre 25 et 45 °C est un risque.</td>
+</tr>
+<tr>
+<td>Bouclage</td>
+<td>Circuit de retour qui maintient l'eau chaude en circulation jusqu'au point de puisage éloigné.</td>
+<td>Laisser une boucle fonctionner en permanence sans calorifugeage ni horloge : pertes et surconsommation.</td>
+</tr>
+<tr>
+<td>Chauffe-eau instantané gaz</td>
+<td>Appareil qui chauffe l'eau à la demande par un brûleur ; installation et entretien réservés aux qualifiés gaz.</td>
+<td>Vouloir le déplacer ou le régler soi-même : risque d'intoxication au monoxyde de carbone et d'incendie.</td>
+</tr>
+</tbody>
+</table></div>
+<p>L'eau chaude sanitaire combine trois exigences : le confort (assez d'eau chaude, à la bonne température, sans attente), la sécurité (pas de surpression, pas de brûlure, pas de retour d'eau) et la santé (maîtrise de la légionelle et de la corrosion). Le chauffe-eau électrique à accumulation est le plus fréquent en logement : savoir le lire, le vidanger, changer sa résistance, son thermostat, son groupe de sécurité ou son anode fait partie des gestes de base du plombier.</p>
+<blockquote>
+<p><strong>Sécurité</strong> : avant d'ouvrir un chauffe-eau, couper l'alimentation électrique au disjoncteur et la consigner, fermer l'eau froide, dépressuriser par un robinet d'eau chaude, vidanger. L'eau d'un ballon peut être brûlante (60 °C) : gants et seau adaptés. Ne jamais boucher le groupe de sécurité ni le tuyau de vidange.</p>
+</blockquote>
+<h2 id="41-chauffe-eau-electrique-anatomie-pannes-et-entretien">4.1 Chauffe-eau électrique : anatomie, pannes et entretien</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Organe</th>
+<th>Rôle</th>
+<th>Contrôle ou entretien</th>
+<th>Signal d'alerte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cuve et calorifuge</td>
+<td>Stocker l'eau et limiter les pertes</td>
+<td>Aspect extérieur, fuite sous la cuve, traces de rouille</td>
+<td>Rouille, gonflement, eau sous le ballon : cuve percée, ballon à remplacer</td>
+</tr>
+<tr>
+<td>Résistance</td>
+<td>Chauffer l'eau</td>
+<td>Continuité et résistance (ohms), aspect après démontage</td>
+<td>Disjoncteur qui saute, eau tiède, résistance entartrée</td>
+</tr>
+<tr>
+<td>Thermostat et sécurité</td>
+<td>Réguler la température, couper en survolte</td>
+<td>Réglage 55 à 60 °C, test de coupure</td>
+<td>Eau bouillante, pas de chauffe, déclenchement du disjoncteur</td>
+</tr>
+<tr>
+<td>Anode magnésium</td>
+<td>Protéger la cuve de la corrosion</td>
+<td>Contrôler tous les 2 à 3 ans, remplacer dès qu'elle est consommée (3 à 5 ans selon l'eau)</td>
+<td>Anode réduite à un fil, dépôts blanchâtres</td>
+</tr>
+<tr>
+<td>Groupe de sécurité</td>
+<td>Limiter la pression à 7 bar, vidanger</td>
+<td>Manœuvre du robinet de vidange, absence de dépôt, écoulement libre</td>
+<td>Aucune goutte à la chauffe (vase ou clapet bloqué), fuite continue</td>
+</tr>
+<tr>
+<td>Vase d'expansion sanitaire</td>
+<td>Absorber la dilatation</td>
+<td>Pression de gonflage à vide (selon notice, souvent 3 à 4 bar), membrane intacte</td>
+<td>Goutte permanente au groupe, vase rempli d'eau</td>
+</tr>
+<tr>
+<td>Mitigeur thermostatique</td>
+<td>Limiter la température de sortie, sécuriser l'usage</td>
+<td>Réglage antibrûlure (38 °C maxi conseillé), nettoyage du filtre</td>
+<td>Eau qui alterne chaud/froid, température instable</td>
+</tr>
+<tr>
+<td>Flexibles et raccords</td>
+<td>Relier l'appareil au réseau</td>
+<td>Contrôle visuel, remplacement si gonflement ou trace d'oxydation</td>
+<td>Suintement, gonflement, rouille au raccord</td>
+</tr>
+<tr>
+<td>Capot et joint</td>
+<td>Protéger l'électrique</td>
+<td>Joint en place, capot verrouillé, pas de trace d'eau</td>
+<td>De l'eau dans le compartiment électrique : fuite interne à traiter</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pannes typiques du chauffe-eau électrique :</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+<th>Test simple</th>
+<th>Réparation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pas d'eau chaude du tout</td>
+<td>Disjoncteur ou fusible, thermostat en sécurité, résistance coupée</td>
+<td>Vérifier tensions au bornier (hors tension puis sous tension par personne habilitée), continuité de la résistance</td>
+<td>Réarmer, remplacer thermostat ou résistance</td>
+</tr>
+<tr>
+<td>Eau tiède mais jamais chaude</td>
+<td>Thermostat réglé bas, résistance partiellement coupée, entartrage</td>
+<td>Lire le réglage, mesurer la consommation et la résistance</td>
+<td>Régler à 55–60 °C, détartrer, remplacer la résistance</td>
+</tr>
+<tr>
+<td>Eau bouillante ou vapeur</td>
+<td>Thermostat bloqué, sonde défaillante</td>
+<td>Couper l'électricité, contrôler le thermostat</td>
+<td>Remplacer le thermostat ; vérifier le groupe de sécurité</td>
+</tr>
+<tr>
+<td>Disjoncteur différentiel qui saute</td>
+<td>Résistance fuyarde, humidité dans le compartiment</td>
+<td>Isoler la résistance, mesurer l'isolement</td>
+<td>Sécher, remplacer la résistance ou le joint</td>
+</tr>
+<tr>
+<td>Goutte permanente au groupe</td>
+<td>Vase d'expansion dégonflé ou percé, clapet du groupe encrassé</td>
+<td>Chauffage coupé : la fuite s'arrête-t-elle ?</td>
+<td>Vérifier le vase, remplacer le groupe si nécessaire</td>
+</tr>
+<tr>
+<td>Eau froide qui arrive au mitigeur</td>
+<td>Clapet anti-retour HS, cartouche thermostatique défaillante</td>
+<td>Fermer l'arrivée d'eau chaude, observer</td>
+<td>Remplacer le clapet ou la cartouche</td>
+</tr>
+<tr>
+<td>Fuite sous le ballon</td>
+<td>Cuve corrodée, joint de trappe, raccord</td>
+<td>Localiser à sec, contrôler la nature du liquide</td>
+<td>Joint ou raccord ; si cuve : remplacer le ballon</td>
+</tr>
+<tr>
+<td>Bruit de bouilloire</td>
+<td>Entartrage ou dépôt au fond</td>
+<td>Démonter la trappe, inspecter</td>
+<td>Détartrer, remplacer l'anode si nécessaire</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Entretien courant (annuel ou tous les 2 ans selon l'eau) :</strong> contrôler le groupe de sécurité et le vase, tester le déclenchement du thermostat, vérifier l'absence de fuite et l'état du flexible, nettoyer le filtre du mitigeur, contrôler l'anode, détartrer la résistance et la cuve si la dureté de l'eau est élevée. Consigner les interventions dans le carnet d'entretien.</p>
+<h2 id="42-eau-chaude-gaz-chaudiere-pac-ce-qui-est-reserve-aux-qualifies">4.2 Eau chaude gaz, chaudière, PAC : ce qui est réservé aux qualifiés</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Production</th>
+<th>Principe</th>
+<th>Ce que le plombier peut faire</th>
+<th>Ce qui est réservé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chauffe-eau instantané gaz</td>
+<td>Brûleur qui chauffe l'eau à la demande, évacuation des produits de combustion</td>
+<td>Raccorder l'eau froide et l'eau chaude en aval, poser un disconnecteur si besoin</td>
+<td>Raccorder le gaz, régler le brûleur, entretenir, démonter la veilleuse ou l'échangeur</td>
+</tr>
+<tr>
+<td>Chauffe-eau à accumulation gaz</td>
+<td>Ballon avec brûleur et évacuation</td>
+<td>Raccordements hydrauliques et remplacement du ballon à l'identique</td>
+<td>Toute intervention sur le gaz, la combustion et l'évacuation</td>
+</tr>
+<tr>
+<td>Chaudière mixte (gaz, fioul, bois)</td>
+<td>Produit le chauffage et l'ECS par échangeur ou ballon intégré</td>
+<td>Raccordements hydrauliques, purge, équilibrage, remplacement d'accessoires hydrauliques</td>
+<td>Intervention gaz, réglage de combustion, ramonage, entretien obligatoire</td>
+</tr>
+<tr>
+<td>Ballon thermodynamique</td>
+<td>Pompe à chaleur air/eau sur ballon, COP de l'ordre de 2,5 à 3,5</td>
+<td>Raccordements hydrauliques et aérauliques simples prévus par la notice</td>
+<td>Mise en service frigorifique, charge de fluide, intervention sur le circuit fermé</td>
+</tr>
+<tr>
+<td>Chauffe-eau solaire</td>
+<td>Capteurs, fluide caloporteur, ballon, appoint</td>
+<td>Pose des supports, raccordements hydrauliques, calorifugeage</td>
+<td>Mise en service du circuit glycol, réglage de la régulation, interventions sous pression</td>
+</tr>
+<tr>
+<td>PAC double service</td>
+<td>PAC air/eau produisant chauffage et ECS</td>
+<td>Raccordements hydrauliques, purge, entretien courant des filtres</td>
+<td>Intervention sur le circuit frigorifique (attestation fluides frigorigènes) et sur la partie gaz</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Règles à ne pas franchir :</strong> aucune intervention sur une installation gaz sans certification de compétence gaz en vigueur (appellation PG, Installation ou Maintenance) et, pour une intervention en entreprise, sans responsabilité d'entreprise gaz couverte. Un chauffe-eau gaz mal raccordé ou une ventilation obstruée peuvent tuer par monoxyde de carbone : en cas de doute (odeur, maux de tête, suie, tirage faible), couper l'appareil, aérer, évacuer et appeler un professionnel qualifié gaz ou les urgences.</p>
+<h2 id="43-dimensionner-et-regler-leau-chaude-capacite-temperatures-legionelle">4.3 Dimensionner et régler l'eau chaude : capacité, températures, légionelle</h2>
+<p><strong>Capacité indicative d'un ballon électrique :</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Foyer</th>
+<th>Consommation</th>
+<th>Ballon conseillé</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 personne</td>
+<td>40 à 60 L/jour</td>
+<td>75 à 100 L</td>
+<td>Douche quotidienne, cuisine</td>
+</tr>
+<tr>
+<td>2 personnes</td>
+<td>80 à 120 L/jour</td>
+<td>100 à 150 L</td>
+<td>2 douches, vaisselle</td>
+</tr>
+<tr>
+<td>3 personnes</td>
+<td>120 à 180 L/jour</td>
+<td>150 à 200 L</td>
+<td>Douches + bain occasionnel</td>
+</tr>
+<tr>
+<td>4 personnes</td>
+<td>160 à 240 L/jour</td>
+<td>200 à 250 L</td>
+<td>Prévoir un mitigeur thermostatique</td>
+</tr>
+<tr>
+<td>5 personnes et plus</td>
+<td>200 à 300 L/jour</td>
+<td>250 à 300 L ou 2 ballons</td>
+<td>Vérifier la puissance disponible et l'abonnement électrique</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Calcul du volume d'eau chaude réellement soutiré.</strong> Un bain de 150 L à 38 °C, avec une eau froide à 12 °C et un ballon à 60 °C, consomme : V_chaude = V_bain × (T_mélange − T_froide) / (T_chaude − T_froide) = 150 × (38 − 12) / (60 − 12) = 150 × 26 / 48 = 81 L d'eau à 60 °C. Une douche de 5 minutes à 12 L/min (60 L à 38 °C) consomme environ 32,5 L à 60 °C.</p>
+<p><strong>Temps de chauffe.</strong> Énergie = m × c × ΔT, avec c = 4,185 kJ/(kg·K) pour l'eau. Pour chauffer 150 L de 15 à 55 °C : E = 150 × 4,185 × 40 ≈ 25 110 kJ ≈ 6,98 kWh. Avec une résistance de 2 400 W et 5 % de pertes : t = 6,98 × 1,05 / 2,4 ≈ 3,05 h. Retenir qu'un ballon de 200 L à 3 000 W demande environ 3 h 30 à 4 h pour une montée complète : c'est pourquoi on ne vidange pas un ballon le matin pour un besoin de midi sans anticiper.</p>
+<p><strong>Températures repères et légionelle :</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Température indicative</th>
+<th>Règle pratique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eau froide</td>
+<td>Moins de 20 °C</td>
+<td>Limiter les tronçons tièdes et la stagnation</td>
+</tr>
+<tr>
+<td>Stockage ballon</td>
+<td>55 à 60 °C minimum</td>
+<td>60 °C conseillé pour une installation neuve ; se référer aux guides et à la réglementation en vigueur</td>
+</tr>
+<tr>
+<td>Départ bouclage</td>
+<td>55 à 60 °C</td>
+<td>Calorifuger toute la boucle</td>
+</tr>
+<tr>
+<td>Retour bouclage</td>
+<td>Au moins 50 °C</td>
+<td>Si moins de 50 °C : vérifier le débit, l'équilibrage et le calorifugeage</td>
+</tr>
+<tr>
+<td>Sortie mitigeur</td>
+<td>38 °C maximum conseillé</td>
+<td>Antibrûlure, notamment avec enfants et personnes âgées</td>
+</tr>
+<tr>
+<td>Zone à risque de prolifération</td>
+<td>25 à 45 °C</td>
+<td>Éviter les ballons réglés à 45 °C et les bras morts</td>
+</tr>
+</tbody>
+</table></div>
+<p>La légionelle se développe dans l'eau tiède stagnante (25 à 45 °C, optimum vers 35 à 37 °C) et se détruit par une température élevée maintenue. La prévention repose sur quatre piliers : stocker à 60 °C ou plus, maintenir la boucle au-dessus de 50 °C, supprimer les volumes d'eau stagnante et les bras morts, organiser un entretien et une purge réguliers (et une montée ponctuelle en température selon la procédure du fabricant). Dans les logements, on évite de régler le thermostat à 45 °C « pour économiser » et on ne condamne jamais un ballon ou un tronçon inutilisé sans le vidanger et le supprimer.</p>
+<p><strong>Bouclage.</strong> Justifié quand un point de puisage est éloigné de la production (ordre de grandeur : au-delà de 8 à 10 m). Une boucle mal calorifugée ou fonctionnant 24 h sur 24 dissipe beaucoup de chaleur : calorifuger l'aller et le retour, régler une horloge ou une pompe à débit réduit, vérifier l'équilibrage des retours, et respecter la température de retour. Sans bouclage, limiter la longueur des tubes et les diamètres pour réduire l'attente.</p>
+<h2 id="44-installer-mettre-en-service-et-entretenir-un-chauffe-eau">4.4 Installer, mettre en service et entretenir un chauffe-eau</h2>
+<p><strong>Checklist d'installation (ballon électrique) :</strong></p>
+<ul>
+<li>Support mural ou sol adapté au poids en charge : un ballon de 200 L plein pèse plus de 250 kg ; prévoir un support dimensionné ou une fixation au sol.</li>
+<li>Emplacement hors gel, à proximité des points d'eau, avec espace de démontage de la résistance et accès au capot électrique.</li>
+<li>Groupe de sécurité neuf sur l'entrée eau froide (respecter le sens de circulation et la position), vase d'expansion sanitaire si prévu par la notice.</li>
+<li>Tuyau de vidange du groupe dirigé vers un siphon ou une évacuation visible, jamais bouché.</li>
+<li>Raccords diélectriques ou flexibles adaptés, sans contrainte mécanique sur le ballon.</li>
+<li>Alimentation électrique dédiée, section et protection selon la puissance et la NF C 15-100 ; mise à la terre vérifiée ; raccordement fixe ou prise adaptée, pas de rallonge.</li>
+<li>Mitigeur thermostatique et clapets anti-retour si prévus, étiquetage EF/EC.</li>
+</ul>
+<p><strong>Mise en service :</strong> ouvrir l'eau froide, remplir le ballon par un robinet d'eau chaude ouvert pour chasser l'air (jamais mettre sous tension à vide), vérifier l'absence de fuite, puis rétablir l'électricité. Régler le thermostat à 55–60 °C, mesurer l'intensité absorbée et la comparer à la plaque, laisser monter en température, contrôler la température au robinet et l'écoulement du groupe de sécurité en fin de chauffe. Expliquer à l'occupant le rôle du groupe de sécurité et la nécessité de laisser goutter.</p>
+<p><strong>Sécurité et mise en sécurité :</strong> en cas de fuite importante, de disjonction répétée ou d'eau dans le compartiment électrique, couper l'eau et l'électricité, consigner, vidanger et ne remettre en service qu'après réparation et essais. Un ballon dont la cuve est percée ne se répare pas : il se remplace, avec un support et des raccords neufs.</p>
+<h2 id="45-tp-4-installer-et-mettre-en-service-un-chauffe-eau-electrique">4.5 TP 4 — Installer et mettre en service un chauffe-eau électrique</h2>
+<p><strong>Objectif</strong> : raccorder et mettre en service un chauffe-eau électrique à accumulation sur banc pédagogique, avec groupe de sécurité, vase d'expansion et mitigeur thermostatique ; contrôler la chauffe et la sécurité.</p>
+<p><strong>Matériel</strong> : ballon électrique 50 à 100 L de démonstration (ou maquette coupée équivalente), groupe de sécurité neuf, vase d'expansion sanitaire, flexible ou tubes cuivre/PER, mitigeur thermostatique, manomètre, pince ampèremétrique, thermomètre de contact, pompe d'épreuve, outillage à main, seau, chiffons, EPI.</p>
+<p><strong>Sécurité</strong> : banc hors service, alimentation par prise protégée ou armoire pédagogique avec disjoncteur différentiel 30 mA ; consigner avant tout raccordement électrique ; ne jamais mettre sous tension un ballon vide ; eau pouvant atteindre 60 °C, gants pour les prises de température ; dépressuriser avant démontage.</p>
+<p><strong>Étapes</strong></p>
+<ol>
+<li>Identifier les entrées et sorties du ballon (eau froide en bas, eau chaude en haut), lire la plaque (puissance, volume, pression admissible) et vérifier l'état du support.</li>
+<li>Monter le groupe de sécurité sur l'entrée eau froide dans le bon sens, raccorder le vase d'expansion sanitaire, diriger le tuyau de vidange vers le seau ou le siphon du banc.</li>
+<li>Raccorder l'eau froide et l'eau chaude, installer le mitigeur thermostatique avec clapets anti-retour, vérifier l'étanchéité des raccords à la main puis à la clé.</li>
+<li>Ouvrir l'eau froide, ouvrir un robinet d'eau chaude pour purger l'air jusqu'à écoulement continu, vérifier qu'aucun raccord ne fuit.</li>
+<li>Remplir le ballon complètement (robinet d'eau chaude ouvert, le temps que le débit se stabilise), puis fermer.</li>
+<li>Faire vérifier le raccordement électrique par l'encadrant, rétablir l'alimentation, mesurer la tension, l'intensité et la puissance absorbée ; comparer à la plaque.</li>
+<li>Régler le thermostat à 55–60 °C, noter l'heure de mise en chauffe et la température initiale de l'eau.</li>
+<li>Après montée en température, relever la température d'eau chaude au mitigeur, régler la butée antibrûlure à 38 °C, contrôler l'écoulement du groupe de sécurité et l'absence de fuite.</li>
+<li>Simuler une panne (thermostat réglé bas ou résistance déconnectée selon l'encadrant), diagnostiquer et corriger.</li>
+<li>Couper l'alimentation et l'eau, dépressuriser, vidanger le ballon dans le seau, ranger le banc.</li>
+</ol>
+<p><strong>Résultats attendus et critères de réussite</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Contrôle</th>
+<th>Critère</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remplissage</td>
+<td>Ballon purgé, aucun coup de bélier, aucune fuite</td>
+</tr>
+<tr>
+<td>Électricité</td>
+<td>Intensité mesurée conforme à la plaque à ± 10 %, terre vérifiée, aucun échauffement anormal</td>
+</tr>
+<tr>
+<td>Température</td>
+<td>Eau chaude entre 55 et 60 °C au ballon, sortie mitigeur limitée à 38 °C</td>
+</tr>
+<tr>
+<td>Sécurité</td>
+<td>Groupe de sécurité fonctionnel avec écoulement visible, vase en place, vidange non obstruée</td>
+</tr>
+<tr>
+<td>Diagnostic</td>
+<td>Panne simulée identifiée et corrigée, explication orale claire</td>
+</tr>
+<tr>
+<td>Remise en état</td>
+<td>Banc dépressurisé, vidangé, propre, essuyé</td>
+</tr>
+</tbody>
+</table></div>
+<p>Réussite : mise en service sans fuite ni erreur de raccordement, mesures conformes, sécurité du groupe et du mitigeur vérifiée, carnet de mise en service rempli. Corrigé détaillé : annexe E.</p>
+<h2 id="46-a-retenir">4.6 À retenir</h2>
+<ul>
+<li>Chauffe-eau électrique : remplir et purger avant toute mise sous tension ; thermostat à 55–60 °C ; ne jamais boucher le groupe de sécurité ni sa vidange.</li>
+<li>Pannes : pas de chauffe → disjoncteur, thermostat, résistance ; eau tiède → réglage, entartrage ; disjonction → résistance fuyarde ou humidité ; fuite sous ballon → raccord, joint ou cuve percée.</li>
+<li>Entretien : contrôle annuel du groupe et du vase, test du thermostat, détartrage selon l'eau, contrôle de l'anode tous les 2 à 3 ans.</li>
+<li>Légionelle : risque entre 25 et 45 °C ; stocker à 60 °C, boucle à 50 °C minimum au retour, supprimer la stagnation et les bras morts.</li>
+<li>Dimensionnement : 75 à 100 L pour 1 personne, 100 à 150 L pour 2, 150 à 200 L pour 3, 200 à 250 L pour 4 ; temps de chauffe d'un 200 L : environ 3 h 30 à 4 h.</li>
+<li>Eau chaude gaz, chaudière, partie frigorifique des PAC et ballons thermodynamiques : interventions réservées aux professionnels qualifiés (gaz, fluides frigorigènes) ; en cas de doute, couper, aérer, évacuer, appeler.</li>
+<li>Avant d'ouvrir : couper l'électricité et l'eau, dépressuriser, vidanger, attention aux brûlures.</li>
+</ul>
+<nav class="pager no-print" aria-label="Navigation entre chapitres"><a class="prev" href="module-03.html"><small>Chapitre précédent</small>← Module 3 — Alimentation en eau froide</a><a class="next" href="module-05.html"><small>Chapitre suivant</small>Module 5 — Évacuations et ventilation →</a></nav>
+  </main>
+  <p class="print-hint"><strong>Plomberie & sanitaire en pratique &mdash; édition décembre 2026.</strong> Support pédagogique : la réglementation et les normes évoluent ; faites valider vos travaux par un professionnel qualifié.</p>
+</div>
+<a class="back-top no-print" id="toTop" href="#top" aria-label="Retour en haut de page">↑</a>
+<script>
+(function () {
+  var doc = document.documentElement;
+  var bar = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  function onScroll() {
+    var max = doc.scrollHeight - doc.clientHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+    if (bar) bar.style.transform = 'scaleX(' + p + ')';
+    if (toTop) toTop.classList.toggle('show', doc.scrollTop > 650);
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+
+  var box = document.querySelector('.toc-box');
+  if (box && window.matchMedia('(max-width: 900px)').matches) box.open = false;
+
+  var btn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('tocDrawer');
+  var overlay = document.getElementById('drawerOverlay');
+  var closeBtn = document.getElementById('closeDrawer');
+  var target = document.getElementById('drawerToc');
+  var src = document.querySelector('.toc-box .toc-list');
+  if (src && target && !target.children.length) target.appendChild(src.cloneNode(true));
+
+  function openDrawer() {
+    if (!drawer) return;
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (overlay) overlay.classList.add('show');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('drawer-open');
+  }
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (overlay) overlay.classList.remove('show');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('drawer-open');
+  }
+  if (btn) btn.addEventListener('click', openDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  if (overlay) overlay.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeDrawer();
+  });
+  if (target) target.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a')) closeDrawer();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900) closeDrawer();
+  });
+})();
+</script>
+</body>
+</html>

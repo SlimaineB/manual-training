@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="description" content="Annexe E — Corrigés des TP et de l&#x27;examen — Électricité en pratique, édition décembre 2026.">
+<title>Annexe E — Corrigés des TP et de l&#x27;examen — Électricité en pratique</title>
+<style>
+:root{
+  --navy:#0b1f3a; --navy-2:#14375f; --teal:#0e7c86; --teal-d:#0a5b62;
+  --teal-l:#eef8f8; --amber:#9a5b06; --amber-l:#fff7e8; --red:#a4261b;
+  --ink:#172033; --muted:#596579; --line:#d9e0ea; --bg:#edf1f6; --code:#f4f7fb;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:10.8pt;line-height:1.55}
+.page{max-width:1060px;margin:0 auto;background:#fff;padding:44px 58px 70px;
+  box-shadow:0 12px 44px rgba(10,25,50,.14)}
+a{color:var(--teal-d);text-decoration:none}
+a:hover{text-decoration:underline}
+p{margin:.55em 0}
+strong{color:#0c1b30}
+code{font-family:"JetBrains Mono","DejaVu Sans Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.86em;background:#eef2f8;color:#8a1c2c;padding:1px 4px;border-radius:3px;
+  overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-left:4px solid var(--navy-2);
+  border-radius:6px;padding:11px 14px;margin:12px 0;overflow:auto;line-height:1.42}
+pre code{background:none;color:#111d33;padding:0;font-size:8.7pt;white-space:pre;
+  overflow-wrap:normal;word-break:normal}
+kbd{font-family:inherit;font-size:.82em;border:1px solid #b8c2d2;border-bottom-width:2px;
+  border-radius:4px;padding:1px 5px;background:#f7f9fc}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+
+/* Couverture */
+.cover{position:relative;overflow:hidden;border-radius:14px;color:#fff;
+  background:linear-gradient(140deg,#07162b 0%,#0b2547 48%,#0b5a66 100%);
+  padding:58px 54px 42px;min-height:78vh;display:flex;flex-direction:column;justify-content:space-between}
+.cover:before{content:"";position:absolute;right:-120px;top:-140px;width:460px;height:460px;
+  border-radius:50%;background:radial-gradient(circle,rgba(38,198,208,.42),rgba(38,198,208,0) 68%)}
+.cover:after{content:"";position:absolute;left:-80px;bottom:-160px;width:380px;height:380px;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,184,77,.20),rgba(255,184,77,0) 70%)}
+.cover>*{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:8.6pt;letter-spacing:.18em;text-transform:uppercase;
+  color:#9fe6ec;border:1px solid rgba(159,230,236,.45);border-radius:999px;padding:5px 12px}
+.cover-title{font-size:40pt;line-height:1.02;margin:26px 0 0;font-weight:800;letter-spacing:-.02em;
+  break-before:auto !important;background:none;border:none;padding:0;color:#fff;text-transform:none}
+.cover-title span{color:#7fe0e8}
+.cover-sub{font-size:14pt;line-height:1.35;color:#d7e6f3;max-width:680px;margin:16px 0 0;font-weight:400}
+.cover-chips{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0}
+.chip{font-size:8.8pt;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:5px 11px;color:#eaf4fb}
+.cover-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  border-top:1px solid rgba(255,255,255,.22);padding-top:18px;font-size:9pt;color:#d9e7f2}
+.cover-bottom strong{display:block;color:#8fe4ec;text-transform:uppercase;letter-spacing:.08em;
+  font-size:7.6pt;margin-bottom:3px}
+
+/* Titres */
+h1{font-size:23pt;line-height:1.16;color:#fff;margin:0 0 20px;padding:20px 24px;
+  border-radius:10px;background:linear-gradient(115deg,var(--navy) 0%,var(--navy-2) 62%,#0d6a76 100%);
+  letter-spacing:-.01em}
+h1 .mod{display:block;font-size:8.4pt;letter-spacing:.16em;text-transform:uppercase;
+  color:#93e2e9;font-weight:600;margin-bottom:6px}
+h2{font-size:15pt;color:var(--navy);margin:26px 0 10px;padding-bottom:5px;
+  border-bottom:2px solid #dbe5ef}
+h3{font-size:11.8pt;color:var(--teal-d);margin:18px 0 6px}
+h4{font-size:10.4pt;color:var(--navy-2);margin:14px 0 4px}
+
+/* Sommaire */
+.toc-page{padding-bottom:12px}
+.toc-title{font-size:25pt;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin:0 0 6px}
+.toc-intro{color:var(--muted);font-size:9.6pt;margin:0 0 18px}
+.toc-list{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc-list>li{padding:9px 0 8px;border-bottom:1px solid #e7edf4}
+.toc-list>li>a{font-weight:700;font-size:11.4pt;color:var(--navy)}
+.toc-sub{list-style:none;margin:5px 0 0;padding:0 0 0 2px;columns:2;column-gap:30px}
+.toc-sub li{font-size:9.3pt;padding:1.5px 0;break-inside:avoid}
+.toc-sub a{color:#36506c}
+.toc-num{display:inline-block;min-width:1.6em;color:var(--teal);font-weight:700}
+
+/* Encadrés (blockquotes) */
+blockquote{margin:14px 0;padding:9px 14px 10px;background:var(--teal-l);
+  border-left:4px solid var(--teal);border-radius:0 6px 6px 0;font-size:9.9pt}
+blockquote p{margin:.35em 0}
+blockquote ul,blockquote ol{margin:.35em 0 .35em 0;padding-left:1.25em}
+blockquote strong:first-child{display:inline-block;color:var(--teal-d);text-transform:uppercase;
+  font-size:8.2pt;letter-spacing:.09em;margin-bottom:2px}
+blockquote em{color:#2c4159}
+
+/* Tableaux */
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:9pt;line-height:1.42}
+thead th{background:var(--navy);color:#fff;text-align:left;padding:7px 8px;font-weight:600;
+  font-size:8.5pt;letter-spacing:.02em}
+td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+tbody tr:nth-child(even){background:#f6f9fc}
+td code{font-size:8.1pt}
+
+/* Listes */
+li{margin:.22em 0}
+ol,ul{padding-left:1.35em}
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding-left:0}
+
+/* Divers */
+.small{font-size:9pt;color:var(--muted)}
+.tag{display:inline-block;font-size:7.8pt;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--teal-d);background:#e3f3f4;border-radius:4px;padding:1px 6px}
+.tp{border:1px solid #cfe0e4;background:#f7fbfb;border-radius:8px;padding:2px 16px 8px;margin:16px 0}
+.print-hint{font-size:8.6pt;color:var(--muted);border-top:1px solid var(--line);
+  margin-top:26px;padding-top:10px}
+.footer-note{font-size:8.4pt;color:var(--muted)}
+
+/* Impression */
+@page{size:A4;margin:14mm 13mm 15mm 13mm}
+@media print{
+  body{background:#fff;font-size:9.9pt}
+  .page{max-width:none;margin:0;padding:0;box-shadow:none}
+  .no-print{display:none!important}
+  .cover{min-height:262mm;border-radius:0;padding:46px 40px 34px;break-after:page;page-break-after:always}
+  .cover-title{font-size:38pt}
+  h1{break-before:page;page-break-before:always;font-size:21pt;padding:15px 18px;margin-bottom:14px}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  h2{font-size:13.5pt;margin-top:20px}
+  h3{font-size:11pt}
+  table,figure,blockquote{break-inside:avoid;page-break-inside:avoid}
+  pre{break-inside:auto;page-break-inside:auto;font-size:8pt}
+  pre code{font-size:8pt}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  thead{display:table-header-group}
+  table{font-size:8.5pt}
+  .toc-sub{columns:2}
+  a{color:inherit;text-decoration:none}
+  .tp{break-inside:auto}
+}
+@media screen and (max-width:760px){
+  .page{padding:22px 18px 40px}
+  .cover{padding:34px 24px;min-height:auto}
+  .cover-title{font-size:29pt}
+  .cover-bottom{grid-template-columns:1fr}
+  .toc-sub{columns:1}
+  h1{font-size:19pt;padding:15px 16px}
+}
+
+/* En-tête collant, tiroir de sommaire, confort mobile */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:72px}
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;
+  padding:8px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);font-size:9.4pt}
+.topbar-brand{font-weight:800;color:var(--navy);letter-spacing:-.01em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.topbar-brand small{font-weight:500;color:var(--muted);margin-left:6px}
+.topbar-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.topbar button,.topbar a.btn{font:inherit;font-size:9pt;border:1px solid var(--line);
+  background:#fff;color:var(--navy);border-radius:7px;padding:6px 10px;cursor:pointer;
+  text-decoration:none;white-space:nowrap}
+.topbar button:hover,.topbar a.btn:hover{background:var(--teal-l);border-color:var(--teal)}
+.menu-btn{display:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:70;
+  background:linear-gradient(90deg,var(--teal),#26c6d0);transform:scaleX(0);transform-origin:0 50%}
+.toc-box{border:1px solid var(--line);border-radius:10px;padding:8px 16px 12px;background:#fbfdff}
+.toc-box>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;
+  font-size:11pt;list-style-position:inside}
+.toc-box[open]>summary{border-bottom:1px solid #e7edf4;margin-bottom:8px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 16px;border-radius:4px}
+.table-wrap>table{margin:0}
+.back-top{position:fixed;right:14px;bottom:16px;z-index:55;display:grid;place-items:center;
+  width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:17px;text-decoration:none;box-shadow:0 6px 18px rgba(10,25,50,.28);
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+
+.drawer-overlay{position:fixed;inset:0;background:rgba(7,22,43,.45);z-index:80;
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer-overlay.show{opacity:1;pointer-events:auto}
+.toc-drawer{position:fixed;top:0;left:0;bottom:0;width:min(88vw,380px);z-index:90;
+  background:#fff;box-shadow:0 0 40px rgba(7,22,43,.3);transform:translateX(-102%);
+  transition:transform .22s ease;display:flex;flex-direction:column}
+.toc-drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;border-bottom:1px solid var(--line);background:var(--navy);color:#fff}
+.drawer-head strong{font-size:11pt}
+.drawer-head button{font:inherit;font-size:16px;line-height:1;background:rgba(255,255,255,.12);
+  color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 10px;cursor:pointer}
+.drawer-body{overflow-y:auto;padding:8px 16px 28px;overscroll-behavior:contain}
+.drawer-body .toc-list>li{padding:6px 0}
+.drawer-body .toc-list>li>a{font-size:10pt;display:block;padding:4px 0}
+.drawer-body .toc-sub{display:block;columns:1;margin-top:2px}
+.drawer-body .toc-sub li{font-size:9pt;padding:3px 0}
+.drawer-body a{color:var(--navy)}
+.drawer-body .toc-sub a{color:#36506c}
+body.drawer-open{overflow:hidden}
+
+@media screen and (max-width:900px){
+  body{font-size:16px;line-height:1.62}
+  .page{padding:18px 16px 56px;box-shadow:none}
+  .topbar{padding:8px 12px}
+  .menu-btn{display:inline-flex;align-items:center;gap:6px}
+  .toc-page{padding-bottom:4px}
+  .toc-sub{display:none}
+  h1{font-size:24px;line-height:1.2;padding:16px 16px;margin-bottom:16px;border-radius:8px}
+  h2{font-size:20px;line-height:1.25;margin:30px 0 10px}
+  h3{font-size:17px;line-height:1.3;margin:22px 0 8px}
+  h4{font-size:16px}
+  p{margin:.75em 0}
+  ul,ol{padding-left:1.25em}
+  li{margin:.35em 0}
+  blockquote{padding:12px 14px;margin:16px 0;font-size:15.5px}
+  blockquote strong:first-child{font-size:11px}
+  code{font-size:.88em;padding:2px 4px}
+  pre{padding:12px;border-radius:6px}
+  pre code{font-size:12.5px;line-height:1.5}
+  .table-wrap{margin:14px -4px 18px;padding-bottom:4px}
+  .table-wrap>table{min-width:560px;font-size:13px;line-height:1.45}
+  thead th{padding:8px 9px;font-size:12px}
+  td{padding:8px 9px}
+  td code{font-size:12px}
+  .cover{min-height:auto;padding:36px 22px 28px;border-radius:10px}
+  .cover-title{font-size:34px}
+  .cover-sub{font-size:15px}
+  .cover-chips{gap:6px;margin:22px 0}
+  .chip{font-size:12px;padding:5px 10px}
+  .cover-bottom{grid-template-columns:1fr;gap:12px;font-size:13px}
+  .toc-title{font-size:26px}
+  .toc-box{padding:6px 14px 8px}
+  .toc-box>summary{font-size:17px;padding:12px 0}
+  .back-top{width:46px;height:46px;right:12px;bottom:14px;font-size:19px}
+  a.btn{display:none}
+}
+@media screen and (max-width:900px) and (min-width:561px){
+  .table-wrap>table{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.toc-drawer,.drawer-overlay,.back-top,.progress{display:none!important}
+  pre code{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+  .table-wrap{overflow:visible}
+  .toc-box{border:none;padding:0;background:none}
+  .toc-box>summary{display:none}
+  .toc-sub{display:block}
+  [id]{scroll-margin-top:0}
+}
+
+/* Version éclatée par chapitre */
+.topbar-brand{text-decoration:none}
+.home-hero{min-height:auto;padding:44px 44px 34px}
+.home-hero .cover-title{font-size:34pt}
+.home-hero .cover-sub{font-size:12.5pt}
+.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.chapter-card{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fbfdff;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.chapter-card:hover{border-color:var(--teal);box-shadow:0 6px 18px rgba(10,25,50,.08);text-decoration:none;transform:translateY(-1px)}
+.card-kicker{font-size:8.2pt;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);font-weight:700}
+.chapter-card strong{font-size:11.5pt;line-height:1.3;color:var(--navy)}
+.card-meta{font-size:8.8pt;color:var(--muted)}
+.breadcrumb{font-size:9pt;color:var(--muted);margin:0 0 14px}
+.breadcrumb a{color:var(--teal-d)}
+.chapter-toc{margin:0 0 20px}
+.chapter-toc-list{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.chapter-toc-list li{font-size:9.2pt;padding:2px 0;break-inside:avoid}
+.chapter-toc-list a{color:#36506c}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:34px 0 0;border-top:1px solid var(--line);padding-top:16px}
+.pager a{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#fbfdff;max-width:48%;font-weight:700;color:var(--navy);font-size:10pt}
+.pager a:hover{border-color:var(--teal);text-decoration:none;background:var(--teal-l)}
+.pager small{font-weight:500;color:var(--muted);font-size:8pt;text-transform:uppercase;letter-spacing:.08em}
+.pager .next{text-align:right;margin-left:auto}
+@media screen and (max-width:760px){
+  .chapter-grid{grid-template-columns:1fr}
+  .chapter-toc-list{columns:1}
+  .pager{flex-direction:column}
+  .pager a{max-width:none}
+  .pager .next{text-align:left}
+}
+@media screen and (max-width:900px){
+  .home-hero{padding:32px 22px 26px}
+  .home-hero .cover-title{font-size:30pt}
+  .home-hero .cover-sub{font-size:15px}
+  .chapter-card strong{font-size:16px}
+  .card-kicker{font-size:11px}
+  .card-meta{font-size:12.5px}
+  .breadcrumb{font-size:13px}
+  .chapter-toc-list li{font-size:14.5px}
+  .pager a{font-size:15px}
+  .pager small{font-size:11px}
+}
+@media print{
+  .home-hero,.chapter-grid,.pager,.breadcrumb,.chapter-toc{display:none!important}
+  body.multi h1{break-before:auto;page-break-before:auto}
+}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 26px}
+.course-card{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;background:#fbfdff}
+.course-card h3{margin:0;font-size:15pt;color:var(--navy);line-height:1.25}
+.course-card p{margin:0;color:#33445c;font-size:9.8pt}
+.course-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+.course-tag{font-size:8.2pt;background:var(--teal-l);color:var(--teal-d);border:1px solid #cfe0e4;border-radius:999px;padding:3px 9px;font-weight:600}
+.course-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.course-actions a{font-size:9.4pt;border:1px solid var(--line);border-radius:8px;padding:7px 11px;background:#fff;color:var(--navy);font-weight:700}
+.course-actions a:hover{border-color:var(--teal);background:var(--teal-l);text-decoration:none}
+.course-actions a.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.course-actions a.primary:hover{background:var(--navy-2)}
+.course-note{font-size:9pt;color:var(--muted);margin-top:4px}
+@media screen and (max-width:760px){.course-grid{grid-template-columns:1fr}}
+@media screen and (max-width:900px){.course-card h3{font-size:20px}.course-card p{font-size:15.5px}.course-tag{font-size:12px}.course-actions a{font-size:14px;padding:9px 13px}.course-note{font-size:14px}}
+</style>
+</head>
+<body id="top" class="multi">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="topbar no-print" aria-label="Navigation du support">
+  <a class="topbar-brand" href="../../index.html">Électricité en pratique <small>édition 2026</small></a>
+  <div class="topbar-actions">
+    <button type="button" class="menu-btn" id="menuBtn" aria-controls="tocDrawer" aria-expanded="false">☰ Sommaire</button>
+    <a class="btn" href="../../index.html">Tous les cours</a>
+    <a class="btn" href="../condense.html">Version condensée</a>
+    <a class="btn" href="../cours-complet.html">Version complète</a>
+    <a class="btn" href="#" onclick="window.print();return false;">Imprimer</a>
+  </div>
+</nav>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="toc-drawer no-print" id="tocDrawer" aria-label="Sommaire" aria-hidden="true">
+  <div class="drawer-head">
+    <strong>Sommaire du cours</strong>
+    <button type="button" id="closeDrawer" aria-label="Fermer le sommaire">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerToc"><ol class="toc-list">
+<li><a href="avant-propos.html">Avant-propos — mode d&#x27;emploi</a>
+<ul class="toc-sub">
+<li><a href="avant-propos.html#objectif-de-la-formation">Objectif de la formation</a></li>
+<li><a href="avant-propos.html#public-et-prerequis">Public et prérequis</a></li>
+<li><a href="avant-propos.html#ce-que-cette-formation-ne-remplace-pas">Ce que cette formation ne remplace pas</a></li>
+<li><a href="avant-propos.html#parcours-des-8-modules-et-des-6-tp">Parcours des 8 modules et des 6 TP</a></li>
+<li><a href="avant-propos.html#cinq-principes-directeurs">Cinq principes directeurs</a></li>
+<li><a href="avant-propos.html#certification-et-parcours">Certification et parcours</a></li>
+<li><a href="avant-propos.html#mode-demploi">Mode d&#x27;emploi</a></li>
+<li><a href="avant-propos.html#limites-du-champ-dintervention">Limites du champ d&#x27;intervention</a></li>
+</ul>
+</li>
+<li><a href="module-01.html">Module 1 — Sécurité électrique et grandeurs de base</a>
+<ul class="toc-sub">
+<li><a href="module-01.html#10-comprendre-les-concepts">1.0 Comprendre les concepts</a></li>
+<li><a href="module-01.html#11-dangers-du-courant-seuils-et-gestes-qui-sauvent">1.1 Dangers du courant : seuils et gestes qui sauvent</a></li>
+<li><a href="module-01.html#12-domaines-de-tension-epi-et-categories-dappareils">1.2 Domaines de tension, EPI et catégories d&#x27;appareils</a></li>
+<li><a href="module-01.html#13-consignation-en-5-etapes-et-verification-dabsence-de-tension">1.3 Consignation en 5 étapes et vérification d&#x27;absence de tension</a></li>
+<li><a href="module-01.html#14-grandeurs-loi-dohm-puissance-energie-et-mesure">1.4 Grandeurs, loi d&#x27;Ohm, puissance, énergie et mesure</a></li>
+<li><a href="module-01.html#15-tp-1-mesurer-en-securite-tension-courant-et-resistance">1.5 TP 1 — Mesurer en sécurité : tension, courant et résistance</a></li>
+<li><a href="module-01.html#16-a-retenir">1.6 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-02.html">Module 2 — Schémas, symboles et lecture d&#x27;un plan</a>
+<ul class="toc-sub">
+<li><a href="module-02.html#20-comprendre-les-concepts">2.0 Comprendre les concepts</a></li>
+<li><a href="module-02.html#21-les-trois-schemas-a-connaitre">2.1 Les trois schémas à connaître</a></li>
+<li><a href="module-02.html#22-symboles-et-reperes-de-terrain">2.2 Symboles et repères de terrain</a></li>
+<li><a href="module-02.html#23-du-plan-architectural-au-schema-de-cablage">2.3 Du plan architectural au schéma de câblage</a></li>
+<li><a href="module-02.html#24-exercice-guide-lire-un-petit-schema">2.4 Exercice guidé — Lire un petit schéma</a></li>
+<li><a href="module-02.html#25-a-retenir">2.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-03.html">Module 3 — Câbles, calibres et chute de tension</a>
+<ul class="toc-sub">
+<li><a href="module-03.html#30-comprendre-les-concepts">3.0 Comprendre les concepts</a></li>
+<li><a href="module-03.html#31-sections-et-calibres-usuels-reperes-de-terrain">3.1 Sections et calibres usuels (repères de terrain)</a></li>
+<li><a href="module-03.html#32-chute-de-tension-formule-de-terrain-et-exemples">3.2 Chute de tension : formule de terrain et exemples</a></li>
+<li><a href="module-03.html#33-methode-de-dimensionnement-dun-circuit-en-5-etapes">3.3 Méthode de dimensionnement d&#x27;un circuit en 5 étapes</a></li>
+<li><a href="module-03.html#34-tp-2-dimensionner-un-circuit-et-verifier-la-chute-de-tension">3.4 TP 2 — Dimensionner un circuit et vérifier la chute de tension</a></li>
+<li><a href="module-03.html#35-a-retenir">3.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-04.html">Module 4 — Protections et mise à la terre</a>
+<ul class="toc-sub">
+<li><a href="module-04.html#40-comprendre-les-concepts">4.0 Comprendre les concepts</a></li>
+<li><a href="module-04.html#41-surcharges-courts-circuits-fusible-ou-disjoncteur">4.1 Surcharges, courts-circuits : fusible ou disjoncteur</a></li>
+<li><a href="module-04.html#42-le-differentiel-30-ma-protecteur-des-personnes">4.2 Le différentiel 30 mA, protecteur des personnes</a></li>
+<li><a href="module-04.html#43-terre-schemas-de-liaison-et-equipotentialite">4.3 Terre, schémas de liaison et équipotentialité</a></li>
+<li><a href="module-04.html#44-tp-3-verifier-la-terre-et-choisir-ses-protections">4.4 TP 3 — Vérifier la terre et choisir ses protections</a></li>
+<li><a href="module-04.html#45-a-retenir">4.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-05.html">Module 5 — Installation domestique et tableau électrique</a>
+<ul class="toc-sub">
+<li><a href="module-05.html#50-comprendre-les-concepts">5.0 Comprendre les concepts</a></li>
+<li><a href="module-05.html#51-architecture-dun-tableau-de-logement">5.1 Architecture d&#x27;un tableau de logement</a></li>
+<li><a href="module-05.html#52-les-circuits-dun-logement-reperes-de-terrain">5.2 Les circuits d&#x27;un logement (repères de terrain)</a></li>
+<li><a href="module-05.html#53-regles-de-pose-et-zones-sensibles">5.3 Règles de pose et zones sensibles</a></li>
+<li><a href="module-05.html#54-tp-4-cabler-un-tableau-divisionnaire-et-ses-circuits">5.4 TP 4 — Câbler un tableau divisionnaire et ses circuits</a></li>
+<li><a href="module-05.html#55-renovation-les-points-de-vigilance">5.5 Rénovation : les points de vigilance</a></li>
+<li><a href="module-05.html#56-a-retenir">5.6 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-06.html">Module 6 — Éclairage, prises et appareillage</a>
+<ul class="toc-sub">
+<li><a href="module-06.html#60-comprendre-les-concepts">6.0 Comprendre les concepts</a></li>
+<li><a href="module-06.html#61-choisir-un-eclairage-sans-se-tromper">6.1 Choisir un éclairage sans se tromper</a></li>
+<li><a href="module-06.html#62-trois-montages-declairage-a-maitriser">6.2 Trois montages d&#x27;éclairage à maîtriser</a></li>
+<li><a href="module-06.html#63-prises-et-appareillage-remplacer-et-depanner">6.3 Prises et appareillage : remplacer et dépanner</a></li>
+<li><a href="module-06.html#64-exercice-guide-remplacer-un-interrupteur-par-un-va-et-vient">6.4 Exercice guidé — Remplacer un interrupteur par un va-et-vient</a></li>
+<li><a href="module-06.html#65-a-retenir">6.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-07.html">Module 7 — Moteurs et circuits de commande : câblage et dépannage</a>
+<ul class="toc-sub">
+<li><a href="module-07.html#70-comprendre-les-concepts">7.0 Comprendre les concepts</a></li>
+<li><a href="module-07.html#71-lire-la-plaque-et-coupler-le-moteur">7.1 Lire la plaque et coupler le moteur</a></li>
+<li><a href="module-07.html#72-demarrage-direct-avec-auto-maintien-schema-type">7.2 Démarrage direct avec auto-maintien (schéma type)</a></li>
+<li><a href="module-07.html#73-etoile-triangle-inverseur-variateur-et-automatismes">7.3 Étoile-triangle, inverseur, variateur et automatismes</a></li>
+<li><a href="module-07.html#74-tp-5-cabler-et-depanner-un-demarrage-direct-de-moteur">7.4 TP 5 — Câbler et dépanner un démarrage direct de moteur</a></li>
+<li><a href="module-07.html#75-a-retenir">7.5 À retenir</a></li>
+</ul>
+</li>
+<li><a href="module-08.html">Module 8 — Mesure, dépannage et mise en service</a>
+<ul class="toc-sub">
+<li><a href="module-08.html#80-comprendre-les-concepts">8.0 Comprendre les concepts</a></li>
+<li><a href="module-08.html#81-les-instruments-du-depanneur">8.1 Les instruments du dépanneur</a></li>
+<li><a href="module-08.html#82-methode-de-diagnostic-par-elimination-et-pannes-frequentes">8.2 Méthode de diagnostic par élimination et pannes fréquentes</a></li>
+<li><a href="module-08.html#83-isolement-continuite-terre-et-ddr-protocoles-et-seuils">8.3 Isolement, continuité, terre et DDR : protocoles et seuils</a></li>
+<li><a href="module-08.html#84-habilitation-nf-c-18-510-mise-en-service-et-rapport">8.4 Habilitation NF C 18-510, mise en service et rapport</a></li>
+<li><a href="module-08.html#85-tp-6-diagnostiquer-une-panne-electrique-par-elimination">8.5 TP 6 — Diagnostiquer une panne électrique par élimination</a></li>
+<li><a href="module-08.html#86-a-retenir">8.6 À retenir</a></li>
+</ul>
+</li>
+<li><a href="examen.html">Examen final — Électricité en pratique</a>
+<ul class="toc-sub">
+<li><a href="examen.html#partie-1-questions-courtes-20-points">Partie 1 — Questions courtes (20 points)</a></li>
+<li><a href="examen.html#partie-2-exercices-et-calculs-40-points">Partie 2 — Exercices et calculs (40 points)</a></li>
+<li><a href="examen.html#partie-3-cas-pratiques-40-points">Partie 3 — Cas pratiques (40 points)</a></li>
+<li><a href="examen.html#bareme-et-conseils">Barème et conseils</a></li>
+</ul>
+</li>
+<li><a href="annexe-a.html">Annexe A — Glossaire</a>
+</li>
+<li><a href="annexe-b.html">Annexe B — Checklists, formulaires et abaques</a>
+<ul class="toc-sub">
+<li><a href="annexe-b.html#b1-checklist-avant-toute-intervention">B.1 Checklist « avant toute intervention »</a></li>
+<li><a href="annexe-b.html#b2-checklist-consignation-en-5-etapes">B.2 Checklist « consignation en 5 étapes »</a></li>
+<li><a href="annexe-b.html#b3-checklist-remplacer-une-prise-ou-un-interrupteur">B.3 Checklist « remplacer une prise ou un interrupteur »</a></li>
+<li><a href="annexe-b.html#b4-checklist-tableau-et-mise-en-service">B.4 Checklist « tableau et mise en service »</a></li>
+<li><a href="annexe-b.html#b5-fiche-de-mesure-tensions-courant-continuite">B.5 Fiche de mesure — tensions, courant, continuité</a></li>
+<li><a href="annexe-b.html#b6-formulaire-de-calcul-electricite">B.6 Formulaire de calcul électricité</a></li>
+<li><a href="annexe-b.html#b7-abaques-de-choix-rapide">B.7 Abaques de choix rapide</a></li>
+<li><a href="annexe-b.html#b8-modele-de-rapport-dintervention">B.8 Modèle de rapport d&#x27;intervention</a></li>
+</ul>
+</li>
+<li><a href="annexe-c.html">Annexe C — Sources, normes et bibliographie</a>
+<ul class="toc-sub">
+<li><a href="annexe-c.html#c1-normes-electriques">C.1 Normes électriques</a></li>
+<li><a href="annexe-c.html#c2-reglementation-et-textes-officiels">C.2 Réglementation et textes officiels</a></li>
+<li><a href="annexe-c.html#c3-organismes-et-ressources">C.3 Organismes et ressources</a></li>
+<li><a href="annexe-c.html#c4-ouvrages-et-supports-conseilles">C.4 Ouvrages et supports conseillés</a></li>
+<li><a href="annexe-c.html#c5-voies-de-certification-a-explorer">C.5 Voies de certification à explorer</a></li>
+</ul>
+</li>
+<li><a href="annexe-d.html">Annexe D — Aide-mémoire</a>
+<ul class="toc-sub">
+<li><a href="annexe-d.html#d1-les-reflexes-securite-en-10-points">D.1 Les réflexes sécurité en 10 points</a></li>
+<li><a href="annexe-d.html#d2-valeurs-et-seuils-a-connaitre">D.2 Valeurs et seuils à connaître</a></li>
+<li><a href="annexe-d.html#d3-formulaire">D.3 Formulaire</a></li>
+<li><a href="annexe-d.html#d4-tables-de-poche">D.4 Tables de poche</a></li>
+<li><a href="annexe-d.html#d5-methode-de-diagnostic-en-8-etapes">D.5 Méthode de diagnostic en 8 étapes</a></li>
+<li><a href="annexe-d.html#d6-pannes-express">D.6 Pannes express</a></li>
+<li><a href="annexe-d.html#d7-cablage-express-demarrage-direct-avec-auto-maintien">D.7 Câblage express : démarrage direct avec auto-maintien</a></li>
+</ul>
+</li>
+<li><a href="#top">Annexe E — Corrigés des TP et de l&#x27;examen</a>
+<ul class="toc-sub">
+<li><a href="#e1-corrige-du-tp-1-mesurer-en-securite">E.1 Corrigé du TP 1 — Mesurer en sécurité</a></li>
+<li><a href="#e2-corrige-du-tp-2-dimensionner-un-circuit-et-verifier-la-chute-de-tension">E.2 Corrigé du TP 2 — Dimensionner un circuit et vérifier la chute de tension</a></li>
+<li><a href="#e3-corrige-du-tp-3-verifier-la-terre-et-choisir-ses-protections">E.3 Corrigé du TP 3 — Vérifier la terre et choisir ses protections</a></li>
+<li><a href="#e4-corrige-du-tp-4-cabler-un-tableau-divisionnaire-et-ses-circuits">E.4 Corrigé du TP 4 — Câbler un tableau divisionnaire et ses circuits</a></li>
+<li><a href="#e5-corrige-du-tp-5-cabler-et-depanner-un-demarrage-direct-de-moteur">E.5 Corrigé du TP 5 — Câbler et dépanner un démarrage direct de moteur</a></li>
+<li><a href="#e6-corrige-du-tp-6-diagnostiquer-une-panne-electrique-par-elimination">E.6 Corrigé du TP 6 — Diagnostiquer une panne électrique par élimination</a></li>
+<li><a href="#e7-corrige-de-lexamen-final">E.7 Corrigé de l&#x27;examen final</a></li>
+</ul>
+</li>
+</ol></div>
+</aside>
+<div class="page">
+  <main class="content chapter-page">
+<p class="breadcrumb no-print"><a href="../index.html">Sommaire du cours</a> &rsaquo; <span>Annexe E — Corrigés des TP et de l&#x27;examen</span></p>
+<h1 id="annexe-e-corriges-des-tp-et-de-lexamen">Annexe E — Corrigés des TP et de l'examen</h1>
+<details class="toc-box chapter-toc" open><summary>Dans ce chapitre</summary><ul class="chapter-toc-list"><li><a href="#e1-corrige-du-tp-1-mesurer-en-securite">E.1 Corrigé du TP 1 — Mesurer en sécurité</a></li>
+<li><a href="#e2-corrige-du-tp-2-dimensionner-un-circuit-et-verifier-la-chute-de-tension">E.2 Corrigé du TP 2 — Dimensionner un circuit et vérifier la chute de tension</a></li>
+<li><a href="#e3-corrige-du-tp-3-verifier-la-terre-et-choisir-ses-protections">E.3 Corrigé du TP 3 — Vérifier la terre et choisir ses protections</a></li>
+<li><a href="#e4-corrige-du-tp-4-cabler-un-tableau-divisionnaire-et-ses-circuits">E.4 Corrigé du TP 4 — Câbler un tableau divisionnaire et ses circuits</a></li>
+<li><a href="#e5-corrige-du-tp-5-cabler-et-depanner-un-demarrage-direct-de-moteur">E.5 Corrigé du TP 5 — Câbler et dépanner un démarrage direct de moteur</a></li>
+<li><a href="#e6-corrige-du-tp-6-diagnostiquer-une-panne-electrique-par-elimination">E.6 Corrigé du TP 6 — Diagnostiquer une panne électrique par élimination</a></li>
+<li><a href="#e7-corrige-de-lexamen-final">E.7 Corrigé de l&#x27;examen final</a></li></ul></details>
+<p>Cette annexe donne les corrigés détaillés des six TP et de l'examen final d'« Électricité en pratique ». Les valeurs sont des résultats attendus ou des exemples de référence : sur un banc réel, les tolérances et les conditions de mesure priment. Toute manipulation décrite ici se fait <strong>hors tension et consignée</strong>, ou sur banc pédagogique sous la surveillance de l'encadrant.</p>
+<h2 id="e1-corrige-du-tp-1-mesurer-en-securite">E.1 Corrigé du TP 1 — Mesurer en sécurité</h2>
+<h3 id="resultats-attendus">Résultats attendus</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mesure</th>
+<th>Position du multimètre</th>
+<th>Valeur attendue</th>
+<th>Tolérance / remarque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tension phase-neutre</td>
+<td>V~ 600 V</td>
+<td>230 V</td>
+<td>207 à 253 V (± 10 %)</td>
+</tr>
+<tr>
+<td>Tension phase-terre</td>
+<td>V~ 600 V</td>
+<td>≈ 230 V</td>
+<td>Proche de 0 V = terre absente ou défaut</td>
+</tr>
+<tr>
+<td>Tension neutre-terre</td>
+<td>V~ 600 V</td>
+<td>&lt; quelques volts</td>
+<td>Une valeur élevée signale un défaut de neutre ou de terre</td>
+</tr>
+<tr>
+<td>Résistance du radiateur 2 000 W</td>
+<td>Ω (200 Ω)</td>
+<td>≈ 26,5 Ω à chaud ; ≈ 23–24 Ω à froid</td>
+<td>± 5 à 10 % selon la charge</td>
+</tr>
+<tr>
+<td>Continuité du câble 2,5 mm²</td>
+<td>Ω / continuité</td>
+<td>&lt; 1 Ω</td>
+<td></td>
+</tr>
+<tr>
+<td>Absence de continuité phase-terre (prise correctement câblée)</td>
+<td>Ω / continuité</td>
+<td>pas de continuité (OL)</td>
+<td>Banc hors tension</td>
+</tr>
+<tr>
+<td>Courant du radiateur</td>
+<td>Pince A~ (20 A)</td>
+<td>≈ 8,7 A</td>
+<td>2000 / 230 ; ± 5 à 10 %</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="demarche-et-points-cles">Démarche et points clés</h3>
+<ol>
+<li><strong>Contrôle préalable</strong> : cordons non coupés, bonnes bornes, multimètre CAT III 600 V, position V~ 600 V.</li>
+<li><strong>Tension</strong> : pointes dans les alvéoles phase et neutre puis phase-terre et neutre-terre ; ne jamais toucher les parties métalliques.</li>
+<li><strong>Résistance</strong> : fiche débranchée, banc hors tension, VAT effectué avant ; remise à zéro de l'ohmmètre pointes jointes (&lt; 1 Ω).</li>
+<li><strong>Continuité</strong> : entre les deux extrémités du câble (&lt; 1 Ω) ; puis vérification de l'absence de continuité entre phase et terre.</li>
+<li><strong>Courant</strong> : la pince entoure <strong>un seul</strong> conducteur (la phase) du radiateur ; radiateur en marche, relevé après stabilisation.</li>
+<li><strong>Fiche</strong> : chaque ligne portée avec valeur, calibre, position et écart à la valeur attendue.</li>
+</ol>
+<h3 id="verification-par-la-loi-dohm">Vérification par la loi d'Ohm</h3>
+<ul>
+<li>I = U / R = 230 / 26,5 = 8,68 A ≈ 8,7 A.</li>
+<li>P = U × I = 230 × 8,7 = 2 001 W ≈ 2 000 W. Les trois mesures sont cohérentes.</li>
+<li>À froid, la résistance est plus basse (≈ 24 Ω) : le courant d'appel au démarrage est donc plus élevé, ce qui est normal pour un élément chauffant.</li>
+</ul>
+<h3 id="erreurs-frequentes-et-criteres-de-reussite">Erreurs fréquentes et critères de réussite</h3>
+<ul>
+<li>Ampèremètre branché en parallèle (court-circuit) : interdit.</li>
+<li>Ohmmètre sur un circuit sous tension : appareil détruit, mesure fausse.</li>
+<li>Calibre inférieur à la valeur présumée ou cordons sur la mauvaise borne.</li>
+<li>« Tournevis néon » utilisé comme preuve d'absence de tension : sans valeur.</li>
+<li><strong>Réussite</strong> : valeurs dans les tolérances, aucune erreur de branchement, fiche complète, sécurité respectée.</li>
+</ul>
+<h2 id="e2-corrige-du-tp-2-dimensionner-un-circuit-et-verifier-la-chute-de-tension">E.2 Corrigé du TP 2 — Dimensionner un circuit et vérifier la chute de tension</h2>
+<h3 id="exemple-de-corrige-prise-16-a-dans-un-garage-a-30-m">Exemple de corrigé (prise 16 A dans un garage à 30 m)</h3>
+<p><strong>Données</strong> : circuit prises 16 A, L = 30 m (aller simple), câble cuivre 3G2,5, cos φ = 1, ρ = 0,023 Ω·mm²/m, 3 circuits groupés (k = 0,70), température 30 °C.</p>
+<ol>
+<li><strong>Courant d'emploi</strong> : Ib = 16 A (calibre de la prise).</li>
+<li><strong>Section retenue</strong> : 2,5 mm² pour un circuit de prises.</li>
+<li><strong>Courant admissible corrigé</strong> : Iz' = 24 × 0,70 × 1 = 16,8 A. Règle : Ib ≤ In ≤ Iz' → 16 ≤ 16 ≤ 16,8 A. Le disjoncteur 16 A convient (marge faible).</li>
+<li><strong>Chute de tension</strong> : ΔU = 2 × 0,023 × 30 × 16 × 1 / 2,5 = 22,08 / 2,5 = <strong>8,83 V</strong>, soit ΔU% = 8,83 / 230 × 100 = <strong>3,84 %</strong>.</li>
+<li><strong>Comparaison</strong> : 3,84 % &lt; 5 % (limite pour les prises) → acceptable.</li>
+<li><strong>Variantes</strong> :
+   - 1,5 mm² : ΔU = 22,08 / 1,5 = 14,72 V = <strong>6,40 %</strong> &gt; 5 % → refusé.
+   - 4 mm² : ΔU = 22,08 / 4 = 5,52 V = <strong>2,40 %</strong> → confortable ; Iz' = 32 × 0,70 = 22,4 A.</li>
+<li><strong>Mesure</strong> (maquette, sous supervision) : tension au tableau ≈ 230 V, tension à la prise à vide proche de 230 V, en charge légèrement inférieure ; l'écart mesuré est comparé au calcul (les tolérances de la maquette et la tension réelle du réseau expliquent quelques dixièmes de volt).</li>
+<li><strong>Fiche</strong> : usage, section, calibre, longueur, ΔU calculée, ΔU mesurée, décision. <strong>Décision</strong> : 2,5 mm² / 16 A acceptable à 30 m ; conseiller 4 mm² si la longueur réelle dépasse 30 m ou si la marge est jugée insuffisante.</li>
+</ol>
+<h3 id="criteres-de-reussite">Critères de réussite</h3>
+<ul>
+<li>Formule correcte avec le facteur 2 (aller-retour) et les unités.</li>
+<li>Cohérence Ib ≤ In ≤ Iz' et ΔU ≤ 5 % (prises) ou ≤ 3 % (éclairage).</li>
+<li>Section supérieure proposée si l'un des critères échoue, puis recalcul.</li>
+<li>Fiche remplie et schéma du circuit à jour.</li>
+</ul>
+<h2 id="e3-corrige-du-tp-3-verifier-la-terre-et-choisir-ses-protections">E.3 Corrigé du TP 3 — Vérifier la terre et choisir ses protections</h2>
+<h3 id="resultats-attendus_1">Résultats attendus</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Contrôle</th>
+<th>Méthode</th>
+<th>Résultat attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Continuité barrette de terre → masses (prises, carcasse classe I, rail du tableau)</td>
+<td>Ohmmètre hors tension</td>
+<td>&lt; 1 Ω (quelques ohms maxi selon le formateur)</td>
+</tr>
+<tr>
+<td>Conducteur PE</td>
+<td>Inspection</td>
+<td>Continu, vert-jaune, non coupé, non utilisé comme neutre</td>
+</tr>
+<tr>
+<td>Disjoncteurs de départ</td>
+<td>Choix</td>
+<td>Éclairage 10 A / 1,5 mm² ; prises 16 A / 2,5 mm² ; circuit spécialisé 32 A / 6 mm²</td>
+</tr>
+<tr>
+<td>DDR 30 mA</td>
+<td>Test au bouton</td>
+<td>Déclenchement franc</td>
+</tr>
+<tr>
+<td>Défaut simulé (dispositif pédagogique)</td>
+<td>Appareil de test adapté</td>
+<td>Déclenchement du DDR</td>
+</tr>
+<tr>
+<td>Repérage</td>
+<td>Étiquettes</td>
+<td>Chaque départ identifié (numéro + usage)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="demarche-et-points-cles_1">Démarche et points clés</h3>
+<ol>
+<li>Repérer la barrette de terre et le conducteur vert-jaune ; vérifier qu'aucun PE n'est coupé ou repris sur un bornier actif.</li>
+<li>Hors tension, mesurer la continuité entre la barrette et chaque masse métallique accessible.</li>
+<li>Poser les disjoncteurs en vérifiant la correspondance section / calibre ; le DDR 30 mA est en tête des circuits concernés.</li>
+<li>Sur maquette alimentée sous supervision : appuyer sur « Test » → le DDR doit déclencher. Simuler un défaut avec le dispositif pédagogique fourni (jamais avec le corps ou un objet humide).</li>
+<li>Vérifier qu'après déclenchement du DDR, les circuits sont bien coupés.</li>
+<li>Remplir la fiche : valeurs, calibres, résultat du test, anomalies.</li>
+</ol>
+<h3 id="erreurs-frequentes">Erreurs fréquentes</h3>
+<ul>
+<li>Confondre continuité de terre (ohmmètre, hors tension) et mesure de la résistance de terre (testeur de terre, barrette ouverte).</li>
+<li>Laisser un DDR déclenché ou le neutraliser parce qu'il « déclenche trop souvent ».</li>
+<li>Associer un 32 A à un 2,5 mm² ou un 10 A à un chauffe-eau.</li>
+<li><strong>Réussite</strong> : continuité conforme, DDR qui déclenche au test et au défaut simulé, calibres cohérents, fiche complète.</li>
+</ul>
+<h2 id="e4-corrige-du-tp-4-cabler-un-tableau-divisionnaire-et-ses-circuits">E.4 Corrigé du TP 4 — Câbler un tableau divisionnaire et ses circuits</h2>
+<h3 id="schema-attendu-unifilaire">Schéma attendu (unifilaire)</h3>
+<pre><code class="language-text">Arrivée (230 V) → AGCP / interrupteur général → DDR 30 mA
+   ├── C1 : disjoncteur 10 A → câble 3G1,5 → interrupteur → luminaire (PE au luminaire classe I)
+   └── C2 : disjoncteur 16 A → câble 3G2,5 → prise 16 A 2P+T (PE à la prise)
+Barrette de terre ← PE de l'arrivée et PE des départs
+</code></pre>
+<h3 id="points-de-controle">Points de contrôle</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Contrôle</th>
+<th>Critère</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordre des appareils</td>
+<td>Arrivée → AGCP → DDR → disjoncteurs de départ</td>
+</tr>
+<tr>
+<td>Calibres et sections</td>
+<td>C1 : 10 A / 1,5 mm² ; C2 : 16 A / 2,5 mm²</td>
+</tr>
+<tr>
+<td>Dénudage</td>
+<td>Longueur adaptée à la borne, aucun cuivre nu, aucun brin coupé</td>
+</tr>
+<tr>
+<td>Serrage</td>
+<td>Bornes serrées, test de traction léger sur chaque fil</td>
+</tr>
+<tr>
+<td>PE</td>
+<td>Continu de la barrette aux appareils classe I ; jamais coupé</td>
+</tr>
+<tr>
+<td>Repérage</td>
+<td>C1 « Éclairage », C2 « Prises », repère sur chaque conducteur</td>
+</tr>
+<tr>
+<td>Contrôle hors tension</td>
+<td>Pas de court-circuit phase-neutre, phase-terre, neutre-terre ; continuité des départs</td>
+</tr>
+<tr>
+<td>Essais sous supervision</td>
+<td>Éclairage commute, prise alimentée, DDR déclenche au bouton</td>
+</tr>
+<tr>
+<td>Échauffement</td>
+<td>Aucun point chaud ni odeur après quelques minutes de fonctionnement</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="erreurs-frequentes_1">Erreurs fréquentes</h3>
+<ul>
+<li>Inverser phase et neutre ou supprimer le PE du luminaire.</li>
+<li>Mettre deux circuits sur un même disjoncteur « parce que c'est la même pièce ».</li>
+<li>Serrer un fil sur son isolant ou laisser un cuivre apparent.</li>
+<li>Oublier de repérer les départs.</li>
+<li><strong>Réussite</strong> : tableau conforme au schéma, contrôles hors tension satisfaisants, essais fonctionnels concluants, plan de tableau rempli.</li>
+</ul>
+<h2 id="e5-corrige-du-tp-5-cabler-et-depanner-un-demarrage-direct-de-moteur">E.5 Corrigé du TP 5 — Câbler et dépanner un démarrage direct de moteur</h2>
+<h3 id="schema-de-commande-attendu">Schéma de commande attendu</h3>
+<pre><code class="language-text">Phase commande → 95-96 (NC relais thermique) → arrêt d'urgence (NC) → S0 arrêt (NC)
+   → [ S2 marche (NO) || 13-14 KM1 (NO) ] → A1 bobine KM1 → A2 neutre (ou autre phase)
+Puissance : L1-L2-L3 → Q1 → KM1 (1-2, 3-4, 5-6) → F1 → moteur U1-V1-W1 ; PE à la carcasse.
+</code></pre>
+<h3 id="resultats-attendus_2">Résultats attendus</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Contrôle</th>
+<th>Résultat attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plaque moteur</td>
+<td>Tension, couplage, puissance, courant nominal, vitesse relevés</td>
+</tr>
+<tr>
+<td>Couplage</td>
+<td>Étoile sur 400 V (réseau 230/400 V) selon la plaque</td>
+</tr>
+<tr>
+<td>Relais thermique</td>
+<td>Réglé au courant nominal de la plaque (ex. 6,4 A pour 3 kW, 400 V, cos φ 0,8, η 0,85)</td>
+</tr>
+<tr>
+<td>Auto-maintien</td>
+<td>Le moteur reste en marche quand on relâche S2 ; s'arrête sur S0 ou l'arrêt d'urgence</td>
+</tr>
+<tr>
+<td>Courants de ligne</td>
+<td>Équilibrés, proches du courant nominal (± 5 à 10 %)</td>
+</tr>
+<tr>
+<td>Sens de rotation</td>
+<td>Conforme ; sinon deux phases permutées hors tension</td>
+</tr>
+<tr>
+<td>Déclenchement thermique</td>
+<td>Se produit si l'on simule une surcharge ou un mauvais réglage, selon la consigne</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pannes-injectees-typiques-et-diagnostic">Pannes injectées typiques et diagnostic</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Panne injectée</th>
+<th>Indice</th>
+<th>Test</th>
+<th>Réparation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fil coupé dans la commande</td>
+<td>Le contacteur ne colle pas</td>
+<td>Continuité de la boucle de commande, hors tension</td>
+<td>Rétablir le fil ou la borne</td>
+</tr>
+<tr>
+<td>Contact NC du thermique ouvert ou mal réglé</td>
+<td>Pas de commande ; voyant éteint</td>
+<td>Continuité 95-96 ; vérifier le réglage</td>
+<td>Réarmer / régler au courant plaque</td>
+</tr>
+<tr>
+<td>Contact d'auto-maintien 13-14 absent ou HS</td>
+<td>Le moteur s'arrête au relâchement de S2</td>
+<td>Relâcher S2 et mesurer la continuité 13-14</td>
+<td>Câbler ou remplacer le contact</td>
+</tr>
+<tr>
+<td>Bobine HS</td>
+<td>Aucun collage, aucun bruit</td>
+<td>Mesurer la résistance de la bobine A1-A2</td>
+<td>Remplacer le contacteur</td>
+</tr>
+<tr>
+<td>Mauvais couplage</td>
+<td>Moteur faible, chauffe, déclenche</td>
+<td>Lire la plaque et les barrettes</td>
+<td>Refaire le couplage étoile ou triangle correct</td>
+</tr>
+<tr>
+<td>Surcharge mécanique</td>
+<td>Courant élevé, thermique déclenche</td>
+<td>Comparer courant à la plaque, vérifier la charge</td>
+<td>Supprimer la surcharge, ne pas ponter le thermique</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Réussite</strong> : le moteur démarre, s'arrête et se maintient ; courant équilibré ; panne identifiée avec une preuve mesurée ; compte rendu rédigé.</li>
+</ul>
+<h2 id="e6-corrige-du-tp-6-diagnostiquer-une-panne-electrique-par-elimination">E.6 Corrigé du TP 6 — Diagnostiquer une panne électrique par élimination</h2>
+<h3 id="cas-type-1-le-circuit-prises-du-sejour-ne-fonctionne-plus-le-disjoncteur-tient">Cas type 1 : « le circuit prises du séjour ne fonctionne plus, le disjoncteur tient »</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Contenu attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Questionner</td>
+<td>Depuis quand ? Appareil branché au moment de la panne ? Travaux récents ? Autres prises touchées ?</td>
+</tr>
+<tr>
+<td>Sécuriser</td>
+<td>Couper le disjoncteur concerné, condamner, VAT.</td>
+</tr>
+<tr>
+<td>Observer</td>
+<td>Bornes, repérages, traces de chauffe, état des prises, récepteurs d'essai.</td>
+</tr>
+<tr>
+<td>Hypothèses</td>
+<td>Coupure de phase, coupure de neutre, borne desserrée, prise défectueuse, disjoncteur ouvert en interne.</td>
+</tr>
+<tr>
+<td>Tester (hors tension)</td>
+<td>Continuité sortie disjoncteur → borne L de la prise, puis bornier neutre → borne N ; la discontinuité localise le conducteur ouvert. Si tout est continu : mesurer l'isolement pour éliminer un défaut à la terre.</td>
+</tr>
+<tr>
+<td>Confirmer (sous surveillance)</td>
+<td>Tension en sortie de disjoncteur puis à la prise : présente côté tableau, absente à la prise → coupure sur le trajet.</td>
+</tr>
+<tr>
+<td>Réparer</td>
+<td>Refaire la borne ou remplacer le conducteur / la prise défectueuse ; une seule modification à la fois.</td>
+</tr>
+<tr>
+<td>Revérifier</td>
+<td>Continuité, isolement, essai fonctionnel des prises et des circuits voisins, absence d'échauffement.</td>
+</tr>
+<tr>
+<td>Tracer</td>
+<td>Rapport : symptôme, hypothèses, mesures, cause, réparation, essais.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cas-type-2-fuite-a-la-terre-ou-ddr-neutralise">Cas type 2 : « fuite à la terre ou DDR neutralisé »</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Panne injectée</th>
+<th>Indice</th>
+<th>Test</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Résistance de fuite phase-terre</td>
+<td>DDR déclenche ou devrait déclencher ; isolement effondré</td>
+<td>Mégohmmètre 500 V : L-PE, N-PE (récepteurs débranchés) ; diviser le circuit en tronçons</td>
+<td>Localiser le tronçon ou l'appareil fuyard, remplacer</td>
+</tr>
+<tr>
+<td>DDR débranché ou HS</td>
+<td>Le test au bouton ne déclenche pas</td>
+<td>Contrôler l'alimentation du DDR, le bouton test, le contrôleur de DDR</td>
+<td>Rebrancher / remplacer le DDR ; ne jamais le laisser neutralisé</td>
+</tr>
+<tr>
+<td>Borne desserrée</td>
+<td>Échauffement local, tension instable en charge</td>
+<td>Inspection, serrage, mesure en charge</td>
+<td>Couper, remplacer la borne ou l'appareil marqué, resserrer</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="criteres-de-reussite_1">Critères de réussite</h3>
+<ul>
+<li>Respect total des règles de sécurité (coupure, condamnation, VAT, pas de court-circuit volontaire).</li>
+<li>Démarche structurée : une hypothèse testée à la fois, avec la mesure à l'appui.</li>
+<li>Panne localisée, réparation fonctionnelle, aucun défaut résiduel.</li>
+<li>Rapport complet : valeurs avec unités, cause, action, essais, réserves.</li>
+</ul>
+<h2 id="e7-corrige-de-lexamen-final">E.7 Corrigé de l'examen final</h2>
+<h3 id="partie-1-questions-courtes-20-points-2-pts-par-question">Partie 1 — Questions courtes (20 points, 2 pts par question)</h3>
+<ol>
+<li><strong>Consignation</strong> : 1) séparer, 2) condamner, 3) identifier, 4) VAT, 5) mettre à la terre et en court-circuit (ou poser un ruban). La vérification d'absence de tension (étape 4) se fait au VAT, testé avant et après sur une source connue.</li>
+<li><strong>Seuil</strong> : fibrillation cardiaque dès 20 à 30 mA (50 Hz). <strong>DDR 30 mA</strong> : il compare le courant entrant (phase) et le courant sortant (neutre) ; une fuite de 30 mA environ crée un déséquilibre qui le fait couper en moins de 300 ms, avant le seuil létal.</li>
+<li><strong>CAT III 600 V</strong> : catégorie de mesure pour circuits fixes et tableaux, avec tenue aux surtensions transitoires jusqu'à 600 V. Dans un tableau, les transitoires sont fréquents : un appareil de catégorie inférieure peut être détruit et blesser l'utilisateur.</li>
+<li><strong>(a) VAT</strong> : vérifier l'absence de tension ; <strong>(b) mégohmmètre</strong> : mesurer la résistance d'isolement sous 500 V ; <strong>(c) pince ampèremétrique</strong> : mesurer le courant sans couper le circuit ; <strong>(d) testeur de terre</strong> : mesurer la résistance de la prise de terre, barrette ouverte.</li>
+<li><strong>Disjoncteur</strong> : protège les câbles contre les surcharges et les courts-circuits. <strong>DDR</strong> : protège les personnes en détectant les courants de fuite vers la terre. Les deux sont complémentaires.</li>
+<li><strong>C16</strong> : courbe C (déclenchement magnétique de 5 à 10 In) et calibre 16 A. Il assure la protection contre les surcharges (bilame thermique) et contre les courts-circuits (déclencheur magnétique).</li>
+<li><strong>Contact 13-14</strong> : contact auxiliaire NO d'auto-maintien, placé en parallèle sur le bouton marche S2, entre la commande et la bobine. Il maintient la bobine alimentée après relâchement de S2 et s'ouvre à l'arrêt ou au déclenchement du thermique.</li>
+<li><strong>Éclairage</strong> : 1,5 mm², disjoncteur 10 A (16 A possible selon circuit). Un disjoncteur 20 A est supérieur au courant admissible d'un 1,5 mm² (de l'ordre de 14 à 16 A selon la pose) : le câble n'est plus protégé contre la surcharge, d'où échauffement et risque d'incendie.</li>
+<li><strong>Gestes</strong> : dénuder sur la bonne longueur, serrer les bornes (tournevis adapté), tirer légèrement sur chaque fil pour vérifier le maintien, respecter sections et calibres, ne pas surcharger les peignes. <strong>Signe d'arrêt</strong> : odeur de brûlé, noircissement, déformation, échauffement anormal, déclenchements répétés.</li>
+<li><strong>Conduite</strong> : 1) ne pas réarmer une nouvelle fois ; couper le disjoncteur du chauffe-eau (ou l'AGCP) et condamner ; 2) mettre l'appareil hors service, vérifier l'absence de tension avant toute manipulation et faire contrôler la prise/le câble ; 3) rechercher la cause (isolement du chauffe-eau, humidité, prise desserrée), remplacer la pièce en défaut et ne jamais supprimer le DDR.</li>
+</ol>
+<h3 id="partie-2-exercices-et-calculs-40-points">Partie 2 — Exercices et calculs (40 points)</h3>
+<h4 id="exercice-1-radiateur-2-000-w-10-points">Exercice 1 — Radiateur 2 000 W (10 points)</h4>
+<ol>
+<li>I = P / U = 2 000 / 230 = <strong>8,70 A</strong>.</li>
+<li>R = U² / P = 230² / 2 000 = 52 900 / 2 000 = <strong>26,45 Ω ≈ 26,5 Ω</strong> à chaud ; à froid ≈ 0,9 × 26,5 = <strong>23,8 Ω</strong>.</li>
+<li>Circuit dédié : <strong>2,5 mm² avec disjoncteur 16 A</strong> (In = 16 A ≥ Ib = 8,7 A ; section adaptée et chute de tension à vérifier). Un <strong>1,5 mm² / 16 A dédié</strong> est également acceptable pour un appareil de chauffage fixe si la longueur et les conditions de pose le permettent ; toute réponse justifiée par Ib ≤ In ≤ Iz et ΔU est admise.</li>
+<li>E = P × t = 2 kW × 5 h = <strong>10 kWh</strong>.</li>
+<li><strong>Causes</strong> : borne ou connexion desserrée (mauvais contact), prise ou câble sous-dimensionné, surcharge (autre appareil sur la prise), appareil défectueux. <strong>Action</strong> : couper, ne pas réarmer, remplacer la prise et tout câble abîmé, supprimer la cause, faire vérifier par un électricien habilité.</li>
+</ol>
+<h4 id="exercice-2-chute-de-tension-10-points">Exercice 2 — Chute de tension (10 points)</h4>
+<ol>
+<li><strong>ΔU = 2 × ρ × L × I × cos φ / S</strong> : le 2 correspond à l'aller-retour des deux conducteurs ; ρ = résistivité en Ω·mm²/m ; L = longueur aller simple en m ; I = courant en A ; S = section en mm² ; ΔU en volts.</li>
+<li>ΔU = 2 × 0,023 × 32 × 16 × 1 / 2,5 = 23,552 / 2,5 = <strong>9,42 V</strong> ; ΔU% = 100 × 9,42 / 230 = <strong>4,10 %</strong>.</li>
+<li><strong>Oui</strong> pour une prise : la limite usuelle est de 5 % (4,10 % &lt; 5 %). La marge reste faible.</li>
+<li>En 1,5 mm² : ΔU = 23,552 / 1,5 = <strong>15,70 V</strong> → <strong>6,83 %</strong> &gt; 5 % → <strong>non acceptable</strong>.</li>
+<li>En 4 mm² : ΔU = 23,552 / 4 = <strong>5,89 V</strong> → <strong>2,56 %</strong> → très confortable ; à retenir pour disposer d'une marge ou si la longueur réelle est supérieure.</li>
+<li><strong>Autres cas</strong> : éclairage sur grande longueur (limite 3 %), portail ou pompe de piscine, garage/dépendance éloignés, borne de recharge IRVE.</li>
+</ol>
+<h4 id="exercice-3-cable-groupe-en-local-chaud-10-points">Exercice 3 — Câble groupé en local chaud (10 points)</h4>
+<ol>
+<li>Iz' = 24 × 0,70 × 0,87 = <strong>14,6 A</strong>.</li>
+<li><strong>Non</strong> : In = 20 A &gt; Iz' = 14,6 A ; la relation In ≤ Iz' n'est pas respectée, le câble n'est pas protégé.</li>
+<li><strong>Non</strong> : 16 A &gt; 14,6 A ; même un disjoncteur 16 A est trop fort pour ce câble dans ces conditions.</li>
+<li><strong>Solution</strong> : passer en <strong>4 mm²</strong> → Iz' = 32 × 0,70 × 0,87 = <strong>19,5 A</strong>. Un disjoncteur <strong>16 A</strong> convient (16 ≤ 19,5) ; un 20 A reste à peine trop fort (20 &gt; 19,5). Autre solution : réduire le groupement (séparer les circuits) ou améliorer la ventilation du local.</li>
+<li>Le disjoncteur protège <strong>le câble</strong> contre les surcharges et les courts-circuits. Avec 20 A sur un 2,5 mm² groupé à 40 °C, le câble fonctionne au-delà de son courant admissible : échauffement, vieillissement accéléré de l'isolant, risque de court-circuit et d'incendie.</li>
+</ol>
+<h4 id="exercice-4-moteur-asynchrone-10-points">Exercice 4 — Moteur asynchrone (10 points)</h4>
+<ol>
+<li>I = P / (√3 × U × cos φ × η) = 3 000 / (1,732 × 400 × 0,8 × 0,85) = 3 000 / 471,1 = <strong>6,37 A ≈ 6,4 A</strong>.</li>
+<li>Relais thermique réglé à <strong>≈ 6,4 A</strong> (courant nominal de la plaque).</li>
+<li><strong>Couplage étoile (Y)</strong> : sur un réseau 230/400 V, chaque enroulement reçoit 400 / √3 = 230 V, ce qui correspond à la plaque « 400 V Y ».</li>
+<li><strong>Auto-maintien absent ou défectueux</strong> : contact auxiliaire NO 13-14 non câblé, mal repéré ou hors service. Vérifier et câbler 13-14 en parallèle sur le bouton marche S2 ; remplacer le contact ou le contacteur s'il est défaillant.</li>
+<li><strong>Permuter deux phases</strong> d'alimentation (par exemple L1 et L2), <strong>hors tension et après consignation</strong>, puis vérifier le sens de rotation. Jamais de permutation sous tension.</li>
+<li><strong>Causes probables</strong> : surcharge mécanique (pompe, ventilateur grippé), ventilation obstruée ou encrassée, déséquilibre de tension, réglage du thermique trop bas, roulement ou enroulement défaillant, couplage incorrect.</li>
+</ol>
+<h3 id="partie-3-cas-pratiques-40-points">Partie 3 — Cas pratiques (40 points)</h3>
+<h4 id="cas-1-chauffe-eau-20-points">Cas 1 — Chauffe-eau (20 points)</h4>
+<ol>
+<li><strong>Conduite immédiate (4 pts)</strong> : ne pas réarmer une quatrième fois ; couper le disjoncteur dédié au chauffe-eau (ou, à défaut, l'AGCP) ; condamner et interdire l'usage de l'appareil ; éloigner les personnes et aérer ; ne pas toucher l'appareil ni la prise tant qu'une partie active est suspectée ; en cas de fumée ou de feu, évacuer, appeler le 18 ou le 112 et n'utiliser un extincteur adapté (CO₂ ou poudre) que sans risque ; avant toute intervention, consigner et vérifier l'absence de tension au VAT.</li>
+<li><strong>Hypothèses (3 pts)</strong> : (a) résistance ou thermostat du chauffe-eau défectueux (défaut d'isolement, court-circuit) ; (b) humidité ou entrée d'eau dans le boîtier de raccordement ou la prise (joint, flexible) ; (c) connexion desserrée/oxydée ou prise et câble sous-dimensionnés → échauffement et défaut ; (d) DDR défectueux ; (e) surcharge du circuit par un autre appareil (circuit non dédié).</li>
+<li><strong>Mesures et inspections (5 pts)</strong> : après coupure, condamnation et VAT : inspection visuelle (noircissement, isolant fondu, traces d'eau) ; déconnecter le chauffe-eau ; mesurer l'isolement au mégohmmètre 500 V entre phase/neutre et PE (une valeur effondrée, très inférieure à 0,5 MΩ, confirme le défaut) ; vérifier la continuité du PE et l'état des bornes ; tester le DDR au bouton et au contrôleur de DDR si disponible ; contrôler la terre ; ne pas remettre sous tension avant réparation. Le couple odeur de brûlé + déclenchements répétés oriente d'abord vers la prise/le raccordement, puis vers le chauffe-eau.</li>
+<li><strong>Champ de l'opérateur (4 pts)</strong> : un opérateur non habilité (ou BS dans son strict champ) peut couper l'alimentation, sécuriser, constater, alerter et, s'il y est autorisé, remplacer un accessoire ou une prise à l'identique sur circuit terminal. Il ne peut <strong>pas</strong> ouvrir le tableau, remplacer un disjoncteur ou un DDR, intervenir sur le câble fixe ou le raccordement du chauffe-eau, ni mesurer sous tension dans le tableau. Ici, l'odeur de brûlé impose l'arrêt et l'appel à un électricien habilité (BR ou supérieur) ; le remplacement de l'appareil ou du câble relève d'un professionnel qualifié.</li>
+<li><strong>Conclusion du rapport (4 pts)</strong> — exemple : « Le DDR 30 mA déclenche à chaque mise en chauffe du chauffe-eau et une odeur de brûlé est constatée à la prise d'alimentation. Les mesures effectuées hors tension montrent un isolement du chauffe-eau de … MΩ et une connexion de prise noircie ; le DDR déclenche au test. Le circuit a été mis hors service, la prise et le raccordement ont été remplacés par un électricien habilité, puis l'isolement, la continuité du PE et le test du DDR ont été validés avant remise en service. »</li>
+</ol>
+<h4 id="cas-2-prise-de-garage-20-points">Cas 2 — Prise de garage (20 points)</h4>
+<ol>
+<li><strong>Schéma unifilaire (2 pts)</strong> : tableau → DDR 30 mA → disjoncteur 16 A → câble 3G (section retenue) sous gaine → prise 16 A 2P+T ; conducteur PE relié à la barrette de terre du tableau et à la broche de terre de la prise.</li>
+<li><strong>Chute de tension en 2,5 mm² (4 pts)</strong> : ΔU = 2 × 0,023 × 35 × 16 / 2,5 = 25,76 / 2,5 = <strong>10,30 V</strong>, soit <strong>4,48 %</strong> de 230 V. C'est inférieur à 5 % (limite pour les prises) : acceptable, mais proche de la limite, avec une marge faible.</li>
+<li><strong>Courant admissible (4 pts)</strong> : en 2,5 mm² : Iz' = 24 × 0,70 = <strong>16,8 A</strong> → le 16 A passe de justesse (16 ≤ 16,8) ; en 4 mm² : Iz' = 32 × 0,70 = <strong>22,4 A</strong> → 16 A confortable (et 20 A possible). <strong>Choix retenu : 4 mm² avec disjoncteur 16 A</strong> : ΔU = 25,76 / 4 = <strong>6,44 V = 2,80 %</strong>, Iz' = 22,4 A, soit deux marges confortables. Le 2,5 mm² / 16 A reste réglementairement acceptable mais cumule deux marges très faibles.</li>
+<li><strong>Étapes de l'intervention (6 pts)</strong> : vérifier l'autorisation et le plan ; repérer la gaine et la place dans le tableau (réserve de modules, gaine non saturée) ; couper, consigner, VAT ; tirer le câble dans la gaine sans blesser l'isolant ; poser la boîte et la prise ; raccorder au tableau (DDR → disjoncteur → phase/neutre, PE sur la barrette) ; dénuder, serrer, tirer sur chaque fil ; repérer le départ ; contrôles hors tension (continuité, absence de court-circuit, isolement ≥ 0,5 MΩ, continuité PE) ; remettre sous tension, tester la prise (tension, pince, appareil d'essai) et le DDR ; vérifier l'absence d'échauffement ; mettre à jour le plan de tableau et remplir la fiche de contrôle.</li>
+<li><strong>Limites et appel à un professionnel (4 pts)</strong> : un opérateur non habilité ne peut pas ouvrir le tableau ni raccorder un départ fixe ; un BS se limite aux remplacements à l'identique sur circuit terminal ; un raccordement au tableau relève d'un BR (ou d'un B1V/B2V en travaux). Faire appel à un électricien habilité si : absence de terre, gaine saturée ou dégradée, tableau vétuste ou sans réserve, câbles existants abîmés, DDR absent, doute sur la section, ou si l'opérateur n'a pas l'habilitation requise.</li>
+</ol>
+<h3 id="bareme-de-reussite">Barème de réussite</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Points</th>
+<th>Seuil indicatif</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Questions courtes</td>
+<td>20</td>
+<td>≥ 14</td>
+</tr>
+<tr>
+<td>Exercices et calculs</td>
+<td>40</td>
+<td>≥ 28</td>
+</tr>
+<tr>
+<td>Cas pratiques</td>
+<td>40</td>
+<td>≥ 28</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td><strong>≥ 70</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>En dessous de 70/100, reprendre les modules correspondant aux points perdus et refaire les TP concernés avant de se représenter.</p>
+<nav class="pager no-print" aria-label="Navigation entre chapitres"><a class="prev" href="annexe-d.html"><small>Chapitre précédent</small>← Annexe D — Aide-mémoire</a><a class="next" href="../index.html"><small>Fin du cours</small>Retour au sommaire</a></nav>
+  </main>
+  <p class="print-hint"><strong>Électricité en pratique &mdash; édition décembre 2026.</strong> Support pédagogique : la réglementation et les normes évoluent ; faites valider vos travaux par un professionnel qualifié.</p>
+</div>
+<a class="back-top no-print" id="toTop" href="#top" aria-label="Retour en haut de page">↑</a>
+<script>
+(function () {
+  var doc = document.documentElement;
+  var bar = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  function onScroll() {
+    var max = doc.scrollHeight - doc.clientHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+    if (bar) bar.style.transform = 'scaleX(' + p + ')';
+    if (toTop) toTop.classList.toggle('show', doc.scrollTop > 650);
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+
+  var box = document.querySelector('.toc-box');
+  if (box && window.matchMedia('(max-width: 900px)').matches) box.open = false;
+
+  var btn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('tocDrawer');
+  var overlay = document.getElementById('drawerOverlay');
+  var closeBtn = document.getElementById('closeDrawer');
+  var target = document.getElementById('drawerToc');
+  var src = document.querySelector('.toc-box .toc-list');
+  if (src && target && !target.children.length) target.appendChild(src.cloneNode(true));
+
+  function openDrawer() {
+    if (!drawer) return;
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (overlay) overlay.classList.add('show');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('drawer-open');
+  }
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (overlay) overlay.classList.remove('show');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('drawer-open');
+  }
+  if (btn) btn.addEventListener('click', openDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  if (overlay) overlay.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeDrawer();
+  });
+  if (target) target.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a')) closeDrawer();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900) closeDrawer();
+  });
+})();
+</script>
+</body>
+</html>

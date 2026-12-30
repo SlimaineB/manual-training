@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="description" content="Version condensée de Plomberie &amp; sanitaire en pratique, édition décembre 2026.">
+<title>Version condensée — Plomberie &amp; sanitaire en pratique</title>
+<style>
+:root{
+  --navy:#0b1f3a; --navy-2:#14375f; --teal:#0e7c86; --teal-d:#0a5b62;
+  --teal-l:#eef8f8; --amber:#9a5b06; --amber-l:#fff7e8; --red:#a4261b;
+  --ink:#172033; --muted:#596579; --line:#d9e0ea; --bg:#edf1f6; --code:#f4f7fb;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:10.8pt;line-height:1.55}
+.page{max-width:1060px;margin:0 auto;background:#fff;padding:44px 58px 70px;
+  box-shadow:0 12px 44px rgba(10,25,50,.14)}
+a{color:var(--teal-d);text-decoration:none}
+a:hover{text-decoration:underline}
+p{margin:.55em 0}
+strong{color:#0c1b30}
+code{font-family:"JetBrains Mono","DejaVu Sans Mono",Consolas,"Liberation Mono",monospace;
+  font-size:.86em;background:#eef2f8;color:#8a1c2c;padding:1px 4px;border-radius:3px;
+  overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-left:4px solid var(--navy-2);
+  border-radius:6px;padding:11px 14px;margin:12px 0;overflow:auto;line-height:1.42}
+pre code{background:none;color:#111d33;padding:0;font-size:8.7pt;white-space:pre;
+  overflow-wrap:normal;word-break:normal}
+kbd{font-family:inherit;font-size:.82em;border:1px solid #b8c2d2;border-bottom-width:2px;
+  border-radius:4px;padding:1px 5px;background:#f7f9fc}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+
+/* Couverture */
+.cover{position:relative;overflow:hidden;border-radius:14px;color:#fff;
+  background:linear-gradient(140deg,#07162b 0%,#0b2547 48%,#0b5a66 100%);
+  padding:58px 54px 42px;min-height:78vh;display:flex;flex-direction:column;justify-content:space-between}
+.cover:before{content:"";position:absolute;right:-120px;top:-140px;width:460px;height:460px;
+  border-radius:50%;background:radial-gradient(circle,rgba(38,198,208,.42),rgba(38,198,208,0) 68%)}
+.cover:after{content:"";position:absolute;left:-80px;bottom:-160px;width:380px;height:380px;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,184,77,.20),rgba(255,184,77,0) 70%)}
+.cover>*{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:8.6pt;letter-spacing:.18em;text-transform:uppercase;
+  color:#9fe6ec;border:1px solid rgba(159,230,236,.45);border-radius:999px;padding:5px 12px}
+.cover-title{font-size:40pt;line-height:1.02;margin:26px 0 0;font-weight:800;letter-spacing:-.02em;
+  break-before:auto !important;background:none;border:none;padding:0;color:#fff;text-transform:none}
+.cover-title span{color:#7fe0e8}
+.cover-sub{font-size:14pt;line-height:1.35;color:#d7e6f3;max-width:680px;margin:16px 0 0;font-weight:400}
+.cover-chips{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0}
+.chip{font-size:8.8pt;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:5px 11px;color:#eaf4fb}
+.cover-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  border-top:1px solid rgba(255,255,255,.22);padding-top:18px;font-size:9pt;color:#d9e7f2}
+.cover-bottom strong{display:block;color:#8fe4ec;text-transform:uppercase;letter-spacing:.08em;
+  font-size:7.6pt;margin-bottom:3px}
+
+/* Titres */
+h1{font-size:23pt;line-height:1.16;color:#fff;margin:0 0 20px;padding:20px 24px;
+  border-radius:10px;background:linear-gradient(115deg,var(--navy) 0%,var(--navy-2) 62%,#0d6a76 100%);
+  letter-spacing:-.01em}
+h1 .mod{display:block;font-size:8.4pt;letter-spacing:.16em;text-transform:uppercase;
+  color:#93e2e9;font-weight:600;margin-bottom:6px}
+h2{font-size:15pt;color:var(--navy);margin:26px 0 10px;padding-bottom:5px;
+  border-bottom:2px solid #dbe5ef}
+h3{font-size:11.8pt;color:var(--teal-d);margin:18px 0 6px}
+h4{font-size:10.4pt;color:var(--navy-2);margin:14px 0 4px}
+
+/* Sommaire */
+.toc-page{padding-bottom:12px}
+.toc-title{font-size:25pt;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin:0 0 6px}
+.toc-intro{color:var(--muted);font-size:9.6pt;margin:0 0 18px}
+.toc-list{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc-list>li{padding:9px 0 8px;border-bottom:1px solid #e7edf4}
+.toc-list>li>a{font-weight:700;font-size:11.4pt;color:var(--navy)}
+.toc-sub{list-style:none;margin:5px 0 0;padding:0 0 0 2px;columns:2;column-gap:30px}
+.toc-sub li{font-size:9.3pt;padding:1.5px 0;break-inside:avoid}
+.toc-sub a{color:#36506c}
+.toc-num{display:inline-block;min-width:1.6em;color:var(--teal);font-weight:700}
+
+/* Encadrés (blockquotes) */
+blockquote{margin:14px 0;padding:9px 14px 10px;background:var(--teal-l);
+  border-left:4px solid var(--teal);border-radius:0 6px 6px 0;font-size:9.9pt}
+blockquote p{margin:.35em 0}
+blockquote ul,blockquote ol{margin:.35em 0 .35em 0;padding-left:1.25em}
+blockquote strong:first-child{display:inline-block;color:var(--teal-d);text-transform:uppercase;
+  font-size:8.2pt;letter-spacing:.09em;margin-bottom:2px}
+blockquote em{color:#2c4159}
+
+/* Tableaux */
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:9pt;line-height:1.42}
+thead th{background:var(--navy);color:#fff;text-align:left;padding:7px 8px;font-weight:600;
+  font-size:8.5pt;letter-spacing:.02em}
+td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+tbody tr:nth-child(even){background:#f6f9fc}
+td code{font-size:8.1pt}
+
+/* Listes */
+li{margin:.22em 0}
+ol,ul{padding-left:1.35em}
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding-left:0}
+
+/* Divers */
+.small{font-size:9pt;color:var(--muted)}
+.tag{display:inline-block;font-size:7.8pt;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--teal-d);background:#e3f3f4;border-radius:4px;padding:1px 6px}
+.tp{border:1px solid #cfe0e4;background:#f7fbfb;border-radius:8px;padding:2px 16px 8px;margin:16px 0}
+.print-hint{font-size:8.6pt;color:var(--muted);border-top:1px solid var(--line);
+  margin-top:26px;padding-top:10px}
+.footer-note{font-size:8.4pt;color:var(--muted)}
+
+/* Impression */
+@page{size:A4;margin:14mm 13mm 15mm 13mm}
+@media print{
+  body{background:#fff;font-size:9.9pt}
+  .page{max-width:none;margin:0;padding:0;box-shadow:none}
+  .no-print{display:none!important}
+  .cover{min-height:262mm;border-radius:0;padding:46px 40px 34px;break-after:page;page-break-after:always}
+  .cover-title{font-size:38pt}
+  h1{break-before:page;page-break-before:always;font-size:21pt;padding:15px 18px;margin-bottom:14px}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  h2{font-size:13.5pt;margin-top:20px}
+  h3{font-size:11pt}
+  table,figure,blockquote{break-inside:avoid;page-break-inside:avoid}
+  pre{break-inside:auto;page-break-inside:auto;font-size:8pt}
+  pre code{font-size:8pt}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  thead{display:table-header-group}
+  table{font-size:8.5pt}
+  .toc-sub{columns:2}
+  a{color:inherit;text-decoration:none}
+  .tp{break-inside:auto}
+}
+@media screen and (max-width:760px){
+  .page{padding:22px 18px 40px}
+  .cover{padding:34px 24px;min-height:auto}
+  .cover-title{font-size:29pt}
+  .cover-bottom{grid-template-columns:1fr}
+  .toc-sub{columns:1}
+  h1{font-size:19pt;padding:15px 16px}
+}
+
+/* En-tête collant, tiroir de sommaire, confort mobile */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:72px}
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;
+  padding:8px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);font-size:9.4pt}
+.topbar-brand{font-weight:800;color:var(--navy);letter-spacing:-.01em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.topbar-brand small{font-weight:500;color:var(--muted);margin-left:6px}
+.topbar-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.topbar button,.topbar a.btn{font:inherit;font-size:9pt;border:1px solid var(--line);
+  background:#fff;color:var(--navy);border-radius:7px;padding:6px 10px;cursor:pointer;
+  text-decoration:none;white-space:nowrap}
+.topbar button:hover,.topbar a.btn:hover{background:var(--teal-l);border-color:var(--teal)}
+.menu-btn{display:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:70;
+  background:linear-gradient(90deg,var(--teal),#26c6d0);transform:scaleX(0);transform-origin:0 50%}
+.toc-box{border:1px solid var(--line);border-radius:10px;padding:8px 16px 12px;background:#fbfdff}
+.toc-box>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;
+  font-size:11pt;list-style-position:inside}
+.toc-box[open]>summary{border-bottom:1px solid #e7edf4;margin-bottom:8px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 16px;border-radius:4px}
+.table-wrap>table{margin:0}
+.back-top{position:fixed;right:14px;bottom:16px;z-index:55;display:grid;place-items:center;
+  width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:17px;text-decoration:none;box-shadow:0 6px 18px rgba(10,25,50,.28);
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+
+.drawer-overlay{position:fixed;inset:0;background:rgba(7,22,43,.45);z-index:80;
+  opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer-overlay.show{opacity:1;pointer-events:auto}
+.toc-drawer{position:fixed;top:0;left:0;bottom:0;width:min(88vw,380px);z-index:90;
+  background:#fff;box-shadow:0 0 40px rgba(7,22,43,.3);transform:translateX(-102%);
+  transition:transform .22s ease;display:flex;flex-direction:column}
+.toc-drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;border-bottom:1px solid var(--line);background:var(--navy);color:#fff}
+.drawer-head strong{font-size:11pt}
+.drawer-head button{font:inherit;font-size:16px;line-height:1;background:rgba(255,255,255,.12);
+  color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 10px;cursor:pointer}
+.drawer-body{overflow-y:auto;padding:8px 16px 28px;overscroll-behavior:contain}
+.drawer-body .toc-list>li{padding:6px 0}
+.drawer-body .toc-list>li>a{font-size:10pt;display:block;padding:4px 0}
+.drawer-body .toc-sub{display:block;columns:1;margin-top:2px}
+.drawer-body .toc-sub li{font-size:9pt;padding:3px 0}
+.drawer-body a{color:var(--navy)}
+.drawer-body .toc-sub a{color:#36506c}
+body.drawer-open{overflow:hidden}
+
+@media screen and (max-width:900px){
+  body{font-size:16px;line-height:1.62}
+  .page{padding:18px 16px 56px;box-shadow:none}
+  .topbar{padding:8px 12px}
+  .menu-btn{display:inline-flex;align-items:center;gap:6px}
+  .toc-page{padding-bottom:4px}
+  .toc-sub{display:none}
+  h1{font-size:24px;line-height:1.2;padding:16px 16px;margin-bottom:16px;border-radius:8px}
+  h2{font-size:20px;line-height:1.25;margin:30px 0 10px}
+  h3{font-size:17px;line-height:1.3;margin:22px 0 8px}
+  h4{font-size:16px}
+  p{margin:.75em 0}
+  ul,ol{padding-left:1.25em}
+  li{margin:.35em 0}
+  blockquote{padding:12px 14px;margin:16px 0;font-size:15.5px}
+  blockquote strong:first-child{font-size:11px}
+  code{font-size:.88em;padding:2px 4px}
+  pre{padding:12px;border-radius:6px}
+  pre code{font-size:12.5px;line-height:1.5}
+  .table-wrap{margin:14px -4px 18px;padding-bottom:4px}
+  .table-wrap>table{min-width:560px;font-size:13px;line-height:1.45}
+  thead th{padding:8px 9px;font-size:12px}
+  td{padding:8px 9px}
+  td code{font-size:12px}
+  .cover{min-height:auto;padding:36px 22px 28px;border-radius:10px}
+  .cover-title{font-size:34px}
+  .cover-sub{font-size:15px}
+  .cover-chips{gap:6px;margin:22px 0}
+  .chip{font-size:12px;padding:5px 10px}
+  .cover-bottom{grid-template-columns:1fr;gap:12px;font-size:13px}
+  .toc-title{font-size:26px}
+  .toc-box{padding:6px 14px 8px}
+  .toc-box>summary{font-size:17px;padding:12px 0}
+  .back-top{width:46px;height:46px;right:12px;bottom:14px;font-size:19px}
+  a.btn{display:none}
+}
+@media screen and (max-width:900px) and (min-width:561px){
+  .table-wrap>table{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.toc-drawer,.drawer-overlay,.back-top,.progress{display:none!important}
+  pre code{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+  .table-wrap{overflow:visible}
+  .toc-box{border:none;padding:0;background:none}
+  .toc-box>summary{display:none}
+  .toc-sub{display:block}
+  [id]{scroll-margin-top:0}
+}
+
+/* Version éclatée par chapitre */
+.topbar-brand{text-decoration:none}
+.home-hero{min-height:auto;padding:44px 44px 34px}
+.home-hero .cover-title{font-size:34pt}
+.home-hero .cover-sub{font-size:12.5pt}
+.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.chapter-card{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fbfdff;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.chapter-card:hover{border-color:var(--teal);box-shadow:0 6px 18px rgba(10,25,50,.08);text-decoration:none;transform:translateY(-1px)}
+.card-kicker{font-size:8.2pt;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);font-weight:700}
+.chapter-card strong{font-size:11.5pt;line-height:1.3;color:var(--navy)}
+.card-meta{font-size:8.8pt;color:var(--muted)}
+.breadcrumb{font-size:9pt;color:var(--muted);margin:0 0 14px}
+.breadcrumb a{color:var(--teal-d)}
+.chapter-toc{margin:0 0 20px}
+.chapter-toc-list{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.chapter-toc-list li{font-size:9.2pt;padding:2px 0;break-inside:avoid}
+.chapter-toc-list a{color:#36506c}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:34px 0 0;border-top:1px solid var(--line);padding-top:16px}
+.pager a{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#fbfdff;max-width:48%;font-weight:700;color:var(--navy);font-size:10pt}
+.pager a:hover{border-color:var(--teal);text-decoration:none;background:var(--teal-l)}
+.pager small{font-weight:500;color:var(--muted);font-size:8pt;text-transform:uppercase;letter-spacing:.08em}
+.pager .next{text-align:right;margin-left:auto}
+@media screen and (max-width:760px){
+  .chapter-grid{grid-template-columns:1fr}
+  .chapter-toc-list{columns:1}
+  .pager{flex-direction:column}
+  .pager a{max-width:none}
+  .pager .next{text-align:left}
+}
+@media screen and (max-width:900px){
+  .home-hero{padding:32px 22px 26px}
+  .home-hero .cover-title{font-size:30pt}
+  .home-hero .cover-sub{font-size:15px}
+  .chapter-card strong{font-size:16px}
+  .card-kicker{font-size:11px}
+  .card-meta{font-size:12.5px}
+  .breadcrumb{font-size:13px}
+  .chapter-toc-list li{font-size:14.5px}
+  .pager a{font-size:15px}
+  .pager small{font-size:11px}
+}
+@media print{
+  .home-hero,.chapter-grid,.pager,.breadcrumb,.chapter-toc{display:none!important}
+  body.multi h1{break-before:auto;page-break-before:auto}
+}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 26px}
+.course-card{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;background:#fbfdff}
+.course-card h3{margin:0;font-size:15pt;color:var(--navy);line-height:1.25}
+.course-card p{margin:0;color:#33445c;font-size:9.8pt}
+.course-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+.course-tag{font-size:8.2pt;background:var(--teal-l);color:var(--teal-d);border:1px solid #cfe0e4;border-radius:999px;padding:3px 9px;font-weight:600}
+.course-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.course-actions a{font-size:9.4pt;border:1px solid var(--line);border-radius:8px;padding:7px 11px;background:#fff;color:var(--navy);font-weight:700}
+.course-actions a:hover{border-color:var(--teal);background:var(--teal-l);text-decoration:none}
+.course-actions a.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.course-actions a.primary:hover{background:var(--navy-2)}
+.course-note{font-size:9pt;color:var(--muted);margin-top:4px}
+@media screen and (max-width:760px){.course-grid{grid-template-columns:1fr}}
+@media screen and (max-width:900px){.course-card h3{font-size:20px}.course-card p{font-size:15.5px}.course-tag{font-size:12px}.course-actions a{font-size:14px;padding:9px 13px}.course-note{font-size:14px}}
+</style>
+</head>
+<body id="top" class="multi">
+<nav class="topbar no-print" aria-label="Navigation du support">
+  <a class="topbar-brand" href="../index.html">Plomberie &amp; sanitaire en pratique <small>édition 2026</small></a>
+  <div class="topbar-actions">
+    <a class="btn" href="../index.html">Tous les cours</a>
+    <a class="btn" href="index.html">Par chapitre</a>
+    <a class="btn" href="cours-complet.html">Cours complet</a>
+    <a class="btn" href="#" onclick="window.print();return false;">Imprimer</a>
+  </div>
+</nav>
+<div class="page">
+  <main class="content chapter-page">
+<h1 id="version-condensee-plomberie-sanitaire-en-pratique">Version condensée — Plomberie &amp; sanitaire en pratique</h1>
+<p><strong>Parcours essentiel de 2 à 4 heures.</strong> Lire les huit chapitres dans l'ordre, retenir les tableaux de repères, puis s'arrêter sur les encadrés. Chaque chapitre renvoie aux sections correspondantes du cours complet, où se trouvent les procédures pas à pas, les TP et les exercices guidés. Ce condensé est un aide-mémoire de terrain : il ne remplace ni les notices des fabricants, ni les DTU et normes en vigueur, ni la formation pratique encadrée.</p>
+<h2 id="1-bases-pratiques-de-leau-pression-debit-et-securite-sanitaire">1. Bases pratiques de l'eau : pression, débit et sécurité sanitaire</h2>
+<h3 id="pression-debit-diametre-les-reperes">Pression, débit, diamètre : les repères</h3>
+<ul>
+<li>1 bar = 100 kPa ≈ 10,2 mCE ; 1 mCE ≈ 0,098 bar. Chaque mètre de hauteur coûte environ 0,1 bar.</li>
+<li>Réseau 2 à 4 bar ; après réducteur 2,5 à 3 bar ; minimum 1 à 1,5 bar à une douche ; vitesse visée 0,5 à 2 m/s en distribution.</li>
+<li>Q = v × S, avec S = π × D² / 4 et D le diamètre <strong>intérieur</strong>. Les pertes varient comme v² : 12 L/min passe à 1,77 m/s en Ø 14 (di 12) mais à 1,30 m/s en Ø 16 (di 14).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Diamètre intérieur</th>
+<th>Débit à 1,5 m/s</th>
+<th>Débit max (2 m/s)</th>
+<th>Usage typique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 mm (cuivre Ø 12)</td>
+<td>7,1 L/min</td>
+<td>9,4 L/min</td>
+<td>Lave-mains, chasse</td>
+</tr>
+<tr>
+<td>12 mm (cuivre Ø 14, PER Ø 16)</td>
+<td>10,2 L/min</td>
+<td>13,6 L/min</td>
+<td>Lavabo, lave-linge, WC</td>
+</tr>
+<tr>
+<td>14 mm (cuivre Ø 16)</td>
+<td>13,9 L/min</td>
+<td>18,5 L/min</td>
+<td>Douche, évier</td>
+</tr>
+<tr>
+<td>16 mm (PER Ø 20)</td>
+<td>18,1 L/min</td>
+<td>24,1 L/min</td>
+<td>Groupe douche</td>
+</tr>
+<tr>
+<td>20 mm (cuivre Ø 22, PER Ø 25)</td>
+<td>28,3 L/min</td>
+<td>37,7 L/min</td>
+<td>Colonne, nourrice</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="securite-sanitaire-et-securite-du-chantier">Sécurité sanitaire et sécurité du chantier</h3>
+<ul>
+<li>Eau potable : matériaux sanitaires, aucun tuyau plongé dans un liquide, aucun raccord permanent avec un circuit de chauffage, d'arrosage ou une machine. Catégories NF EN 1717 : 1 aucun risque, 2 altération du goût ou de la température, 3 danger pour la santé, 4 danger mortel, 5 risque microbien ou viral grave. Clapet AA/AB pour les risques faibles ; disconnecteur BA/CA pour les catégories 3–4 ; coupure physique (surverse, écoulement libre, entrée d'air) pour la catégorie 5.</li>
+<li>Électricité : couper, vérifier l'absence de tension, consigner ; outillage sur différentiel 30 mA, hors des flaques ; ne jamais toucher à la liaison équipotentielle.</li>
+<li>Gaz : toute intervention est réservée à un professionnel qualifié. Odeur de gaz : pas d'interrupteur, ouvrir les fenêtres, couper si possible, évacuer, appeler le distributeur ou le 112.</li>
+<li>EPI : lunettes et gants pour la coupe et les produits, gants cuir et extincteur pour le brasage, visière et gants étanches pour le débouchage. Jamais de mélange soude + acide ou Javel + acide.</li>
+<li>Coup de bélier : purge de l'air, fixation des tubes, fermeture progressive, anti-bélier ; contrôler réducteur et clapet si le bruit persiste.</li>
+</ul>
+<blockquote>
+<p><strong>À retenir</strong> : la pression se lit à l'arrêt puis en débit ; le diamètre se choisit sur le débit probable et la vitesse ; l'eau potable ne se relie jamais à un fluide tiers sans protection conforme. En cas de doute : arrêter, isoler, mesurer, appeler.</p>
+</blockquote>
+<p><a href="cours-complet.html#11-pression-les-reperes-du-terrain">Approfondir : pression et repères du terrain</a> · <a href="cours-complet.html#12-debit-diametre-et-vitesse-ce-quil-faut-retenir">Approfondir : débit, diamètre et vitesse</a> · <a href="cours-complet.html#13-securite-sanitaire-eau-potable-et-retour-deau">Approfondir : eau potable et retour d'eau</a></p>
+<h2 id="2-materiaux-raccords-et-techniques-dassemblage">2. Matériaux, raccords et techniques d'assemblage</h2>
+<h3 id="choisir-le-tube-et-le-raccord">Choisir le tube et le raccord</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Matériau</th>
+<th>Usage principal</th>
+<th>Assemblage</th>
+<th>Limite à connaître</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cuivre (NF EN 1057)</td>
+<td>EF, EC, chauffage</td>
+<td>Brasage tendre, visser, sertir</td>
+<td>Prix ; corrosion si eau agressive ; écroui peu cintrable</td>
+</tr>
+<tr>
+<td>PER (NF EN ISO 15875)</td>
+<td>EF, EC, plancher chauffant, encastré</td>
+<td>Sertissage, à glisser</td>
+<td>Craint UV et gel ; forte dilatation ; sous gaine obligatoire</td>
+</tr>
+<tr>
+<td>Multicouche (NF EN ISO 21003)</td>
+<td>EF, EC, chauffage</td>
+<td>Sertissage, à glisser</td>
+<td>Sensible aux chocs et au gel ; calibrage impératif</td>
+</tr>
+<tr>
+<td>PVC-U (NF EN 1329 / 1452)</td>
+<td>Évacuation, eau froide</td>
+<td>Emboîtement à joint, collage</td>
+<td>Jamais d'eau chaude ; casse au choc ; colle inflammable</td>
+</tr>
+<tr>
+<td>PEHD (NF EN 12201)</td>
+<td>Branchement enterré, arrosage</td>
+<td>Soudure, compression</td>
+<td>Pas d'eau chaude ; craint l'UV</td>
+</tr>
+<tr>
+<td>Fonte / inox</td>
+<td>Évacuation / eaux difficiles</td>
+<td>Emboîtement / brasage, sertissage</td>
+<td>Poids et prix / coût</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="les-gestes-qui-font-letancheite">Les gestes qui font l'étanchéité</h3>
+<ul>
+<li>Couper droit, ébavurer, calibrer (PER, multicouche), nettoyer, marquer la profondeur d'insertion.</li>
+<li>Cuivre : décaper, chauffer le raccord, approcher la baguette sans la chauffer en direct, laisser refroidir sans bouger, essuyer.</li>
+<li>Sertissage : mâchoire et raccord du même système et du même profil ; emboîter jusqu'au repère ; contrôler au gabarit go/no-go ; un sertissage raté se coupe, il ne se repince pas.</li>
+<li>Collage PVC : dégraisser, encoller manchon puis tube, emboîter quart de tour, maintenir 30 s, attendre environ 24 h avant l'eau.</li>
+<li>Filetage métal : filasse + pâte dans le sens du filetage ; PTFE en dépannage ; jamais de filasse ni de PTFE sur un raccord à joint plat.</li>
+<li>Cuivre sur acier galvanisé : manchon isolant obligatoire. Dilatation sur 10 m et 50 K : cuivre ≈ 8 mm, multicouche ≈ 12,5 mm, PER ≈ 70 mm.</li>
+</ul>
+<blockquote>
+<p><strong>À retenir</strong> : le bon tube est celui adapté à l'usage, à la température et au mode de pose. La propreté de la coupe et le respect du système de raccord priment sur la vitesse. Un joint neuf à chaque démontage.</p>
+</blockquote>
+<p><a href="cours-complet.html#21-choisir-le-materiau-cuivre-per-multicouche-pvc-pehd-fonte-acier">Approfondir : choisir le matériau</a> · <a href="cours-complet.html#23-assembler-brasage-sertissage-collage-vissage">Approfondir : brasage, sertissage, collage, vissage</a> · <a href="cours-complet.html#24-etancheite-corrosion-et-dilatation-les-pieges">Approfondir : corrosion et dilatation</a></p>
+<h2 id="3-alimentation-en-eau-froide">3. Alimentation en eau froide</h2>
+<h3 id="la-chaine-et-ses-organes">La chaîne et ses organes</h3>
+<p>Branchement PEHD → compteur → vanne d'arrêt → clapet anti-retour → filtre → réducteur (2,5 à 3 bar) → disconnecteur si risque → nourrice → robinets d'arrêt par appareil. Chaque organe doit rester accessible. Pression faible : lire au manomètre après le compteur, après le filtre puis après le réducteur pour localiser la cause.</p>
+<h3 id="debits-indicatifs-et-dimensionnement">Débits indicatifs et dimensionnement</h3>
+<ul>
+<li>Lavabo 10 à 12 L/min ; lave-mains 8 à 10 ; douche 12 à 15 ; baignoire 20 à 24 ; évier 12 ; lave-linge et lave-vaisselle 10 à 12 ; WC 8 à 10 ; jardin 15 à 18.</li>
+<li>Retenir les appareils qui fonctionnent ensemble, appliquer un coefficient de simultanéité de 0,5 à 0,8, choisir le diamètre dont le débit max conseillé couvre le débit probable.</li>
+<li>Colonne Ø 22 (di 20) : 30 à 37 L/min ; au-delà, Ø 28 ou réduction du débit probable. Pertes : environ 0,08 à 0,10 bar par 10 m à 1 m/s, 0,18 à 0,22 à 1,5 m/s, 0,32 à 0,38 à 2 m/s.</li>
+<li>Gel : profondeur hors gel, calorifugeage, vidange ou traceur chauffant ; jamais de tube d'eau dans un mur extérieur non isolé.</li>
+<li>Repérage : EF bleu, EC rouge, étiquette par départ, plan et photos avant fermeture.</li>
+</ul>
+<h3 id="eprouver-avant-de-refermer">Éprouver avant de refermer</h3>
+<p>Épreuve à l'eau avant rebouchage : ordre de grandeur 1,5 fois la pression maximale de service, sans dépasser la pression admissible des composants, au moins 30 minutes, relevé de pression et de température, inspection de tous les raccords. Essai à l'air comprimé réservé à un opérateur formé, pression limitée, zone balisée. Fuite = dépressuriser, réparer ou remplacer le raccord, recommencer. Puis rincer, purger, contrôler débit et absence de fuite, consigner.</p>
+<blockquote>
+<p><strong>À retenir</strong> : vanne, filtre et réducteur accessibles ; diamètres choisis sur le débit probable ; épreuve d'étanchéité écrite avant fermeture ; réseau sous gaine, hors gel, repéré. En cas de doute sur la qualité de l'eau, désinfecter et faire contrôler.</p>
+</blockquote>
+<p><a href="cours-complet.html#31-du-compteur-au-robinet-les-organes-a-connaitre">Approfondir : les organes du compteur au robinet</a> · <a href="cours-complet.html#32-dimensionner-vite-et-juste-debits-indicatifs-et-diametres">Approfondir : débits indicatifs et diamètres</a> · <a href="cours-complet.html#34-epreuves-detancheite-et-mise-en-service">Approfondir : épreuves d'étanchéité</a></p>
+<h2 id="4-production-deau-chaude-sanitaire">4. Production d'eau chaude sanitaire</h2>
+<h3 id="chauffe-eau-electrique-pannes-et-entretien">Chauffe-eau électrique : pannes et entretien</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pas d'eau chaude</td>
+<td>Disjoncteur, thermostat en sécurité, résistance coupée</td>
+<td>Réarmer, tester, remplacer thermostat ou résistance</td>
+</tr>
+<tr>
+<td>Eau tiède</td>
+<td>Thermostat bas, entartrage, résistance partiellement coupée</td>
+<td>Régler à 55–60 °C, détartrer, remplacer</td>
+</tr>
+<tr>
+<td>Eau bouillante</td>
+<td>Thermostat bloqué</td>
+<td>Couper, remplacer le thermostat, vérifier le groupe</td>
+</tr>
+<tr>
+<td>Disjoncteur qui saute</td>
+<td>Résistance fuyarde, humidité</td>
+<td>Sécher, remplacer résistance ou joint</td>
+</tr>
+<tr>
+<td>Groupe qui goutte en permanence</td>
+<td>Vase dégonflé ou percé</td>
+<td>Contrôler le vase, remplacer le groupe si besoin</td>
+</tr>
+<tr>
+<td>Fuite sous le ballon</td>
+<td>Joint, raccord ou cuve percée</td>
+<td>Joint ou raccord ; si cuve : remplacer le ballon</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Ordre des organes : arrivée eau froide → groupe de sécurité → ballon → départ eau chaude → mitigeur thermostatique. Le groupe doit pouvoir goutter ; ne jamais boucher sa vidange.</li>
+<li>Entretien : contrôle annuel du groupe et du vase, test du thermostat, détartrage selon la dureté de l'eau, contrôle de l'anode magnésium tous les 2 à 3 ans.</li>
+<li>Températures : stockage 55 à 60 °C (60 °C conseillé), retour de bouclage au moins 50 °C, sortie mitigeur 38 °C maxi. La légionelle prolifère entre 25 et 45 °C : pas de ballon réglé à 45 °C, pas de bras morts.</li>
+<li>Capacité : 75 à 100 L pour 1 personne, 100 à 150 L pour 2, 150 à 200 L pour 3, 200 à 250 L pour 4. Volume d'eau chaude : V_chaude = V_mélange × (T_mélange − T_froide) / (T_chaude − T_froide). Exemple : bain de 150 L à 38 °C, eau froide 12 °C, ballon 60 °C → 81 L. Chauffe de 150 L de 15 à 55 °C à 2 400 W : environ 3 h.</li>
+<li>Gaz, chaudière, ballon thermodynamique, solaire et PAC : raccordements gaz, combustion, entretien et partie frigorifique réservés aux professionnels qualifiés.</li>
+</ul>
+<blockquote>
+<p><strong>À retenir</strong> : remplir et purger avant toute mise sous tension ; thermostat à 55–60 °C ; groupe de sécurité libre et vidange visible ; anode et détartrage suivis. Avant d'ouvrir : couper l'électricité et l'eau, dépressuriser, vidanger, attention aux brûlures.</p>
+</blockquote>
+<p><a href="cours-complet.html#41-chauffe-eau-electrique-anatomie-pannes-et-entretien">Approfondir : chauffe-eau électrique, pannes et entretien</a> · <a href="cours-complet.html#43-dimensionner-et-regler-leau-chaude-capacite-temperatures-legionelle">Approfondir : capacité, températures, légionelle</a> · <a href="cours-complet.html#44-installer-mettre-en-service-et-entretenir-un-chauffe-eau">Approfondir : installer et mettre en service</a></p>
+<h2 id="5-evacuations-et-ventilation">5. Évacuations et ventilation</h2>
+<h3 id="diametres-et-pentes-usuels-ordres-de-grandeur">Diamètres et pentes usuels (ordres de grandeur)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Diamètre</th>
+<th>Appareils</th>
+<th>Pente usuelle</th>
+<th>Mini</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ø 32</td>
+<td>Lavabo, bidet</td>
+<td>2 cm/m</td>
+<td>1 cm/m</td>
+</tr>
+<tr>
+<td>Ø 40</td>
+<td>Lave-mains, douche</td>
+<td>1 à 2 cm/m</td>
+<td>1 cm/m</td>
+</tr>
+<tr>
+<td>Ø 50</td>
+<td>Baignoire, évier, lave-linge, lave-vaisselle</td>
+<td>1 à 2 cm/m</td>
+<td>1 cm/m</td>
+</tr>
+<tr>
+<td>Ø 80</td>
+<td>WC selon configuration, collecteur secondaire</td>
+<td>1 cm/m</td>
+<td>1 cm/m</td>
+</tr>
+<tr>
+<td>Ø 100</td>
+<td>WC, chute principale, collecteur</td>
+<td>1 cm/m</td>
+<td>0,5 à 1 cm/m</td>
+</tr>
+<tr>
+<td>Ø 125 à 160</td>
+<td>Collecteurs, petits immeubles, enterré</td>
+<td>0,5 à 1 cm/m</td>
+<td>0,5 cm/m</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Chute = longueur × pente : 6 m à 1,5 cm/m = 9 cm. Vérifier la hauteur disponible avant de tracer.</li>
+<li>Raccorder sur la chute par culotte ou courbe à 45°, jamais par un té à 90° horizontal ; regard aux changements de direction ; supports tous les 0,5 à 1 m.</li>
+<li>Siphon individuel avec 50 mm de garde d'eau ; ventilation primaire = chute prolongée en toiture, même diamètre, sans réduction ni raccord à la VMC ; ventilation secondaire pour les départs éloignés.</li>
+<li>Odeur sans glouglou : siphon inexistant, sec ou joint de WC ; glouglou puis odeur : siphon désamorcé ou ventilation bouchée ; eau qui remonte : bouchon en aval.</li>
+<li>Pompes de relevage : clapet anti-retour, alarme, cuve accessible, entretien régulier ; solution par défaut quand la gravité est impossible.</li>
+</ul>
+<blockquote>
+<p><strong>À retenir</strong> : une évacuation fiable tient à trois choix — bon diamètre, pente régulière dans la plage, ventilation libre. Hygiène : gants, lunettes, bâches, désinfection ; jamais de lingettes, graisses ou produits mélangés.</p>
+</blockquote>
+<p><a href="cours-complet.html#51-reperes-diametres-pentes-et-raccordements">Approfondir : diamètres, pentes et raccordements</a> · <a href="cours-complet.html#52-siphons-desiphonnage-et-ventilation">Approfondir : siphons, désiphonnage et ventilation</a> · <a href="cours-complet.html#54-engorgements-entretien-et-pompes-de-relevage">Approfondir : engorgements et pompes de relevage</a></p>
+<h2 id="6-appareils-sanitaires-et-robinetterie">6. Appareils sanitaires et robinetterie</h2>
+<h3 id="cotes-et-raccordements-indicatifs">Cotes et raccordements indicatifs</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Appareil</th>
+<th>Hauteur ou cote</th>
+<th>Évacuation</th>
+<th>Point de contrôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WC à poser</td>
+<td>Assise 40 à 43 cm</td>
+<td>Ø 100, pente 1 cm/m</td>
+<td>Joint de cuvette, calage, stabilité</td>
+</tr>
+<tr>
+<td>WC suspendu</td>
+<td>Bâti-support porteur, trappe de visite</td>
+<td>Ø 100</td>
+<td>Serrage des tiges, mécanisme accessible</td>
+</tr>
+<tr>
+<td>Lavabo</td>
+<td>Bord 80 à 85 cm</td>
+<td>Ø 32 ou 40, siphon accessible</td>
+<td>Fixations solides, contre-mur étanche</td>
+</tr>
+<tr>
+<td>Lave-mains</td>
+<td>Bord 50 à 60 cm</td>
+<td>Ø 32 ou 40</td>
+<td>Débordement, silicone périphérique</td>
+</tr>
+<tr>
+<td>Baignoire / douche</td>
+<td>Bord 55 à 60 cm / seuil 0 à 5 cm</td>
+<td>Ø 50 / Ø 40 à 50</td>
+<td>Calage, pente vers bonde, étanchéité</td>
+</tr>
+<tr>
+<td>Évier</td>
+<td>Plan de travail 85 à 90 cm</td>
+<td>Ø 50, siphon démontable</td>
+<td>Découpe, joints de cuve</td>
+</tr>
+<tr>
+<td>Lave-linge, lave-vaisselle</td>
+<td>Selon notice</td>
+<td>Ø 32 à 40, sur siphon</td>
+<td>Flexible neuf avec entrée d'air, hauteur d'évacuation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="robinetterie-pannes-courantes">Robinetterie : pannes courantes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause</th>
+<th>Réparation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goutte-à-goutte au bec</td>
+<td>Cartouche usée, joints de base</td>
+<td>Remplacer cartouche et joints</td>
+</tr>
+<tr>
+<td>Eau tiède au lieu de chaude</td>
+<td>Cartouche à l'envers, clapets inversés</td>
+<td>Remonter la cartouche, inverser les raccords</td>
+</tr>
+<tr>
+<td>Eau chaude qui remonte dans l'eau froide</td>
+<td>Clapet anti-retour absent ou HS</td>
+<td>Poser ou remplacer le clapet</td>
+</tr>
+<tr>
+<td>Débit faible à l'eau chaude</td>
+<td>Mousseur entartré, flexible plié</td>
+<td>Détartrer au vinaigre blanc, remplacer le flexible</td>
+</tr>
+<tr>
+<td>Levier dur ou bloqué</td>
+<td>Entartrage, cartouche usée</td>
+<td>Détartrer, remplacer la cartouche</td>
+</tr>
+<tr>
+<td>Alternance chaud/froid au thermostatique</td>
+<td>Filtres encartrés, pression déséquilibrée</td>
+<td>Nettoyer les filtres, équilibrer, remplacer la cartouche</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Silicone sanitaire sur surface propre, sèche et dégraissée ; joints neufs à chaque démontage ; cales avant fixation ; trappes et robinets d'arrêt accessibles.</li>
+<li>Mousseur 6 à 9 L/min : plusieurs centaines de litres économisées par semaine pour une famille ; ne pas le retirer pour « avoir plus de débit ».</li>
+</ul>
+<blockquote>
+<p><strong>À retenir</strong> : un appareil se juge à sa stabilité, son étanchéité et son entretien possible. Goutte-à-goutte → cartouche ; eau chaude qui remonte → clapet ; débit faible → mousseur, flexible ou clapet d'arrêt. Couper l'eau et l'électricité avant démontage.</p>
+</blockquote>
+<p><a href="cours-complet.html#61-wc-poser-suspendre-depanner">Approfondir : WC, pose et dépannage</a> · <a href="cours-complet.html#63-robinetterie-pannes-et-remplacement-de-pieces">Approfondir : robinetterie, pannes et pièces</a> · <a href="cours-complet.html#64-etancheite-calages-accessibilite-et-exercices-guides">Approfondir : étanchéité, calages et accessibilité</a></p>
+<h2 id="7-chauffage-et-reseaux-hydrauliques">7. Chauffage et réseaux hydrauliques</h2>
+<h3 id="reperes-de-circuit-et-de-securite">Repères de circuit et de sécurité</h3>
+<ul>
+<li>Régimes : 60 à 75 °C en chauffage classique, 35 à 55 °C en condensation ou PAC, 25 à 40 °C en plancher chauffant ; ΔT de 10 à 20 K (5 à 15 K en basse température).</li>
+<li>Vase d'expansion : volume d'expansion ≈ 3,5 % du volume d'eau (300 L → 10,5 L, vase de 12 à 18 L) ; gonflage à vide environ 0,5 bar sous la pression de remplissage à froid ; soupape souvent tarée à 3 bar, jamais bouchée, évacuation visible.</li>
+<li>Purger par le haut, compléter la pression, équilibrer par les robinets de retour. Débit d'un émetteur : q (m³/h) = P (kW) / (1,163 × ΔT) ; 1 500 W à ΔT 15 K ≈ 86 L/h.</li>
+<li>Besoins indicatifs : 10 à 20 W/m³ (très bien isolé), 20 à 35 W/m³ (RT 2012), 35 à 50 W/m³ (moyen), 50 à 80 W/m³ (peu isolé). En basse température, la puissance d'un radiateur chute : à 45/40 °C, environ 35 à 40 % de sa puissance nominale (ΔT 50 K).</li>
+<li>Gaz, combustion, entretien annuel et ramonage : professionnels qualifiés gaz uniquement. PAC : partie frigorifique réservée aux titulaires de l'attestation fluides frigorigènes. ECS et chauffage restent séparés par échangeur ou clapets, remplissage par disconnecteur.</li>
+</ul>
+<h3 id="pannes-typiques">Pannes typiques</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radiateur froid en haut</td>
+<td>Air</td>
+<td>Purger, compléter la pression</td>
+</tr>
+<tr>
+<td>Radiateur froid en bas</td>
+<td>Boues, dépôts</td>
+<td>Vidanger, rincer, désembouer, inhibiteur</td>
+</tr>
+<tr>
+<td>Un radiateur froid, les autres chauds</td>
+<td>Tête bloquée, robinet fermé, air, déséquilibre</td>
+<td>Ouvrir, purger, débloquer, équilibrer</td>
+</tr>
+<tr>
+<td>Pression qui monte en chauffe</td>
+<td>Vase dégonflé ou percé</td>
+<td>Regonfler ou remplacer le vase</td>
+</tr>
+<tr>
+<td>Sifflement</td>
+<td>Débit trop élevé, clapet, réducteur</td>
+<td>Réduire la pompe, équilibrer, remplacer le clapet</td>
+</tr>
+<tr>
+<td>Claquement à la chauffe</td>
+<td>Dilatation des tubes</td>
+<td>Ajouter un support, laisser du jeu</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>À retenir</strong> : purger, vérifier vase et soupape, équilibrer, contrôler la pression à froid et en chauffe. Toute intervention gaz est interdite sans qualification ; en cas d'odeur ou de suie, couper, aérer, évacuer, appeler.</p>
+</blockquote>
+<p><a href="cours-complet.html#72-securite-equilibrage-et-mise-en-service">Approfondir : sécurité, équilibrage et mise en service</a> · <a href="cours-complet.html#73-pannes-entretien-et-dimensionnement-indicatif">Approfondir : pannes et dimensionnement indicatif</a> · <a href="cours-complet.html#74-gaz-ecs-et-chauffage-limites-et-coexistence">Approfondir : gaz, ECS et chauffage</a></p>
+<h2 id="8-depannage-entretien-et-mise-en-service">8. Dépannage, entretien et mise en service</h2>
+<h3 id="localiser-une-fuite">Localiser une fuite</h3>
+<ol>
+<li>Questionner, écouter, repérer l'eau (froide, chaude, évacuation, chauffage).</li>
+<li>Fermer les appareils un à un et observer le compteur ; puis fermer les vannes de section une à une pour cerner le tronçon.</li>
+<li>Confirmer sans casser : papier absorbant, inspection, écoute acoustique, caméra thermique pour l'eau chaude, endoscope, caméra de canalisation pour les évacuations.</li>
+<li>Réparer (raccord, joint ou tronçon), remettre en eau, purger, vérifier pression et compteur après plusieurs heures, assécher, photographier et rédiger le rapport.</li>
+</ol>
+<h3 id="debouchage-et-produits-chimiques">Débouchage et produits chimiques</h3>
+<ul>
+<li>Ordre des outils : écumage et retrait des cheveux → ventouse (boucher le trop-plein, pomper 5 à 10 fois, retirer d'un coup sec) → furet manuel en douceur → furet électrique ou hydrocurage par un professionnel → produits chimiques en dernier recours seulement.</li>
+<li>Jamais de mélange soude + acide, ni Javel + acide ; jamais de déboucheur sur une canalisation totalement bouchée ; gants, lunettes, ventilation ; rinçage 15 minutes en cas de projection, centre antipoison ou 15 avec l'étiquette.</li>
+<li>Gel : jamais de chalumeau ni d'eau bouillante ; fermer la vanne amont, ouvrir le robinet, chauffer progressivement au sèche-cheveux, vérifier les fuites à la fonte, remplacer tout tronçon éclaté.</li>
+<li>Bruits : purge, réduction de vitesse, fixation, anti-bélier, contrôle du vase et du réducteur.</li>
+</ul>
+<h3 id="remettre-en-service-et-tracer-lintervention">Remettre en service et tracer l'intervention</h3>
+<ul>
+<li>Checklist de départ : eau rétablie et purgée, débit et pression conformes, eau chaude 55–60 °C au ballon et 38 °C maxi au mitigeur, aucune fuite, sol sec, évacuations essayées, sécurités en place, chantier propre.</li>
+<li>Remplacer une pièce : référence et photo avant démontage, eau et électricité coupées, joints et flexibles neufs, deux clés, remontée modérée, essai en pression et en débit.</li>
+<li>Carnet d'entretien et rapport d'intervention : date, intervenant, constat, tests, pièces, mesures, réserves, prochaine échéance. Entretien annuel des appareils gaz et chaudières réservé aux qualifiés.</li>
+</ul>
+<blockquote>
+<p><strong>À retenir</strong> : dépanner sans casser, tester avant de conclure, protéger du gel et des produits, remettre en service proprement et laisser une trace écrite. En cas de doute sur une canalisation, un gaz ou une contamination : s'arrêter et appeler un professionnel.</p>
+</blockquote>
+<p><a href="cours-complet.html#81-recherche-de-fuite-methode-et-outils">Approfondir : recherche de fuite, méthode et outils</a> · <a href="cours-complet.html#82-pannes-courantes-manque-deau-pression-bruits-gel">Approfondir : pannes courantes, pression et gel</a> · <a href="cours-complet.html#83-debouchage-et-produits-chimiques">Approfondir : débouchage et produits chimiques</a></p>
+  </main>
+  <p class="print-hint"><strong>Plomberie & sanitaire en pratique &mdash; édition décembre 2026.</strong> Version condensée : chaque chapitre renvoie aux sections correspondantes du cours complet.</p>
+</div>
+<a class="back-top no-print" id="toTop" href="#top" aria-label="Retour en haut de page">↑</a>
+</body>
+</html>
