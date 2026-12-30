@@ -1,5 +1,5 @@
 {
-  "voice": "fr-FR-YvesNeural",
+  "voice": "fr-FR-YvetteNeural",
   "rate": "-8%",
   "pitch": "-4Hz",
   "generator": "edge-tts",
@@ -9,7 +9,7 @@
       "title": "1. Sécurité électrique et grandeurs de base",
       "src": "audio/condense-01.mp3",
       "script": "audio/scripts/condense-01.txt",
-      "duration": 148.7,
+      "duration": 157.0,
       "words": 321
     },
     {
@@ -17,7 +17,7 @@
       "title": "2. Schémas, symboles et lecture d'un plan",
       "src": "audio/condense-02.mp3",
       "script": "audio/scripts/condense-02.txt",
-      "duration": 121.8,
+      "duration": 126.9,
       "words": 247
     },
     {
@@ -25,7 +25,7 @@
       "title": "3. Câbles, calibres et chute de tension",
       "src": "audio/condense-03.mp3",
       "script": "audio/scripts/condense-03.txt",
-      "duration": 207.0,
+      "duration": 215.6,
       "words": 450
     },
     {
@@ -33,7 +33,7 @@
       "title": "4. Protections et mise à la terre",
       "src": "audio/condense-04.mp3",
       "script": "audio/scripts/condense-04.txt",
-      "duration": 159.4,
+      "duration": 168.4,
       "words": 331
     },
     {
@@ -41,7 +41,7 @@
       "title": "5. Installation domestique et tableau électrique",
       "src": "audio/condense-05.mp3",
       "script": "audio/scripts/condense-05.txt",
-      "duration": 172.0,
+      "duration": 181.3,
       "words": 361
     },
     {
@@ -49,7 +49,7 @@
       "title": "6. Éclairage, prises et appareillage",
       "src": "audio/condense-06.mp3",
       "script": "audio/scripts/condense-06.txt",
-      "duration": 143.9,
+      "duration": 151.5,
       "words": 302
     },
     {
@@ -57,7 +57,7 @@
       "title": "7. Moteurs et circuits de commande : câblage et dépannage",
       "src": "audio/condense-07.mp3",
       "script": "audio/scripts/condense-07.txt",
-      "duration": 162.2,
+      "duration": 173.3,
       "words": 328
     },
     {
@@ -65,7 +65,7 @@
       "title": "8. Mesure, dépannage et mise en service",
       "src": "audio/condense-08.mp3",
       "script": "audio/scripts/condense-08.txt",
-      "duration": 225.6,
+      "duration": 236.1,
       "words": 490
     }
   ]

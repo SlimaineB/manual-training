@@ -1,5 +1,5 @@
 {
-  "voice": "fr-FR-YvesNeural",
+  "voice": "fr-FR-YvetteNeural",
   "rate": "-8%",
   "pitch": "-4Hz",
   "generator": "edge-tts",
@@ -9,7 +9,7 @@
       "title": "1. Bases pratiques du froid : chaleur, pression et température",
       "src": "audio/condense-01.mp3",
       "script": "audio/scripts/condense-01.txt",
-      "duration": 76.6,
+      "duration": 80.5,
       "words": 181
     },
     {
@@ -17,7 +17,7 @@
       "title": "2. Fluides frigorigènes et réglementation",
       "src": "audio/condense-02.mp3",
       "script": "audio/scripts/condense-02.txt",
-      "duration": 191.4,
+      "duration": 202.8,
       "words": 416
     },
     {
@@ -25,7 +25,7 @@
       "title": "3. Le cycle frigorifique",
       "src": "audio/condense-03.mp3",
       "script": "audio/scripts/condense-03.txt",
-      "duration": 134.7,
+      "duration": 141.9,
       "words": 294
     },
     {
@@ -33,7 +33,7 @@
       "title": "4. Composants d'une installation frigorifique",
       "src": "audio/condense-04.mp3",
       "script": "audio/scripts/condense-04.txt",
-      "duration": 129.3,
+      "duration": 134.1,
       "words": 262
     },
     {
@@ -41,7 +41,7 @@
       "title": "5. Tuyauterie, brasage et mise en service",
       "src": "audio/condense-05.mp3",
       "script": "audio/scripts/condense-05.txt",
-      "duration": 109.7,
+      "duration": 114.2,
       "words": 220
     },
     {
@@ -49,7 +49,7 @@
       "title": "6. Diagnostic et dépannage",
       "src": "audio/condense-06.mp3",
       "script": "audio/scripts/condense-06.txt",
-      "duration": 152.3,
+      "duration": 160.7,
       "words": 322
     },
     {
@@ -57,7 +57,7 @@
       "title": "7. Climatisation, pompes à chaleur et réglages",
       "src": "audio/condense-07.mp3",
       "script": "audio/scripts/condense-07.txt",
-      "duration": 64.2,
+      "duration": 232.2,
       "words": 448
     },
     {
@@ -65,7 +65,7 @@
       "title": "8. Sécurité, maintenance et obligations",
       "src": "audio/condense-08.mp3",
       "script": "audio/scripts/condense-08.txt",
-      "duration": 109.2,
+      "duration": 112.7,
       "words": 225
     }
   ]

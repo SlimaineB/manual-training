@@ -26,13 +26,13 @@ La formation **Froid & climatisation** met l'accent sur l'installation et le dé
 
 ## Version audio (TTS)
 
-Les trois versions condensées (**Électricité**, **Froid & climatisation**, **Plomberie & sanitaire**) disposent d'une version audio générée automatiquement avec Edge TTS, voix **`fr-FR-YvesNeural` ralentie et posée** (`rate -8%`, `pitch -4Hz`). Chaque formation comporte 8 pistes, un lecteur intégré sur la page condensée, sur la page d'accueil du cours et dans chaque module (chapitres 1 à 8), ainsi qu'un lien direct « Écouter le condensé » sur le portail.
+Les trois versions condensées (**Électricité**, **Froid & climatisation**, **Plomberie & sanitaire**) disposent d'une version audio générée automatiquement avec Edge TTS, voix **`fr-FR-YvetteNeural` ralentie et posée** (`rate -8%`, `pitch -4Hz`). Chaque formation comporte 8 pistes, un lecteur intégré sur la page condensée, sur la page d'accueil du cours et dans chaque module (chapitres 1 à 8), ainsi qu'un lien direct « Écouter le condensé » sur le portail.
 
 | Formation | Pistes | Durée | Poids MP3 |
 |---|---:|---:|---:|
-| Électricité | 8 | ~22 min | ~7,7 Mo |
-| Froid & climatisation | 8 | ~16 min | ~5,5 Mo |
-| Plomberie & sanitaire | 8 | ~24 min | ~8,1 Mo |
+| Électricité | 8 | ~23,5 min | ~8,1 Mo |
+| Froid & climatisation | 8 | ~19,7 min | ~6,7 Mo |
+| Plomberie & sanitaire | 8 | ~24,7 min | ~8,5 Mo |
 
 - `<formation>/audio/condense-01.mp3` à `condense-08.mp3` : pistes MP3 mono.
 - `<formation>/audio/scripts/` : transcriptions lisibles des scripts parlés.
@@ -43,7 +43,7 @@ Les trois versions condensées (**Électricité**, **Froid & climatisation**, **
 pip install edge-tts mutagen                 # dépendances de génération audio
 python3 make_audio.py                        # génère les MP3 des trois formations
 python3 make_audio.py plomberie --force      # régénère une formation
-python3 make_audio.py --voice fr-FR-YvetteNeural --rate +0% --pitch +0Hz   # autre voix
+python3 make_audio.py --voice fr-FR-YvesNeural --rate +0% --pitch +0Hz   # autre voix
 ```
 
 Après génération, reconstruire le site (`python3 build_course.py && python3 build.py`) : les lecteurs, les liens et le badge audio du portail sont ajoutés automatiquement. Les fichiers audio sont exclus de l'impression (`@media print`).
