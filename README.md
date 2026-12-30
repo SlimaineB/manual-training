@@ -1,14 +1,18 @@
 # Métiers techniques en pratique — plateforme de formations manuelles
 
+Site : https://slimaineb.github.io/manual-training/
+
 Trois formations pratiques en français pour apprendre un métier du bâtiment côté terrain — profil **opérateur / réparateur** : **électricité**, **froid & climatisation (frigoriste)** et **plomberie & sanitaire**. Chacune est disponible en version condensée (parcours essentiel de 2 à 4 heures), en version complète imprimable (une page) et en version éclatée par chapitre, avec TP guidés, examen final et annexes. L'accent est mis sur les gestes, l'outillage, les repères de terrain, le diagnostic, l'entretien et la réparation plutôt que sur la conception d'ingénieur.
 
 ## Formations disponibles
 
 | Formation | Version condensée | Par chapitre | Version complète | Contenu |
 |---|---|---|---|---|
-| **Électricité en pratique** | `electricite/condense.html` | `electricite/index.html` | `electricite/cours-complet.html` | Avant-propos + 8 modules, 6 TP, examen, annexes A à E |
-| **Froid & climatisation en pratique (frigoriste)** | `frigoriste/condense.html` | `frigoriste/index.html` | `frigoriste/cours-complet.html` | Avant-propos + 8 modules, 6 TP, examen, annexes A à E |
-| **Plomberie & sanitaire en pratique** | `plomberie/condense.html` | `plomberie/index.html` | `plomberie/cours-complet.html` | Avant-propos + 8 modules, 6 TP, examen, annexes A à E |
+| **Électricité en pratique** | https://slimaineb.github.io/manual-training/electricite/condense.html | https://slimaineb.github.io/manual-training/electricite/index.html | https://slimaineb.github.io/manual-training/electricite/cours-complet.html | Avant-propos + 8 modules, 6 TP, examen, annexes A à E |
+| **Froid & climatisation en pratique (frigoriste)** | https://slimaineb.github.io/manual-training/frigoriste/condense.html | https://slimaineb.github.io/manual-training/frigoriste/index.html | https://slimaineb.github.io/manual-training/frigoriste/cours-complet.html | Avant-propos + 8 modules, 6 TP, examen, annexes A à E |
+| **Plomberie & sanitaire en pratique** | https://slimaineb.github.io/manual-training/plomberie/condense.html | https://slimaineb.github.io/manual-training/plomberie/index.html | https://slimaineb.github.io/manual-training/plomberie/cours-complet.html | Avant-propos + 8 modules, 6 TP, examen, annexes A à E |
+
+Portail : https://slimaineb.github.io/manual-training/
 
 Portail local : ouvrir `index.html` dans un navigateur.
 
